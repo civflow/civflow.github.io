@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Salcedo · Hydraulic Engineer</title>
+<meta name="description" content="Juan Salcedo: Hydraulic Engineer (B.Sc.) and Civil Engineering Technologist working on municipal infrastructure, land development and cold-region construction in BC and Yukon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, professional; an engineer's portfolio, not a sales pitch.
+   IDEA: a Civil 3D profile sheet at night: ground line, pipe run, manholes and a live hydraulic grade line.
+   PICTURE: a full-width hydraulic profile drawing in the hero, stationed like a real plan-and-profile.
+   COLOUR and TYPE: deep water-black ground, slate-teal panels, one sharp aqua accent; Archivo + Source Sans 3.
+   LAYOUT: sticky nav, hero with profile band, then about, experience timeline, projects, skills, education, contact. */
+:root{color-scheme:dark;--bg:#0b1517;--panel:#11221f;--panel2:#152b2a;--line:#22403d;--ink:#e6efed;--mute:#9db3b0;--acc:#5fe0c8;--acc2:#2f8f86}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}a:hover{color:#9ff2e2}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.alt{background:var(--panel)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+
+/* nav */
+body>nav{position:sticky;top:0;z-index:10;background:rgba(11,21,23,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body>nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font:800 19px Archivo,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--acc)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-bottom:0}
+.hero .role{color:var(--acc);font-weight:600;font-size:18px;margin:0 0 14px}
+.hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.01em}
+.hero p.lead{max-width:62ch;color:var(--mute);font-size:clamp(17px,1.6vw,20px);margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--acc);color:var(--acc)}
+.btn.solid{background:var(--acc);color:#05201b}
+.btn.solid:hover{background:#9ff2e2;color:#05201b}
+.btn:hover{background:rgba(95,224,200,.1)}
+.profile{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0d1c1d,#0b1517)}
+.stage{display:grid;position:relative}
+.gatebtn{position:absolute;right:0;top:0;margin:10px max(2vw,10px);z-index:2;font:600 14px "Source Sans 3",sans-serif;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid #e86bd6;background:#1c121c;color:#f6c4ee;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}
+.gatebtn:hover{background:#e86bd6;color:#1c121c}
+.gatebtn{opacity:1;visibility:visible}
+.damhero{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#140f16,#0b1517)}
+.dstage{position:relative;max-width:1400px;margin:0 auto}
+#dam{display:block;width:100%;height:auto}
+.sys{padding-bottom:0}.sys h2{margin-bottom:0}
+.buoy{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:#1c121c;border:1.5px solid #e86bd6;color:#f6c4ee;font:600 15px "Source Sans 3",sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:bob 3.2s ease-in-out infinite;white-space:nowrap}
+.buoy::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:#e86bd6;opacity:.7}
+.buoy:nth-child(2){animation-delay:-.8s}.buoy:nth-child(3){animation-delay:-1.6s}.buoy:nth-child(4){animation-delay:-2.4s}
+.buoy:hover,.buoy:focus-visible{background:#e86bd6;color:#1c121c}
+@keyframes bob{50%{transform:translate(-50%,calc(-50% - 4px))}}
+#dam.surge .arr{animation-duration:.55s}#dam.surge .hgl{animation-duration:.6s}
+#dam.surge .flow>path:first-child{filter:brightness(1.35) saturate(1.2);transition:filter .3s}
+@media (max-width:760px){#dam{height:210px}.buoys{position:static;display:flex;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px) 0}.buoy{position:static;transform:none;animation:none}.buoy::after{display:none}.gatebtn{position:static;margin:12px max(5vw,16px) 0}}
+.drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(620px,100vw);background:#0e1a1b;border-left:1px solid #3a2b39;box-shadow:-24px 0 60px rgba(0,0,0,.55);transform:translateX(105%);visibility:hidden;transition:transform .5s ease,visibility 0s .5s;z-index:20;display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible;transition:transform .5s ease}
+.dhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#120d13}
+.dtabs{display:flex;flex-wrap:wrap;gap:6px}
+.dhead button{font:600 14px "Source Sans 3",sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #5a4258;background:transparent;color:#e3cfe0;cursor:pointer}
+.dtabs button[aria-current=true]{background:#e86bd6;border-color:#e86bd6;color:#1c121c}
+#dclose{margin-left:auto;border-color:var(--acc);color:var(--acc)}
+#dclose:hover{background:var(--acc);color:#05201b}
+.dbody{overflow:auto;padding:28px 28px 56px;flex:1;outline:none}
+.dbody .band{padding:0;background:none}.dbody .wrap{max-width:none}.dbody h2{font-size:34px}
+.dbody .cols,.dbody .about,.dbody .skills,.dbody .edu,.dbody .contact,.dbody .grid{grid-template-columns:minmax(0,1fr)}
+.dbody .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.dbody .about .ph{max-width:220px}
+@media (min-width:761px){.dopen .gatebtn{right:auto;left:0}}
+.buoy[aria-current=true]{background:#e86bd6;color:#1c121c}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+#dam .gate{cursor:pointer;transition:transform 1.4s ease-in-out}
+#dam.open .gate{transform:translateY(-46px)}
+#dam .flow,#dam .still{transition:opacity 1s ease}
+#dam:not(.open) .flow,#dam.open .still{opacity:0}
+.arr{animation:drift 1.8s linear infinite;opacity:.85}
+@keyframes drift{from{transform:translateX(-14px);opacity:0}30%{opacity:.9}to{transform:translateX(14px);opacity:0}}
+.scene{grid-area:1/1;display:block;width:100%;height:auto;opacity:0;transition:opacity .6s ease;visibility:hidden}
+.scene.on{opacity:1;visibility:visible}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(5vw,16px) 0}
+.tabs button{font:600 14px "Source Sans 3",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.tabs button:hover{color:var(--ink);border-color:var(--acc2)}
+.tabs button{--c:var(--acc)}.tabs button[data-i="1"]{--c:#5aaeff}.tabs button[data-i="2"]{--c:#e0a96d}
+.tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#0b1517}
+.profile .cap,.damhero .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);padding:10px max(5vw,16px)}
+.hgl{stroke-dasharray:14 10;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-48}}
+@media (prefers-reduced-motion:reduce){.hgl,.arr,.buoy{animation:none}#dam .gate,#dam .flow,#dam .still{transition:none}.scene{transition:none}html{scroll-behavior:auto}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:36px}
+.facts div{background:var(--bg);padding:20px}
+.facts b{display:block;font:700 26px Archivo,sans-serif;color:var(--ink)}
+.facts span{font-size:14px;color:var(--mute)}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{margin:0 0 16px}
+.ph{display:grid;place-items:center;text-align:center;aspect-ratio:4/5;border:1.5px dashed var(--acc2);border-radius:14px;background:repeating-linear-gradient(135deg,#10201f 0 12px,#0e1c1b 12px 24px);color:var(--mute);font-size:14px;padding:16px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl>li{position:relative;padding:0 0 44px 32px}
+.tl>li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl .when{color:var(--acc);font-weight:600;font-size:15px;white-space:nowrap}
+.tl .org{color:var(--mute);margin:4px 0 12px}
+.tl ul{margin:0;padding-left:20px;max-width:78ch}
+.tl ul li{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/9;border:0;border-bottom:1px dashed var(--acc2);border-radius:0}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .meta{font-size:14px;color:var(--mute)}
+.card p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:#0b1517;border:1px solid var(--line);color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:-12px 0 26px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.skills section{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.skills h3{margin-bottom:14px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:8px 0;border-top:1px solid var(--line)}
+.skills li:first-child{border-top:0}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.edu article{border:1px solid var(--line);border-radius:14px;padding:24px}
+.edu .meta{color:var(--mute);margin:6px 0 12px}
+.edu ul{margin:0;padding-left:20px}
+.certs{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.certs div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.certs small{display:block;color:var(--mute);font-size:14px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.contact p{color:var(--mute);margin:0 0 18px;max-width:58ch}
+.consult{border-left:3px solid var(--acc);padding:6px 0 6px 18px;margin:22px 0}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);text-decoration:none;color:var(--ink);font-weight:600}
+.links a span{color:var(--mute);font-weight:400;font-size:15px;overflow-wrap:anywhere;text-align:right}
+.links a:hover{border-color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){.about,.contact,.edu{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.about .ph{max-width:320px}}
+@media (max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}nav ul{gap:2px 14px}nav ul a{font-size:14px}.tl>li{padding-left:22px}.profile .lbl,.damhero .lbl{display:none}}
+
+/* one-screen app layout */
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 24px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.top h1{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.01em}
+.top .role{margin:3px 0 0;color:var(--acc);font-weight:600;font-size:15px}
+.toplinks{display:flex;flex-wrap:wrap;gap:4px 20px}.toplinks a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}.toplinks a:hover{color:var(--ink)}
+.model .damhero{margin:0;border-top:0}
+.deck{border-top:1px solid var(--line);background:var(--panel)}
+.deckbar{display:flex;gap:6px;overflow-x:auto;padding:10px max(3vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none;background:#0f1d1c}
+.deckbar::-webkit-scrollbar{display:none}
+.deckbar button{flex:none;font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.deckbar button:hover{color:var(--ink);border-color:var(--acc2)}
+.deckbar button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#05201b}
+.slide{display:none;padding:22px max(3vw,16px) 30px}
+.slide.on{display:block;animation:slidein .45s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(28px)}}
+.slide h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.slide .wrap{max-width:1400px}
+.slide .facts{margin-top:22px}.slide .note{margin:0 0 14px}
+.slide .profile{margin-top:0}.slide .tabs{padding-top:0}
+@media (max-width:899px){.deckbar{position:sticky;top:0;z-index:5}}
+@media (max-width:760px){.buoys{display:none}.damhero .cap span:first-child{display:none}}
+@media (min-width:900px) and (min-height:700px){
+  body.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+  .dstage{max-width:min(1400px,max(880px,calc((100vh - 540px)*4)))}
+  .damhero .cap{padding-block:6px}
+  .deck{display:flex;flex-direction:column;min-height:0}
+  .slides{flex:1;min-height:0;overflow:auto}
+  .slide .grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,330px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .slide .card{scroll-snap-align:start}.slide .card .ph{aspect-ratio:auto;height:84px}
+  .slide .tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:32px;border-left:0;border-top:2px solid var(--line)}
+  .slide .tl>li{padding:26px 0 0}.slide .tl>li::before{left:0;top:-9px}
+  .slide .cols{grid-template-columns:minmax(0,1fr)}
+  .slide .about .ph{max-width:220px;aspect-ratio:1}
+  .slide .stage{max-width:calc((100vh - 640px)*4);margin:0 auto}
+}
+
+/* project carousel */
+.carousel{position:relative}
+#grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78vw,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px}
+#grid::-webkit-scrollbar{display:none}
+#grid .card{scroll-snap-align:start}
+#grid .card .ph{aspect-ratio:4/3;height:auto;font-size:13px}
+#grid .card .body{padding:12px 14px 14px;gap:4px;flex:none}
+#grid .card h3{font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .card .meta{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .card p{font-size:14px;line-height:1.4;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.arw{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--acc);background:rgba(11,21,23,.92);color:var(--acc);font:400 30px/1 Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:opacity .25s}
+.arw:hover{background:var(--acc);color:#05201b}
+.arw.prev{left:-10px}.arw.next{right:-10px}
+.arw[disabled]{opacity:0;pointer-events:none}
+@media (min-width:900px) and (min-height:700px){
+  .slides{display:flex;flex-direction:column}
+  .slide.on{flex:1;min-height:0}
+  #projects.on{display:flex;flex-direction:column;padding-block:16px}
+  #projects .wrap{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+  #projects .carousel{flex:1;min-height:0}
+  #grid{height:100%;display:flex;gap:16px}
+  #grid .card{height:100%;aspect-ratio:1.05;flex:none;width:auto}
+  #grid .card .ph{aspect-ratio:auto;height:auto;flex:1;min-height:0}
+}
+
+/* experience: titles first, details on demand */
+.tl h3{font-size:22px}
+.tl details{margin-top:4px}
+.tl summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;min-height:36px;display:inline-flex;align-items:center;list-style:none}
+.tl summary::-webkit-details-marker{display:none}
+.tl summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border:1px solid var(--acc);border-radius:50%;font-size:14px}
+.tl details[open] summary::before{content:"\2212"}
+.tl details ul{margin-top:8px;font-size:15px}
+/* gentle turquoise tint on section change */
+#watm stop{transition:stop-color 1.2s ease}
+#dam[data-water=experience] #watm stop:first-child{stop-color:#1f7d76}#dam[data-water=experience] #watm stop:last-child{stop-color:#0f4a46}#dam[data-water=about] #watm stop:first-child{stop-color:#2a5f9e}#dam[data-water=about] #watm stop:last-child{stop-color:#163463}#dam[data-water=skills] #watm stop:first-child{stop-color:#6a4fb0}#dam[data-water=skills] #watm stop:last-child{stop-color:#352560}#dam[data-water=education] #watm stop:first-child{stop-color:#9a6a2e}#dam[data-water=education] #watm stop:last-child{stop-color:#4d3416}#dam[data-water=systems] #watm stop:first-child{stop-color:#2f7a52}#dam[data-water=systems] #watm stop:last-child{stop-color:#173d29}#dam[data-water=projects] #watm stop:first-child{stop-color:#a83a5a}#dam[data-water=projects] #watm stop:last-child{stop-color:#55182b}#dam[data-water=contact] #watm stop:first-child{stop-color:#e86bd6}#dam[data-water=contact] #watm stop:last-child{stop-color:#a8459b}
+#dam .flow>path:first-child{filter:none!important}
+
+/* model controls */
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(3vw,16px) 0;max-width:1400px;margin:0 auto}
+.sl{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--mute)}
+.sl input{width:150px;accent-color:#e86bd6;height:28px;cursor:pointer}
+.read{font:600 14px "Source Sans 3",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.read b{color:#e86bd6;font-weight:700}.read b.warn{color:#ff9a9a}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:600 13px "Source Sans 3",sans-serif;min-height:34px;padding:0 12px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:#2a1d2a;color:#f6c4ee}
+.lesson{flex-basis:100%;margin:0;font-size:14px;color:var(--mute);min-height:1.5em}
+#wx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dam .sky{opacity:0;transition:opacity 1.2s}#dam.day .sky{opacity:1}
+#dam .day-only{opacity:0;transition:opacity 1.2s}#dam.day .day-only{opacity:1}
+#dam .night-only{transition:opacity 1.2s}#dam.day .night-only{opacity:0}
+#dam.day .moonbite{fill:transparent}
+.otop{opacity:0;transition:opacity .5s}#dam.over .otop{opacity:1}
+#dam.over #otlbl{animation:warn 1s ease-in-out infinite alternate}
+@keyframes warn{from{opacity:.45}}
+#dam .arr,#dam .hgl{animation-duration:var(--spd,1.8s)}
+@media (max-width:760px){.sl input{width:120px}.ctrl{gap:8px 12px}}
+@media (prefers-reduced-motion:reduce){#dam.over #otlbl{animation:none}}
+.consult p{margin:0 0 8px}.svc{margin:0 0 10px;padding-left:20px;color:var(--mute)}.svc li{margin-bottom:8px}.svc b{color:var(--ink)}
+</style>
+</head>
+<body class="app">
+<header class="top">
+  <div class="id">
+    <h1>Juan Salcedo</h1>
+    <p class="role">Hydraulic Engineer · Civil Engineering Technologist · Victoria, BC and Whitehorse, YT</p>
+  </div>
+  <div class="toplinks"><a href="https://www.linkedin.com/in/jcsalcedo904/" rel="noopener">LinkedIn</a><a href="mailto:juancarlos904@gmail.com">Email</a><!-- add back when resume.pdf is uploaded: <a href="resume.pdf">Résumé</a> --></div>
+</header>
+<main class="model">
+  <div class="damhero">
+    <div class="dstage">
+    <svg class="open" id="dam" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="watm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e86bd6" stop-opacity=".7"/><stop offset="1" stop-color="#a8459b" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="conc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2b39"/><stop offset="1" stop-color="#241a24"/></linearGradient>
+      <linearGradient id="skyday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6f8c"/><stop offset="1" stop-color="#1c3442"/></linearGradient></defs>
+      <rect class="sky" width="1200" height="300" fill="url(#skyday)"/>
+      <rect width="1200" height="300" fill="url(#g)"/>
+      <g class="night-only" fill="#e9e3f0" opacity=".8"><circle cx="60" cy="22" r="1.2"/><circle cx="140" cy="40" r="0.9"/><circle cx="230" cy="14" r="1.4"/><circle cx="330" cy="34" r="1"/><circle cx="410" cy="18" r="0.8"/><circle cx="700" cy="20" r="1.3"/><circle cx="780" cy="44" r="0.9"/><circle cx="860" cy="16" r="1.1"/><circle cx="950" cy="36" r="1"/><circle cx="1040" cy="12" r="1.4"/><circle cx="1120" cy="30" r="0.9"/><circle cx="1180" cy="52" r="1"/><circle cx="900" cy="40" r="16" fill="#efe6f2"/><circle cx="893" cy="35" r="15" fill="#140f16" class="moonbite"/></g>
+      <g class="day-only"><circle cx="900" cy="42" r="20" fill="#ffd98a" opacity=".9"/><circle cx="900" cy="42" r="34" fill="#ffd98a" opacity=".15"/></g>
+      <path d="M20 58H470V42H545L640 96L1200 150V300H20Z" fill="url(#conc)" stroke="#b79ab3" stroke-width="1.5"/>
+      <path d="M470 42V230M545 42V200" stroke="#5a4258" stroke-width="1.5"/>
+      <g class="still">
+        <path id="sw" d="M0 90H500V300H0Z" fill="url(#watm)"/>
+        <path id="sl" d="M0 90H500" fill="none" stroke="#f6c4ee" stroke-width="2"/>
+      </g>
+      <g class="flow">
+        <path id="fw" d="M0 90H430C470 92 495 118 560 138L1200 214V300H0Z" fill="url(#watm)"/>
+        <path id="fs" class="hgl" d="M0 90H430C470 92 495 118 560 138L1200 214" fill="none" stroke="#f6c4ee" stroke-width="2"/>
+        <path id="fs2" class="hgl" d="M560 154L1200 230" stroke="#f6c4ee" stroke-width="1" opacity=".4"/>
+        <g id="arrs"><g><path class="arr" d="M-46 -4H0V-12L20 0 0 12V4H-46Z" fill="#f6c4ee"/></g><g><path class="arr" d="M-46 -4H0V-12L20 0 0 12V4H-46Z" fill="#f6c4ee"/></g><g><path class="arr" d="M-46 -4H0V-12L20 0 0 12V4H-46Z" fill="#f6c4ee"/></g><g><path class="arr" d="M-46 -4H0V-12L20 0 0 12V4H-46Z" fill="#f6c4ee"/></g><g><path class="arr" d="M-46 -4H0V-12L20 0 0 12V4H-46Z" fill="#f6c4ee"/></g></g>
+      </g>
+      <path id="ot" d="" fill="url(#watm)" stroke="#ff9a9a" stroke-width="2" class="otop"/>
+      <path d="M0 236H380L430 206H480V150H515Q545 150 568 182L1200 254V300H0Z" fill="#2a1d2a" stroke="#d9bfd5" stroke-width="2"/>
+      <g class="gate" role="button" aria-label="Toggle spillway gate">
+        <rect x="500" y="44" width="14" height="108" fill="#4a3548" stroke="#f6c4ee" stroke-width="2"/>
+        <path d="M500 70H514M500 96H514M500 122H514" stroke="#f6c4ee" stroke-width="1" opacity=".6"/>
+      </g>
+      <path d="M484 40H530" stroke="#d9bfd5" stroke-width="4" stroke-linecap="round"/>
+      <rect x="503" y="26" width="8" height="14" fill="#2a1d2a" stroke="#d9bfd5" stroke-width="1.5"/>
+      <text id="otlbl" x="690" y="70" font-family="Source Sans 3, sans-serif" font-size="16" font-weight="600" fill="#ff9a9a" class="otop">Overtopping</text>
+      <g class="lbl" font-family="Source Sans 3, sans-serif" font-size="14" fill="#e3cfe0">
+        <text x="540" y="34" fill="#e86bd6" id="gatelbl">Spillway gate (open)</text>
+        <text x="120" y="290">Reservoir / approach channel</text>
+        <text x="420" y="290">Crest / control transition</text>
+        <text x="820" y="290">Spillway chute</text>
+      </g>
+    </svg>
+    <canvas id="wx" aria-hidden="true"></canvas>
+    <button class="gatebtn" id="gatebtn" type="button">Close gate</button>
+    <nav class="buoys" aria-label="Sections"><a class="buoy" href="#projects" style="left:12.50%;top:22.67%">Projects</a><a class="buoy" href="#experience" style="left:27.50%;top:22.67%">Experience</a><a class="buoy" href="#about" style="left:60.00%;top:44.00%">About</a><a class="buoy" href="#skills" style="left:75.00%;top:51.33%">Skills</a><a class="buoy" href="#contact" style="left:90.00%;top:59.33%">Contact</a></nav>
+    </div>
+    <div class="ctrl" aria-label="Spillway model controls">
+      <label class="sl">Discharge <input type="range" id="q" min="0" max="100" value="12"></label>
+      <label class="sl">Reservoir level <input type="range" id="h" min="0" max="100" value="45"></label>
+      <output id="read" class="read" aria-live="polite"></output>
+      <div class="seg" role="group" aria-label="Time of day"><button type="button" data-tod="night" aria-pressed="true">Night</button><button type="button" data-tod="day" aria-pressed="false">Day</button></div>
+      <div class="seg" role="group" aria-label="Weather"><button type="button" data-wx="clear" aria-pressed="true">Clear</button><button type="button" data-wx="rain" aria-pressed="false">Rain</button><button type="button" data-wx="snow" aria-pressed="false">Snow</button></div>
+      <p class="lesson" id="lesson"></p>
+    </div>
+    <div class="cap"><span>Pick a marker or a tab below, or play with the model</span><span>Illustrative model, approximate numbers</span></div>
+  </div>
+</main>
+<section class="deck" aria-label="Portfolio sections">
+  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
+  <div class="slides" id="slides">
+<section class="slide" id="projects" role="tabpanel" aria-labelledby="t-projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <div class="carousel">
+      <button class="arw prev" type="button" aria-label="Previous projects">&#8249;</button>
+      <div class="grid" id="grid"></div>
+      <button class="arw next" type="button" aria-label="More projects">&#8250;</button>
+    </div>
+  </div>
+</section><section class="slide" id="experience" role="tabpanel" aria-labelledby="t-experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="tl">
+      <li>
+        <span class="when">September 2026 – Present</span>
+        <h3>Civil Projects Coordinator</h3>
+        <p class="org">Yukon Energy · Whitehorse, YT</p>
+      </li>
+      <li>
+        <span class="when">May 2023 – September 2026</span>
+        <h3>Civil Engineering Technologist</h3>
+        <p class="org">Associated Engineering · Whitehorse, YT and Victoria, BC</p>
+        <details><summary>Details</summary>
+<div class="cols">
+          <ul>
+            <li>Field inspection and coordination across 15+ municipal and subdivision projects, including Whistle Bend and urban upgrades in Saanich, BC.</li>
+            <li>Monitored contractor work under unit-rate and hourly contracts for compliance with drawings, specifications and contract requirements.</li>
+            <li>Tracked and validated equipment hours, labour hours and installed quantities for progress reporting and payment verification.</li>
+            <li>Performed field quantity verification, finding discrepancies between reported and actual work.</li>
+            <li>Prepared daily and weekly reports on site conditions, deficiencies and progress.</li>
+          </ul>
+          <ul>
+            <li>Coordinated with contractors, consultants and municipal representatives to resolve field issues.</li>
+            <li>Supported RFIs, quantity tracking and contract documentation.</li>
+            <li>Tracked QA/QC documentation, submittals and material certifications through to project closeout.</li>
+            <li>Maintained inspection coverage across concurrent sites during peak periods.</li>
+            <li>Updated design drawings and redlines in Civil 3D to reflect field conditions.</li>
+          </ul>
+        </div>
+        </details>
+      </li>
+      <li>
+        <span class="when">June 2020 – May 2022</span>
+        <h3>Engineering Consultant</h3>
+        <p class="org">MODUS INMENDIZQ S.A. · Portoviejo, Ecuador</p>
+        <details><summary>Details</summary>
+<ul>
+          <li>Contributed to the design and analysis of civil and hydraulic systems for public infrastructure projects.</li>
+          <li>Developed servicing layouts and plans using Civil 3D, AutoCAD and ArcGIS.</li>
+          <li>Conducted hydraulic modelling and supported senior engineers with design coordination.</li>
+        </ul>
+        </details>
+      </li>
+      <li>
+        <span class="when">April 2019 – August 2019</span>
+        <h3>Technical Department Intern</h3>
+        <p class="org">Portoaguas EP · Portoviejo, Ecuador</p>
+        <details><summary>Details</summary>
+<ul>
+          <li>Analysed and proposed improvements to water and sanitary systems in underserved neighbourhoods using Civil 3D, WaterCAD and ArcGIS.</li>
+          <li>Modelled existing distribution networks, identified pressure-loss areas and proposed upgrades under a senior engineer.</li>
+        </ul>
+        </details>
+      </li>
+    </ol>
+  </div>
+</section><section class="slide" id="about" role="tabpanel" aria-labelledby="t-about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I'm a Hydraulic Engineer (B.Sc., Pontificia Universidad Católica del Ecuador) and a Civil Engineering Technologist (Camosun College, co-op designation). My WES evaluation confirms the degree as equivalent to a Canadian bachelor's, and I'm working toward my Engineer-in-Training registration with Engineers and Geoscientists BC.</p>
+      <p>I currently work as a Civil Projects Coordinator at Yukon Energy in Whitehorse. Before that, I spent time with Associated Engineering across Whitehorse and Victoria, providing field inspection and contract coordination on more than 15 municipal and subdivision projects, including the Whistle Bend development in Whitehorse and urban upgrades in Saanich. Before moving to Canada I designed and modelled water and sanitary systems for public infrastructure in Ecuador.</p>
+      <p>I bring both sides of the job: the hydraulic and design background to understand why a system is built the way it is, and the site experience to make sure it's built that way, documented and paid for correctly.</p>
+    </div>
+    <div class="ph">Your professional photo goes here<br>(replace with a headshot)</div>
+  </div>
+  <div class="wrap facts">
+    <div><b>15+</b><span>municipal and subdivision projects inspected</span></div>
+    <div><b>B.Sc. + Dipl.</b><span>hydraulic engineering and civil technology</span></div>
+    <div><b>2</b><span>regions: Yukon and Vancouver Island</span></div>
+    <div><b>EIT</b><span>registration in progress (EGBC)</span></div>
+  </div>
+</section><section class="slide" id="skills" role="tabpanel" aria-labelledby="t-skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <section><h3>Construction &amp; field</h3><ul>
+        <li>Construction coordination and field operations</li>
+        <li>Contract compliance and quantity verification</li>
+        <li>QA/QC tracking and deficiency management</li>
+        <li>Daily reporting and document control</li>
+        <li>Contractor coordination and communication</li>
+        <li>Quantity takeoffs and RFIs</li>
+      </ul></section>
+      <section><h3>Engineering</h3><ul>
+        <li>Hydraulic systems and modelling</li>
+        <li>Water distribution and sanitary networks</li>
+        <li>Municipal infrastructure systems</li>
+        <li>Land development servicing</li>
+        <li>MMCD and municipal standards</li>
+      </ul></section>
+      <section><h3>Software</h3><ul>
+        <li>Civil 3D and AutoCAD</li>
+        <li>InfraWorks</li>
+        <li>ArcGIS</li>
+        <li>WaterCAD</li>
+        <li>Procore (working knowledge)</li>
+        <li>Python</li>
+      </ul></section>
+    </div>
+  </div>
+</section><section class="slide" id="education" role="tabpanel" aria-labelledby="t-education">
+  <div class="wrap">
+    <h2>Education &amp; training</h2>
+    <div class="edu">
+      <article>
+        <h3>Diploma, Civil Engineering Technology (Co-op)</h3>
+        <p class="meta">Camosun College, Victoria, BC · Graduated April 2025</p>
+        <ul><li>Dean's Honour Roll, January 2025</li><li>Civil Engineering Technology Co-op Award, May 2024</li></ul>
+      </article>
+      <article>
+        <h3>B.Sc., Hydraulic Engineering</h3>
+        <p class="meta">Pontificia Universidad Católica del Ecuador · Graduated July 2020</p>
+        <ul><li>WES evaluation: equivalent to a Canadian bachelor's degree (2025)</li><li>Engineer-in-Training (EGBC), in progress</li></ul>
+      </article>
+    </div>
+    <div class="certs">
+      <div>Hands-On Engineering Simulations<small>Cornell University · May 2022</small></div>
+      <div>Master InfraWorks for Civil Infrastructure<small>LinkedIn Learning · Jan 2022</small></div>
+      <div>Urban Sewage Water Treatment<small>TU Delft (edX) · Dec 2021</small></div>
+      <div>Drinking Water Treatment<small>TU Delft (edX) · Dec 2021</small></div>
+    </div>
+  </div>
+</section><section class="slide" id="systems" role="tabpanel" aria-labelledby="t-systems">
+  <div class="wrap"><h2>Systems I work on</h2></div>
+  <div class="profile">
+    <div class="tabs" role="tablist" aria-label="Engineering drawings">
+      <button role="tab" aria-selected="true" data-i="0">Land development</button>
+      <button role="tab" aria-selected="false" data-i="1">Watermain</button>
+      <button role="tab" aria-selected="false" data-i="2">Road structure</button>
+    </div>
+    <div class="stage" role="img" aria-label="Illustrated engineering drawings: pipe profile, spillway, watermain plan and road cross-section">
+    <svg class="scene on" viewBox="0 0 1200 300" aria-hidden="true">
+      <defs>
+        <pattern id="g" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M40 0H0V20" fill="none" stroke="#163230" stroke-width="1"/></pattern>
+        <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3532"/><stop offset="1" stop-color="#0b1517" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="1200" height="300" fill="url(#g)"/>
+      <path d="M0 92 C120 80 200 110 300 100 S480 70 600 84 S780 120 900 108 S1080 86 1200 96 V300 H0Z" fill="url(#soil)"/>
+      <path d="M0 92 C120 80 200 110 300 100 S480 70 600 84 S780 120 900 108 S1080 86 1200 96" fill="none" stroke="#9db3b0" stroke-width="2"/>
+      <g fill="#0f2523" stroke="#5c7f7b" stroke-width="2">
+        <rect x="140" y="92" width="22" height="118" rx="2"/>
+        <rect x="430" y="82" width="22" height="146" rx="2"/>
+        <rect x="720" y="100" width="22" height="146" rx="2"/>
+        <rect x="1010" y="94" width="22" height="170" rx="2"/>
+      </g>
+      <path d="M0 200 L151 205 L441 222 L731 240 L1021 258 L1200 266" fill="none" stroke="#2f8f86" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+      <path d="M0 200 L151 205 L441 222 L731 240 L1021 258 L1200 266" fill="none" stroke="#5fe0c8" stroke-width="2"/>
+      <path class="hgl" d="M0 150 L151 158 L441 176 L731 196 L1021 214 L1200 224" fill="none" stroke="#5fe0c8" stroke-width="2.5"/>
+      <g class="lbl" font-family="Source Sans 3, sans-serif" font-size="14" fill="#9db3b0">
+        <text x="196" y="70">Existing ground</text>
+        <text x="500" y="166" fill="#5fe0c8">Hydraulic grade line</text>
+        <text x="790" y="262">Gravity main</text>
+        <text x="131" y="228">MH-1</text><text x="421" y="246">MH-2</text><text x="711" y="264">MH-3</text><text x="1001" y="284">MH-4</text>
+      </g>
+      <g class="lbl" font-family="Source Sans 3, sans-serif" font-size="12" fill="#5c7f7b">
+        <text x="137" y="20">0+000</text><text x="427" y="20">0+100</text><text x="717" y="20">0+200</text><text x="1007" y="20">0+300</text>
+      </g>
+    </svg>
+    
+    <svg class="scene" viewBox="0 0 1200 300" aria-hidden="true">
+      <rect width="1200" height="300" fill="url(#g)"/>
+      <rect x="0" y="100" width="1200" height="120" fill="#13201f"/>
+      <path d="M0 100H1200M0 220H1200" stroke="#9db3b0" stroke-width="2"/>
+      <path d="M0 160H1200" stroke="#5c7f7b" stroke-width="1.5" stroke-dasharray="26 18"/>
+      <path d="M0 250H1200" stroke="#5c7f7b" stroke-width="1.5" stroke-dasharray="4 6"/>
+      <path d="M180 170V238" stroke="#5c7f7b" stroke-width="3"/><circle cx="180" cy="238" r="5" fill="#0b1517" stroke="#9db3b0" stroke-width="2"/><path d="M320 170V238" stroke="#5c7f7b" stroke-width="3"/><circle cx="320" cy="238" r="5" fill="#0b1517" stroke="#9db3b0" stroke-width="2"/><path d="M700 170V238" stroke="#5c7f7b" stroke-width="3"/><circle cx="700" cy="238" r="5" fill="#0b1517" stroke="#9db3b0" stroke-width="2"/><path d="M860 170V238" stroke="#5c7f7b" stroke-width="3"/><circle cx="860" cy="238" r="5" fill="#0b1517" stroke="#9db3b0" stroke-width="2"/><path d="M1020 170V238" stroke="#5c7f7b" stroke-width="3"/><circle cx="1020" cy="238" r="5" fill="#0b1517" stroke="#9db3b0" stroke-width="2"/>
+      <rect x="505" y="176" width="30" height="20" fill="url(#rock)" stroke="#5c7f7b"/>
+      <path d="M0 170H1200" stroke="#2f6fc0" stroke-width="12" opacity=".55"/>
+      <path d="M520 170V74" stroke="#2f6fc0" stroke-width="8" opacity=".55"/>
+      <path class="hgl" d="M0 170H1200" stroke="#5aaeff" stroke-width="2.5"/>
+      <path class="hgl" d="M520 170V74" stroke="#5aaeff" stroke-width="2"/>
+      <path d="M470 162L490 178V162L470 178Z" fill="#0b1517" stroke="#5aaeff" stroke-width="2"/><path d="M550 162L570 178V162L550 178Z" fill="#0b1517" stroke="#5aaeff" stroke-width="2"/><path d="M512 118L528 138H512L528 118Z" fill="#0b1517" stroke="#5aaeff" stroke-width="2"/>
+      <circle cx="520" cy="62" r="13" fill="#0b1517" stroke="#5aaeff" stroke-width="2.5"/>
+      <path d="M520 49V75M507 62H533" stroke="#5aaeff" stroke-width="2"/>
+      <g class="lbl" font-family="Source Sans 3, sans-serif" font-size="14" fill="#9db3b0">
+        <text x="545" y="58" fill="#5aaeff">Fire hydrant</text>
+        <text x="535" y="125">Hydrant valve</text>
+        <text x="380" y="150">Tee and valves</text>
+        <text x="545" y="212">Thrust block</text>
+        <text x="900" y="194" fill="#5aaeff">Watermain</text>
+        <text x="40" y="270">Property line</text>
+        <text x="200" y="244">Curb stop</text>
+        <text x="735" y="244">Water services</text>
+        <text x="40" y="92">Edge of road</text>
+      </g>
+    </svg>
+    <svg class="scene" viewBox="0 0 1200 300" aria-hidden="true">
+      <rect width="1200" height="300" fill="url(#g)"/>
+      <defs><linearGradient id="soilr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b1d"/><stop offset="1" stop-color="#0b1517" stop-opacity="0"/></linearGradient><pattern id="agg" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#8a6a48"/><circle cx="8" cy="8" r="1.2" fill="#8a6a48"/></pattern>
+      <pattern id="agg2" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="2.6" fill="#6e5236"/><circle cx="12" cy="12" r="2" fill="#6e5236"/></pattern></defs>
+      <rect x="0" y="110" width="1200" height="190" fill="url(#soilr)"/>
+      <path d="M220 196H980L960 150H240Z" fill="url(#agg2)" stroke="#8a7560"/>
+      <path d="M240 150H960L960 122 600 112 240 122Z" fill="url(#agg)" stroke="#8a7560"/>
+      <path d="M240 122L600 104 960 122V128L600 112 240 128Z" fill="#2f2a26" stroke="#9db3b0" stroke-width="1.5"/>
+      <path d="M90 92H226V128H240V140H210V102H90Z" fill="#5b534a" stroke="#9db3b0" stroke-width="1.5"/>
+      <path d="M1110 92H974V128H960V140H990V102H1110Z" fill="#5b534a" stroke="#9db3b0" stroke-width="1.5"/>
+      <path d="M0 102H90M1110 102H1200" stroke="#9db3b0" stroke-width="2"/>
+      <path class="hgl" d="M300 96L600 82 900 96" fill="none" stroke="#e0a96d" stroke-width="2"/>
+      <g font-family="Source Sans 3, sans-serif" font-size="13" fill="#9db3b0"><circle cx="430" cy="232" r="10" fill="#0b1517" stroke="#5aaeff" stroke-width="2.5"/><text x="430" y="260" text-anchor="middle">Water</text><circle cx="600" cy="250" r="14" fill="#0b1517" stroke="#9db3b0" stroke-width="2.5"/><text x="600" y="282" text-anchor="middle">Sanitary</text><circle cx="770" cy="240" r="16" fill="#0b1517" stroke="#9db3b0" stroke-width="2.5"/><text x="770" y="274" text-anchor="middle">Storm</text></g>
+      <g class="lbl" font-family="Source Sans 3, sans-serif" font-size="14" fill="#9db3b0">
+        <text x="600" y="70" text-anchor="middle" fill="#e0a96d">2% crown each way</text>
+        <text x="100" y="80">Sidewalk</text>
+        <text x="1000" y="80">Curb and gutter</text>
+        <path d="M960 118H1010M960 138H1010M965 175H1010" stroke="#8a7560"/>
+        <text x="1016" y="122">Asphalt</text>
+        <text x="1016" y="142">Granular base</text>
+        <text x="1016" y="179">Granular subbase</text>
+        <text x="40" y="240">Subgrade</text>
+      </g>
+    </svg>
+    </div>
+    <div class="cap"><span id="cap">Sewer profile with hydraulic grade line</span><span>Illustrative drawings, not real projects</span></div>
+  </div>
+</section><section class="slide" id="contact" role="tabpanel" aria-labelledby="t-contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>I'm always glad to hear about roles in municipal infrastructure, water resources and construction delivery in British Columbia and the Yukon.</p>
+      <div class="consult">
+        <p>I'm also open to select consulting work:</p>
+        <ul class="svc">
+          <li><b>Site representative services.</b> Owner's or site representative support on civil and municipal construction: inspection, quantity verification, contractor coordination and daily reporting.</li>
+          <li><b>Crew training.</b> Practical training for construction and field crews, built from instructional material I've developed and used on real projects.</li>
+        </ul>
+        <p>If you have a project or a crew in mind, send me a note.</p>
+      </div>
+      <!-- <div class="btns"><a class="btn solid" href="resume.pdf">Download my résumé</a></div> -->
+    </div>
+    <ul class="links">
+      <li><a href="mailto:juancarlos904@gmail.com">Email <span>juancarlos904@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/jcsalcedo904/" rel="noopener">LinkedIn <span>in/jcsalcedo904</span></a></li>
+      <li><a href="https://github.com/juancarlos904" rel="noopener">GitHub <span>juancarlos904</span></a></li>
+    </ul>
+  </div>
+</section>
+  </div>
+</section>
+<script>
+{
+  const projects = [
+    {t:"Whistle Bend subdivision", m:"Whitehorse, YT · Associated Engineering · 2023–2026",
+     d:"Field inspection on a multi-phase land development in Whitehorse, including Phase 6 (175 lots) and inspection on Phases 7 and 9: contractor monitoring, quantity verification and daily reporting.",
+     k:["Civil inspection","Land development","Civil 3D","InfraWorks"]},
+    {t:"Sinclair Road Upgrades", m:"Saanich, BC · Associated Engineering",
+     d:"Urban municipal infrastructure upgrade in the District of Saanich. Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.",
+     k:["Municipal","Urban upgrades","Civil 3D"]},
+    {t:"Saanich municipal model", m:"InfraWorks model · May 2023",
+     d:"A municipal design model built from District of Saanich contours, with water, sewer and storm mains laid out in 3D.",
+     k:["InfraWorks","Civil 3D","Water · Sewer · Storm"]},
+    {t:"Water distribution improvement", m:"Portoviejo, Ecuador · Portoaguas EP · 2019",
+     d:"Modelled an existing distribution network in an underserved sector, identified pressure-loss areas and proposed system upgrades under a senior engineer.",
+     k:["WaterCAD","Civil 3D","ArcGIS","Hydraulic modelling"]},
+    {t:"Hydraulic stress in crops", m:"Drone thermal study · Jan 2020",
+     d:"A 14-day study using drone flights and FLIR thermal imaging, which showed how poor irrigation caused water stress across a crop.",
+     k:["FLIR Tools","Python","Irrigation"]},
+    {t:"Well sample mapping", m:"Courtenay, BC · ArcGIS · Apr 2023",
+     d:"A GIS map of well-water samples in Courtenay, filtered by proximity to main roads.",
+     k:["ArcGIS","Water quality","GIS analysis"]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("grid").innerHTML = projects.map(p => `
+    <article class="card">
+      <div class="ph">Photo to come</div>
+      <div class="body">
+        <h3>${esc(p.t)}</h3>
+        <div class="meta">${esc(p.m)}</div>
+        <p title="${esc(p.d)}">${esc(p.d)}</p>
+      </div>
+    </article>`).join("");
+  const grid=document.getElementById("grid"), prev=document.querySelector(".arw.prev"), next=document.querySelector(".arw.next");
+  const step=()=>{const c=grid.querySelector(".card");return c?c.getBoundingClientRect().width+16:300};
+  const arrows=()=>{prev.disabled=grid.scrollLeft<4;next.disabled=grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-4};
+  prev.addEventListener("click",()=>grid.scrollBy({left:-step()}));next.addEventListener("click",()=>grid.scrollBy({left:step()}));
+  grid.addEventListener("scroll",arrows,{passive:true});const gro=new ResizeObserver(arrows);gro.observe(grid);
+  const tabs=[...document.querySelectorAll(".tabs button")], scenes=[...document.querySelectorAll(".scene")];
+  const caps=["Sewer profile with hydraulic grade line","Watermain plan with hydrant, valves and services","Urban road cross-section with buried utilities"];
+  let cur=0, timer=null;
+  const show=i=>{cur=i;tabs.forEach((t,j)=>t.setAttribute("aria-selected",j===i));scenes.forEach((sc,j)=>sc.classList.toggle("on",j===i));document.getElementById("cap").textContent=caps[i];};
+  const stop=()=>{clearInterval(timer);timer=null};
+  const dam=document.getElementById("dam"), gb=document.getElementById("gatebtn");
+  const toggle=()=>{stop();const o=dam.classList.toggle("open");gb.textContent=o?"Close gate":"Open gate";document.getElementById("gatelbl").textContent="Spillway gate ("+(o?"open":"closed")+")"};
+  gb.addEventListener("click",toggle); dam.querySelector(".gate").addEventListener("click",toggle);
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const buoys=[...document.querySelectorAll(".buoy")], dtabs=[...document.querySelectorAll(".deckbar button")], slidesEl=document.getElementById("slides");
+  // what the model does for each section: gate open (flow) or closed (still reservoir)
+  const gateFor={"#about":false,"#education":false};
+  const setGate=o=>{if(dam.classList.contains("open")!==o) toggle()};
+  let go=(h,first)=>{
+    if(!document.querySelector(h+".slide")) h="#projects";
+    const o=gateFor[h]!==false;
+    if(!first){ setGate(o);  }
+    dam.dataset.water=h.slice(1);
+    document.querySelectorAll(".slide").forEach(sl=>sl.classList.toggle("on","#"+sl.id===h));
+    dtabs.forEach(t=>{const on=t.dataset.go===h;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on)t.scrollIntoView({block:"nearest",inline:"nearest"})});
+    buoys.forEach(x=>x.setAttribute("aria-current",x.getAttribute("href")===h));
+    slidesEl.scrollTop=0;
+    if(!first) history.replaceState(null,"",h);
+    if(innerWidth<900&&!first) document.querySelector(".deck").scrollIntoView({behavior:calm?"auto":"smooth"});
+  };
+
+  // ---- spillway model: discharge, reservoir level, regime, overtopping, sky, weather
+  const $=id=>document.getElementById(id), qIn=$("q"), hIn=$("h"), read=$("read"), lesson=$("lesson");
+  const floorY=x=>182+(x-568)*72/632;
+  const arrG=[...document.querySelectorAll("#arrs>g")];
+  const LESSON={
+    sub:"Subcritical (Fr < 1): deep, slow flow. Surface waves can still travel upstream, so conditions downstream control the water level.",
+    crit:"Critical (Fr ≈ 1): the flow passes with the least possible energy. Spillway crests are shaped around this point, and the water surface becomes wavy and unstable.",
+    sup:"Supercritical (Fr > 1): shallow, fast flow. Waves can't travel upstream, so the crest controls the flow. A stilling basin downstream has to dissipate this energy.",
+    dry:"The reservoir is below the spillway crest, so nothing spills. The dam is simply storing water.",
+    shut:"The gate is closed and holding back the reservoir. Open it to release flow down the chute.",
+    over:"Overtopping: the water is above the top of the walls. Uncontrolled overtopping can erode the structure and its foundation, and it is one of the leading causes of dam failures."};
+  const model=()=>{
+    const s=qIn.value/100, H=150-hIn.value*1.15; // reservoir surface y (lower y = higher water)
+    const over=H<58, spill=H<148, open=dam.classList.contains("open");
+    const Q=20+380*s, B=20, q=Q/B, Fr=.4+2.8*s, g=9.81, y=Math.cbrt(q*q/(g*Fr*Fr)), v=q/y;
+    const d=Math.max(6,Math.min(46,y*26)); // depth on screen (px)
+    const c0=floorY(568)-d, c1=254-d, mid=(H+c0)/2;
+    let fw,fs;
+    if(spill){fw=`M0 ${H}H430C470 ${H+2} 495 ${mid} 560 ${c0}L1200 ${c1}V300H0Z`;fs=`M0 ${H}H430C470 ${H+2} 495 ${mid} 560 ${c0}L1200 ${c1}`}
+    else{fw=`M0 ${H}H480V300H0Z`;fs=`M0 ${H}H480`}
+    $("fw").setAttribute("d",fw);$("fs").setAttribute("d",fs);
+    $("fs2").setAttribute("d",spill?`M560 ${c0+d*.55}L1200 ${c1+d*.55}`:"");
+    $("sw").setAttribute("d",`M0 ${H}H500V300H0Z`);$("sl").setAttribute("d",`M0 ${H}H500`);
+    const pos=[[140,(H+236)/2,0],[330,(H+236)/2,0],[640,floorY(640)-d/2,6.5],[860,floorY(860)-d/2,6.5],[1080,floorY(1080)-d/2,6.5]];
+    arrG.forEach((gEl,i)=>{const [x,yy,r]=pos[i];gEl.setAttribute("transform",`translate(${x} ${yy}) rotate(${r}) scale(${i>1?Math.max(.45,d/40):1})`);gEl.style.display=(spill||i<2)?"":"none"});
+    // overtopping sheet over the wall tops
+    const k=Math.max(4,(58-H)*.6);
+    $("ot").setAttribute("d",over?`M20 ${H}H470L545 ${Math.min(H,40)}L640 ${96-k}L1200 ${150-k}V150L640 96L545 42H470V58H20Z`:"");
+    dam.classList.toggle("over",over);
+    dam.style.setProperty("--spd",(spill?(3.4-2.9*s):6).toFixed(2)+"s");
+    // floating markers ride the water
+    const bs=[...document.querySelectorAll(".buoy")], tops=[H-22,H-22,(spill&&open?floorY(720)-d:floorY(720))-24,(spill&&open?floorY(900)-d:floorY(900))-24,(spill&&open?floorY(1080)-d:floorY(1080))-24];
+    bs.forEach((b,i)=>b.style.top=(tops[i]/3).toFixed(2)+"%");
+    const regime=Fr<.9?"sub":Fr<=1.1?"crit":"sup", name={sub:"Subcritical",crit:"Critical",sup:"Supercritical"}[regime];
+    if(over) read.innerHTML=`<b class="warn">Overtopping</b> · Q ${Math.round(Q)} m³/s`;
+    else if(!spill) read.innerHTML=`<b>No spill</b> · level below crest`;
+    else if(!open) read.innerHTML=`<b>Gate closed</b> · Q 0 m³/s`;
+    else read.innerHTML=`Q ${Math.round(Q)} m³/s · v ${v.toFixed(1)} m/s · depth ${y.toFixed(2)} m · Fr ${Fr.toFixed(2)} · <b>${name}</b>`;
+    lesson.textContent=over?LESSON.over:!spill?LESSON.dry:!open?LESSON.shut:LESSON[regime];
+  };
+  qIn.addEventListener("input",model);hIn.addEventListener("input",model);
+  new MutationObserver(model).observe(dam,{attributes:true,attributeFilter:["class"]});
+  // day / night
+  document.querySelectorAll("[data-tod]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tod]").forEach(x=>x.setAttribute("aria-pressed",x===b));dam.classList.toggle("day",b.dataset.tod==="day")}));
+  // weather particles
+  const cv=$("wx"), cx=cv.getContext("2d"); let wx="clear", parts=[], raf=0;
+  const size=()=>{const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio};
+  const cro=new ResizeObserver(size);cro.observe(cv);
+  const spawn=()=>{const n=wx==="snow"?140:wx==="rain"?220:0;parts=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),v:wx==="snow"?.0006+Math.random()*.0012:.012+Math.random()*.01,r:wx==="snow"?1+Math.random()*2.2:0,p:Math.random()*6}))};
+  const tick=()=>{const W=cv.width,Hh=cv.height;cx.clearRect(0,0,W,Hh);
+    if(wx==="snow"){cx.fillStyle="rgba(240,240,250,.85)";for(const o of parts){o.y+=o.v;o.p+=.02;o.x+=Math.sin(o.p)*.0004;if(o.y>1){o.y=0;o.x=Math.random()}cx.beginPath();cx.arc(o.x*W,o.y*Hh,o.r*devicePixelRatio,0,7);cx.fill()}}
+    if(wx==="rain"){cx.strokeStyle="rgba(190,210,235,.45)";cx.lineWidth=1.2*devicePixelRatio;cx.beginPath();for(const o of parts){o.y+=o.v;o.x-=o.v*.18;if(o.y>1){o.y=-.05;o.x=Math.random()*1.1}cx.moveTo(o.x*W,o.y*Hh);cx.lineTo((o.x-.004)*W,(o.y+.05)*Hh)}cx.stroke()}
+    if(wx!=="clear"&&!calm) raf=requestAnimationFrame(tick)};
+  document.querySelectorAll("[data-wx]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-wx]").forEach(x=>x.setAttribute("aria-pressed",x===b));wx=b.dataset.wx;cancelAnimationFrame(raf);size();spawn();tick()}));
+  model();
+  // each section sets the reservoir level and discharge, easing the sliders there
+  const PRESET={"#projects":[12,45],"#experience":[32,35],"#about":[null,52],"#skills":[75,40]};
+  let tw=0;
+  const ease=(h)=>{const p=PRESET[h];if(!p)return;cancelAnimationFrame(tw);
+    const q0=+qIn.value,h0=+hIn.value,q1=p[0]??q0,h1=p[1]??h0,t0=performance.now(),T=calm?0:1400;
+    const step=t=>{const k=T?Math.min(1,(t-t0)/T):1,e=k<.5?2*k*k:1-((-2*k+2)**2)/2;qIn.value=q0+(q1-q0)*e;hIn.value=h0+(h1-h0)*e;model();if(k<1)tw=requestAnimationFrame(step)};
+    tw=requestAnimationFrame(step)};
+  const go0=go; go=(h,first)=>{go0(h,first);if(!first)ease(document.querySelector(h+".slide")?h:"#projects")};
+  buoys.forEach(b=>b.addEventListener("click",e=>{e.preventDefault();go(b.getAttribute("href"))}));
+  dtabs.forEach((t,i)=>{t.addEventListener("click",()=>go(t.dataset.go));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=dtabs[(i+(e.key==="ArrowRight"?1:dtabs.length-1))%dtabs.length];go(n.dataset.go);n.focus()}})});
+  addEventListener("hashchange",()=>go(location.hash));
+  go(location.hash||"#projects",true);
+  tabs.forEach((t,i)=>t.addEventListener("click",()=>{stop();show(i)}));
+  document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){stop();const n=(cur+(e.key==="ArrowRight"?1:2))%3;show(n);tabs[n].focus()}});
+  show(1); // watermain is the default drawing in Systems
+}
+</script>
+</body>
+</html>
