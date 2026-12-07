@@ -88,8 +88,6 @@ nav ul a:hover{color:var(--ink)}
 #jump{pointer-events:none}#jump .roll{fill:#fbe7f7;opacity:.75;transform-box:fill-box;transform-origin:center;animation:roll 1.1s linear infinite}#jump .spray{animation:spray .9s ease-in-out infinite alternate}
 @keyframes roll{to{transform:rotate(-360deg)}}@keyframes spray{from{opacity:.25;transform:translateY(2px)}to{opacity:.9;transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){#jump .roll,#jump .spray{animation:none}}
-#bridge .car{animation:car 16s linear infinite}@keyframes car{0%{transform:translateX(-120px);opacity:0}4%{opacity:1}88%{opacity:1}100%{transform:translateX(572px);opacity:0}}
-@media (prefers-reduced-motion:reduce){#bridge .car{animation:none;opacity:0}}
 .buoy[aria-current=true]{background:#e86bd6;color:#1c121c}
 @media (prefers-reduced-motion:reduce){.drawer{transition:none}}
 #dam .gate{cursor:pointer;transition:transform 1.4s ease-in-out}
@@ -442,22 +440,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <g id="damsec" aria-hidden="true" pointer-events="none">
         <defs><linearGradient id="damg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d868f"/><stop offset=".5" stop-color="#a7afb6"/><stop offset="1" stop-color="#6f7881"/></linearGradient></defs>
         <path d="M446 196H494L588 336H404Z" fill="#6e4a2e" stroke="#c0703a" stroke-width="2"/><g fill="#8a6040" opacity=".8"><circle cx="440" cy="250" r="5"/><circle cx="470" cy="290" r="7"/><circle cx="520" cy="240" r="4"/><circle cx="540" cy="300" r="6"/><circle cx="455" cy="320" r="4"/><circle cx="500" cy="270" r="5"/></g>
+        <g id="crestbridge" opacity=".9">
+          <path d="M446 12L456 4H504L494 12Z" fill="#c3cad0" stroke="#2b3035" stroke-width="1"/>
+          <path d="M494 12L504 4V54L494 64Z" fill="#4c535a" stroke="#2b3035" stroke-width="1"/>
+          <path d="M446 12H494V64H446Z" fill="url(#damg)" stroke="#2b3035" stroke-width="1.5"/>
+          <path d="M446 12H494V18H446Z" fill="#2d2f33"/><path d="M446 15H494" stroke="#f5c518" stroke-width="1" stroke-dasharray="6 5"/>
+          <path d="M446 30H494M446 46H494" stroke="#5d656d" stroke-width="1"/><path d="M446 64H494" stroke="#1f2327" stroke-width="3"/>
+        </g>
         <path d="M470 236V336" stroke="#e86bd6" stroke-width="2" stroke-dasharray="6 5" opacity=".85"/>
         <text x="400" y="256" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="12" fill="#c9a9c4">Grout curtain</text>
-        <text x="440" y="2" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#d7dde2">Bridge over the spillway</text>
+        <text x="440" y="2" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#d7dde2">Crest road bridge</text>
       </g>
       <g class="gate" role="button" aria-label="Toggle spillway gate">
         <rect x="498" y="44" width="18" height="108" rx="1.5" fill="#f08a24" stroke="#3a1f08" stroke-width="2"/>
         <path d="M498 70H516M498 96H516M498 122H516" stroke="#7a3f0c" stroke-width="1.4"/><path d="M501 46V150" stroke="#ffc58a" stroke-width="1.2" opacity=".8"/>
       </g>
-      <path d="M494 24V152M520 24V152" stroke="#2b3035" stroke-width="3"/>
-      <g id="bridge" aria-hidden="true" pointer-events="none">
-        <path d="M446 12H562V26H446Z" fill="url(#damg)" stroke="#2b3035" stroke-width="1.5"/>
-        <path d="M446 12H562V17H446Z" fill="#2d2f33"/><path d="M446 14.5H562" stroke="#f5c518" stroke-width="1" stroke-dasharray="8 7"/>
-        <path d="M446 26L452 40H440ZM556 26L562 40H550Z" fill="#6f7881" stroke="#2b3035" stroke-width="1"/>
-        <g stroke="#b9c0c6" stroke-width="1"><path d="M446 6H562M450 12V6M470 12V6M490 12V6M510 12V6M530 12V6M550 12V6"/></g>
-        <g class="car"><rect x="-14" y="5" width="16" height="7" rx="2" fill="#5fe0c8" stroke="#0b1517" stroke-width=".8"/><rect x="-10" y="2" width="8" height="4" rx="1.5" fill="#bdf3e8" stroke="#0b1517" stroke-width=".6"/><circle cx="-10" cy="12.5" r="2" fill="#0b1517"/><circle cx="-1" cy="12.5" r="2" fill="#0b1517"/></g>
-      </g>
+      <path d="M494 14V152M520 14V152" stroke="#2b3035" stroke-width="3"/>
       <rect x="497" y="-6" width="20" height="18" rx="2" fill="#f5c518" stroke="#3a1f08" stroke-width="1.5"/>
       <text id="otlbl" x="690" y="70" font-family="Source Sans 3, sans-serif" font-size="16" font-weight="600" fill="#ff9a9a" class="otop">Overtopping</text>
       <g id="details" aria-hidden="true" pointer-events="none">
@@ -894,7 +892,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   const chuteY=x=>S.spill&&S.open?flowY(x):dryY(x);
   const surfY=x=>x<=470?S.H:x>=575?chuteY(x):S.H+(chuteY(575)-S.H)*(x-470)/105;
   const placeB=()=>{let y=surfY(bx),r=bx>=575&&bx<980?6.5:0;
-    if(bx>470&&bx<575){const t=(bx-470)/105,base=y;if(!(S.open&&S.spill)){y=base-Math.sin(Math.PI*t)*Math.max(0,base-34);r=-bdir*28*Math.cos(Math.PI*t)}else r=bx>540?6.5*(bx-540)/35:0}
+    if(bx>470&&bx<575){const t=(bx-470)/105,base=y;r=bx>540?6.5*(bx-540)/35:0}
     let V;
     if(phone.matches){const r=dam.getBoundingClientRect();if(r.height){const vw=Math.min(1200,300*r.width/r.height);V=[Math.max(0,Math.min(1200-vw,bx-vw*.4)),0,vw,300]}}
     else{const r=dam.getBoundingClientRect();if(r.height&&r.width){const ar=r.width/r.height,vh=Math.max(400,1200/ar),vw=vh*ar;V=[600-vw/2,-70-(vh-400)*.7,vw,vh];const ce=document.getElementById("ctrl"),k=Math.max(.68,Math.min(1,r.height/520));ce.style.transform=`scale(${k.toFixed(3)})`;ce.style.left=Math.min(r.width-275*k-10,(770-V[0])/V[2]*r.width).toFixed(0)+"px"}}
