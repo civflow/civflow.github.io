@@ -228,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .tl details ul{margin-top:8px;font-size:15px}
 /* gentle turquoise tint on section change */
 #watm stop{transition:stop-color 1.2s ease}
-#dam[data-water=experience] #watm stop:first-child{stop-color:#1f7d76}#dam[data-water=experience] #watm stop:last-child{stop-color:#0f4a46}#dam[data-water=about] #watm stop:first-child{stop-color:#2a5f9e}#dam[data-water=about] #watm stop:last-child{stop-color:#163463}#dam[data-water=skills] #watm stop:first-child{stop-color:#6a4fb0}#dam[data-water=skills] #watm stop:last-child{stop-color:#352560}#dam[data-water=education] #watm stop:first-child{stop-color:#9a6a2e}#dam[data-water=education] #watm stop:last-child{stop-color:#4d3416}#dam[data-water=systems] #watm stop:first-child{stop-color:#2f7a52}#dam[data-water=systems] #watm stop:last-child{stop-color:#173d29}#dam[data-water=projects] #watm stop:first-child{stop-color:#a83a5a}#dam[data-water=projects] #watm stop:last-child{stop-color:#55182b}#dam[data-water=consulting] #watm stop:first-child{stop-color:#2b6f8f}#dam[data-water=consulting] #watm stop:last-child{stop-color:#163a4b}#dam[data-water=contact] #watm stop:first-child{stop-color:#e86bd6}#dam[data-water=contact] #watm stop:last-child{stop-color:#a8459b}
+#dam[data-water=experience] #watm stop:first-child{stop-color:#1f7d76}#dam[data-water=experience] #watm stop:last-child{stop-color:#0f4a46}#dam[data-water=about] #watm stop:first-child{stop-color:#2a5f9e}#dam[data-water=about] #watm stop:last-child{stop-color:#163463}#dam[data-water=skills] #watm stop:first-child{stop-color:#6a4fb0}#dam[data-water=skills] #watm stop:last-child{stop-color:#352560}#dam[data-water=education] #watm stop:first-child{stop-color:#9a6a2e}#dam[data-water=education] #watm stop:last-child{stop-color:#4d3416}#dam[data-water=systems] #watm stop:first-child{stop-color:#2f7a52}#dam[data-water=systems] #watm stop:last-child{stop-color:#173d29}#dam[data-water=projects] #watm stop:first-child{stop-color:#a83a5a}#dam[data-water=projects] #watm stop:last-child{stop-color:#55182b}#dam[data-water=training] #watm stop:first-child{stop-color:#b0603a}#dam[data-water=training] #watm stop:last-child{stop-color:#5a2e1a}#dam[data-water=consulting] #watm stop:first-child{stop-color:#2b6f8f}#dam[data-water=consulting] #watm stop:last-child{stop-color:#163a4b}#dam[data-water=contact] #watm stop:first-child{stop-color:#e86bd6}#dam[data-water=contact] #watm stop:last-child{stop-color:#a8459b}
 #dam .flow>path:first-child{filter:none!important}
 
 /* model controls */
@@ -300,6 +300,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .samples .ph{aspect-ratio:16/9;font-size:12px;border-radius:10px;padding:6px}
 @media (max-width:600px){.pkgs{grid-template-columns:minmax(0,1fr)}}
+
+#training .svccard.lead{max-width:1100px}
+#training .samples{max-width:760px}
+.svcwide{max-width:760px}
+.svccard .btns{margin-top:12px}
+.contact .cform{margin-top:6px}
 </style>
 </head>
 <body class="app">
@@ -351,7 +357,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </svg>
     <canvas id="wx" aria-hidden="true"></canvas>
     <button class="gatebtn" id="gatebtn" type="button">Close gate</button>
-    <nav class="buoys" aria-label="Sections"><a class="buoy" href="#projects" style="left:12.50%;top:22.67%">Projects</a><a class="buoy" href="#experience" style="left:27.50%;top:22.67%">Experience</a><a class="buoy" href="#about" style="left:60.00%;top:44.00%">About</a><a class="buoy" href="#skills" style="left:75.00%;top:51.33%">Skills</a><a class="buoy" href="#contact" style="left:90.00%;top:59.33%">Contact</a></nav>
+    <nav class="buoys" aria-label="Sections"><a class="buoy" href="#projects" data-x="150" style="left:12.50%">Projects</a><a class="buoy" href="#experience" data-x="330" style="left:27.50%">Experience</a><a class="buoy" href="#about" data-x="680" style="left:56.67%">About</a><a class="buoy" href="#skills" data-x="820" style="left:68.33%">Skills</a><a class="buoy" href="#training" data-x="960" style="left:80.00%">Training</a><a class="buoy" href="#contact" data-x="1100" style="left:91.67%">Contact</a></nav>
     </div>
     <div class="ctrl" aria-label="Spillway model controls">
       <label class="sl">Discharge <input type="range" id="q" min="0" max="100" value="12"></label>
@@ -365,7 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </main>
 <section class="deck" aria-label="Portfolio sections">
-  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-consulting" data-go="#consulting" aria-selected="false" aria-controls="consulting">Consulting</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
+  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-training" data-go="#training" aria-selected="false" aria-controls="training">Training</button><button role="tab" id="t-consulting" data-go="#consulting" aria-selected="false" aria-controls="consulting">Consulting</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
   <div class="slides" id="slides">
 <section class="slide" id="projects" role="tabpanel" aria-labelledby="t-projects">
   <div class="wrap">
@@ -591,10 +597,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <div class="cap"><span id="cap">Sewer profile with hydraulic grade line</span><span>Illustrative drawings, not real projects</span></div>
   </div>
-</section><section class="slide" id="consulting" role="tabpanel" aria-labelledby="t-consulting">
-  <div class="wrap consultg">
-    <h2>Consulting</h2>
-    <div class="svcs">
+</section><section class="slide" id="training" role="tabpanel" aria-labelledby="t-training">
+  <div class="wrap">
+    <h2>Training</h2>
       <article class="svccard lead">
         <h3>Municipal crew training</h3>
         <p>Practical, field-ready training for municipal infrastructure crews, built from instructional material I've developed and used on real municipal and land development projects.</p>
@@ -609,33 +614,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <div class="ph">Sample slide to come</div>
           <div class="ph">Sample slide to come</div>
         </div>
+        <div class="btns"><a class="btn solid" href="#contact" data-jump="#contact" data-svc="Crew training: half-day session">Book a session</a></div>
       </article>
+  </div>
+</section><section class="slide" id="consulting" role="tabpanel" aria-labelledby="t-consulting">
+  <div class="wrap">
+    <h2>Consulting</h2>
+    <div class="svcwide">
       <article class="svccard">
         <h3>Site representative services</h3>
         <p>Owner's or site representative support on civil and municipal construction: inspection, quantity verification, contractor coordination and daily reporting.</p>
+      
+        <div class="btns"><a class="btn solid" href="#contact" data-jump="#contact" data-svc="Site representative services">Ask about a project</a></div>
       </article>
     </div>
-    <form class="cform" id="cform" novalidate>
-      <h3>Book training or ask about a project</h3>
-      <div class="frow">
-        <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
-        <label>Email<input name="email" id="f-email" type="email" autocomplete="email" required></label>
-      </div>
-      <div class="frow">
-        <label>Organization <small>(optional)</small><input name="organization" id="f-org" autocomplete="organization"></label>
-        <label>I'm interested in<select name="service" id="f-svc"><option>Crew training: half-day session</option><option>Crew training: full-day session</option><option>Site representative services</option><option>Something else</option></select></label>
-      </div>
-      <label>Message<textarea name="message" id="f-msg" rows="3" required></textarea></label>
-      <div class="fend"><button class="btn solid" type="submit">Send message</button><p class="fstat" id="fstat" role="status"></p></div>
-    </form>
   </div>
 </section><section class="slide" id="contact" role="tabpanel" aria-labelledby="t-contact">
   <div class="wrap contact">
     <div>
       <h2>Let's talk</h2>
       <p>I'm always glad to hear about roles in municipal infrastructure, water resources and construction delivery in British Columbia and the Yukon.</p>
-      <p class="consult">Looking for crew training or a site representative? See <a href="#consulting" data-jump="#consulting">Consulting</a> for services and a quick contact form.</p>
       <!-- <div class="btns"><a class="btn solid" href="resume.pdf">Download my résumé</a></div> -->
+    <form class="cform" id="cform" novalidate>
+      <h3>Send me a message</h3>
+      <div class="frow">
+        <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
+        <label>Email<input name="email" id="f-email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="frow">
+        <label>Organization <small>(optional)</small><input name="organization" id="f-org" autocomplete="organization"></label>
+        <label>I'm interested in<select name="service" id="f-svc"><option>Crew training: half-day session</option><option>Crew training: full-day session</option><option>Site representative services</option><option>A job opportunity</option><option>Something else</option></select></label>
+      </div>
+      <label>Message<textarea name="message" id="f-msg" rows="3" required></textarea></label>
+      <div class="fend"><button class="btn solid" type="submit">Send message</button><p class="fstat" id="fstat" role="status"></p></div>
+    </form>
     </div>
     <ul class="links">
       <li><a href="mailto:juancarlos904@gmail.com">Email <span>juancarlos904@gmail.com</span></a></li>
@@ -749,8 +761,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     dam.classList.toggle("over",over);
     dam.style.setProperty("--spd",(spill?(3.4-2.9*s):6).toFixed(2)+"s");
     // floating markers ride the water
-    const bs=[...document.querySelectorAll(".buoy")], tops=[H-22,H-22,(spill&&open?floorY(720)-d:floorY(720))-24,(spill&&open?floorY(900)-d:floorY(900))-24,(spill&&open?floorY(1080)-d:floorY(1080))-24];
-    bs.forEach((b,i)=>b.style.top=(tops[i]/3).toFixed(2)+"%");
+    document.querySelectorAll(".buoy").forEach(b=>{const x=+b.dataset.x,t=x<500?H-22:(spill&&open?floorY(x)-d:floorY(x))-24;b.style.top=(t/3).toFixed(2)+"%"});
     const regime=Fr<.9?"sub":Fr<=1.1?"crit":"sup", name={sub:"Subcritical",crit:"Critical",sup:"Supercritical"}[regime];
     if(over) read.innerHTML=`<b class="warn">Overtopping</b> · Q ${Math.round(Q)} m³/s`;
     else if(!spill) read.innerHTML=`<b>No spill</b> · level below crest`;
@@ -774,7 +785,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   document.querySelectorAll("[data-wx]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-wx]").forEach(x=>x.setAttribute("aria-pressed",x===b));wx=b.dataset.wx;cancelAnimationFrame(raf);size();spawn();tick()}));
   model();
   // each section sets the reservoir level and discharge, easing the sliders there
-  const PRESET={"#projects":[12,45],"#experience":[32,35],"#about":[null,52],"#skills":[75,40]};
+  const PRESET={"#projects":[12,45],"#experience":[32,35],"#about":[null,52],"#skills":[75,40],"#training":[55,45]};
   let tw=0;
   const ease=(h)=>{const p=PRESET[h];if(!p)return;cancelAnimationFrame(tw);
     const q0=+qIn.value,h0=+hIn.value,q1=p[0]??q0,h1=p[1]??h0,t0=performance.now(),T=calm?0:1400;
@@ -810,7 +821,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     const body=`Name: ${d.name}\nEmail: ${d.email}\nOrganization: ${d.organization||"-"}\nInterested in: ${d.service}\n\n${d.message}`;
     location.href=`mailto:${TO}?subject=${encodeURIComponent("Consulting inquiry: "+d.service)}&body=${encodeURIComponent(body)}`;
     fstat.textContent="Your email app should open with the message ready to send. If it doesn't, email me at "+TO+"."});
-  document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.jump)}));
+  document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(a.dataset.svc)document.getElementById("f-svc").value=a.dataset.svc;go(a.dataset.jump);if(a.dataset.svc)setTimeout(()=>document.getElementById("f-name").focus({preventScroll:true}),50)}));
   addEventListener("hashchange",()=>go(location.hash));
   go(location.hash||"#projects",true);
   tabs.forEach((t,i)=>t.addEventListener("click",()=>{stop();show(i)}));
