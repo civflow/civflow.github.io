@@ -415,9 +415,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <g class="day-only"><circle cx="150" cy="-34" r="18" fill="#ffd98a" opacity=".9"/><circle cx="150" cy="-34" r="30" fill="#ffd98a" opacity=".15"/></g>
       <g id="farlake" aria-hidden="true">
         <path d="M-1000 22L-760 4L-560 16L-360 -2L-160 14L40 0L220 12L420 2L470 8V60H-1000Z" fill="#1b141e"/>
-        <path id="lake" d="M-1000 30H446V60H-1000Z" fill="url(#watm)" opacity=".55" style="display:none"/><path d="M-1000 22H446V60H-1000Z" fill="#8f979f" stroke="#2b3035" stroke-width="1"/><path d="M-1000 40H446M-900 22V60M-760 22V60M-620 22V60M-480 22V60M-340 22V60M-200 22V60M-60 22V60M80 22V60M220 22V60M360 22V60" stroke="#6a737c" stroke-width="1"/>
+        <path id="lake" d="M-1000 30H446V60H-1000Z" fill="url(#watm)" opacity=".55" style="display:none"/><path d="M-1000 14H446V60H-1000Z" fill="#8a9199" stroke="#2b3035" stroke-width="1"/><path d="M-1000 18H446M-1000 56H446" stroke="#e6eaee" stroke-width="1.2"/><path d="M-1000 37H446" stroke="#f5c518" stroke-width="2.2" stroke-dasharray="16 12"/>
         <path id="lakeln" d="M-1000 30H470" stroke="#f6c4ee" stroke-width="1" opacity="0" stroke-dasharray="10 8"/>
-                <g id="road"><path d="M-1000 14H446V22H-1000Z" fill="#2d2f33" stroke="#9aa3ab" stroke-width="1"/><path d="M-1000 18H446" stroke="#f5c518" stroke-width="1.2" stroke-dasharray="10 9"/>
+                <g id="road">
         <path d="M-1000 12H446" stroke="#b9c0c6" stroke-width="1"/><path d="M-980 12V6M-900 12V6M-820 12V6M-740 12V6M-660 12V6M-580 12V6M-500 12V6M-420 12V6M-340 12V6M-260 12V6M-180 12V6M-100 12V6M-20 12V6M60 12V6M140 12V6M220 12V6M300 12V6M380 12V6M-1000 6H446" stroke="#b9c0c6" stroke-width="1"/></g>
       </g>
       <path d="M-1000 58H470V42H545L640 96L1200 150L2200 150V700H-1000Z" fill="url(#conc)" stroke="#b79ab3" stroke-width="1.5"/>
@@ -440,16 +440,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <g id="damsec" aria-hidden="true" pointer-events="none">
         <defs><linearGradient id="damg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d868f"/><stop offset=".5" stop-color="#a7afb6"/><stop offset="1" stop-color="#6f7881"/></linearGradient></defs>
         <path d="M446 196H494L588 336H404Z" fill="#6e4a2e" stroke="#c0703a" stroke-width="2"/><g fill="#8a6040" opacity=".8"><circle cx="440" cy="250" r="5"/><circle cx="470" cy="290" r="7"/><circle cx="520" cy="240" r="4"/><circle cx="540" cy="300" r="6"/><circle cx="455" cy="320" r="4"/><circle cx="500" cy="270" r="5"/></g>
-        <g id="crestbridge" opacity=".9">
-          <path d="M446 12L456 4H504L494 12Z" fill="#c3cad0" stroke="#2b3035" stroke-width="1"/>
-          <path d="M494 12L504 4V54L494 64Z" fill="#4c535a" stroke="#2b3035" stroke-width="1"/>
-          <path d="M446 12H494V64H446Z" fill="url(#damg)" stroke="#2b3035" stroke-width="1.5"/>
-          <path d="M446 12H494V18H446Z" fill="#2d2f33"/><path d="M446 15H494" stroke="#f5c518" stroke-width="1" stroke-dasharray="6 5"/>
-          <path d="M446 30H494M446 46H494" stroke="#5d656d" stroke-width="1"/><path d="M446 64H494" stroke="#1f2327" stroke-width="3"/>
+        <g id="crest">
+          <path d="M446 14H494V196H446Z" fill="url(#damg)" stroke="#2b3035" stroke-width="1.5"/>
+          <path d="M446 18H494M446 56H494" stroke="#e6eaee" stroke-width="1.2"/><path d="M446 37H494" stroke="#f5c518" stroke-width="2.2" stroke-dasharray="16 12"/>
+          <path d="M446 90H494M446 130H494M446 170H494" stroke="#5d656d" stroke-width="1"/>
         </g>
         <path d="M470 236V336" stroke="#e86bd6" stroke-width="2" stroke-dasharray="6 5" opacity=".85"/>
         <text x="400" y="256" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="12" fill="#c9a9c4">Grout curtain</text>
-        <text x="440" y="2" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#d7dde2">Crest road bridge</text>
+        <text x="440" y="2" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#d7dde2">Dam crest road</text>
       </g>
       <g class="gate" role="button" aria-label="Toggle spillway gate">
         <rect x="498" y="44" width="18" height="108" rx="1.5" fill="#f08a24" stroke="#3a1f08" stroke-width="2"/>
