@@ -63,7 +63,7 @@ nav ul a:hover{color:var(--ink)}
 @keyframes bob{50%{transform:translate(-50%,calc(-50% - 4px))}}
 #dam.surge .arr{animation-duration:.55s}#dam.surge .hgl{animation-duration:.6s}
 #dam.surge .flow>path:first-child{filter:brightness(1.35) saturate(1.2);transition:filter .3s}
-@media (max-width:760px){#dam{height:210px}.buoys{position:static;display:flex;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px) 0}.buoy{position:static;transform:none;animation:none}.buoy::after{display:none}.gatebtn{position:static;margin:12px max(5vw,16px) 0}}
+@media (max-width:699px){#dam{height:210px}.buoys{position:static;display:flex;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px) 0}.buoy{position:static;transform:none;animation:none}.buoy::after{display:none}.gatebtn{position:static;margin:12px max(5vw,16px) 0}}
 .drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(620px,100vw);background:#0e1a1b;border-left:1px solid #3a2b39;box-shadow:-24px 0 60px rgba(0,0,0,.55);transform:translateX(105%);visibility:hidden;transition:transform .5s ease,visibility 0s .5s;z-index:20;display:flex;flex-direction:column}
 .drawer.open{transform:none;visibility:visible;transition:transform .5s ease}
 .dhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#120d13}
@@ -76,7 +76,7 @@ nav ul a:hover{color:var(--ink)}
 .dbody .band{padding:0;background:none}.dbody .wrap{max-width:none}.dbody h2{font-size:34px}
 .dbody .cols,.dbody .about,.dbody .skills,.dbody .edu,.dbody .contact,.dbody .grid{grid-template-columns:minmax(0,1fr)}
 .dbody .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.dbody .about .ph{max-width:220px}
-@media (min-width:761px){.dopen .gatebtn{right:auto;left:0}}
+@media (min-width:700px){.dopen .gatebtn{right:auto;left:0}}
 #beaver .bv{animation:bvbob 2.6s ease-in-out infinite}#beaver .tail{transform-box:fill-box;transform-origin:right center;animation:bvtail 2.6s ease-in-out infinite}#beaver .wake{opacity:0;transition:opacity .3s}#beaver.swim .wake{opacity:.55}
 @keyframes bvbob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.6px)}}@keyframes bvtail{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){#beaver .bv,#beaver .tail{animation:none}}
@@ -189,8 +189,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .slide .facts{margin-top:22px}.slide .note{margin:0 0 14px}
 .slide .profile{margin-top:0}.slide .tabs{padding-top:0}
 @media (max-width:899px){.deckbar{position:sticky;top:0;z-index:5}}
-@media (max-width:760px){.buoys{display:none}.damhero .cap span:first-child{display:none}}
-@media (min-width:900px) and (min-height:700px){
+@media (max-width:699px){.buoys{display:none}.damhero .cap span:first-child{display:none}}
+@media (min-width:700px) and (min-height:560px){
   body.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
   .dstage{max-width:min(1400px,max(880px,calc((100vh - 540px)*4)))}
   .damhero .cap{padding-block:6px}
@@ -219,7 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .arw:hover{background:var(--acc);color:#05201b}
 .arw.prev{left:-10px}.arw.next{right:-10px}
 .arw[disabled]{opacity:0;pointer-events:none}
-@media (min-width:900px) and (min-height:700px){
+@media (min-width:700px) and (min-height:560px){
   .slides{display:flex;flex-direction:column}
   .slide.on{flex:1;min-height:0}
   #projects.on{display:flex;flex-direction:column;padding-block:16px}
@@ -262,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 #dam.over #otlbl{animation:warn 1s ease-in-out infinite alternate}
 @keyframes warn{from{opacity:.45}}
 #dam .arr,#dam .hgl{animation-duration:var(--spd,1.8s)}
-@media (max-width:760px){.sl input{width:120px}.ctrl{gap:8px 12px}}
+@media (max-width:699px){.sl input{width:120px}.ctrl{gap:8px 12px}}
 @media (prefers-reduced-motion:reduce){#dam.over #otlbl{animation:none}}
 .consult p{margin:0 0 8px}.svc{margin:0 0 10px;padding-left:20px;color:var(--mute)}.svc li{margin-bottom:8px}.svc b{color:var(--ink)}
 
@@ -320,7 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .contact .cform{margin-top:6px}
 /* ---- phones */
 .top .role .loc::before{content:" · "}
-@media (max-width:760px){
+@media (max-width:699px){
   .top .role{font-size:14px;line-height:1.45}.top .role .loc{display:block;color:var(--mute);font-weight:500}.top .role .loc::before{content:none}
   #dam{height:230px}
   .read{white-space:normal}
@@ -331,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .deckbar{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
 }
 .ctlbtn{display:none}
-@media (max-width:760px) and (min-height:560px){
+@media (max-width:699px) and (min-height:560px){
   body.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
   .top{padding:10px 16px;gap:4px 16px}.top h1{font-size:24px}.top .role{font-size:12.5px;line-height:1.35}.top .role .loc{display:none}
   .toplinks a{font-size:13px}
@@ -348,7 +348,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .slides{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 }
 /* phones: compact sections that fit under the pinned spillway */
-@media (max-width:760px) and (min-height:560px){
+@media (max-width:699px) and (min-height:560px){
   .slide{padding:12px 14px 18px;font-size:15px;line-height:1.5}
   .slide h3{font-size:17px}
   .hscroll,.slide .tl,.slide .skills,.slide .edu{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
@@ -374,7 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 }
 /* ---- desktop: full-bleed scene, dam, lever console */
 #dam .lbl2{pointer-events:none}
-@media (min-width:761px){
+@media (min-width:700px){
   .dstage{max-width:none}
   #dam{height:clamp(260px,min(34vw,100vh - 380px),540px)}
   .damhero .cap{display:none}
@@ -401,14 +401,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 #dam3 .bv{animation:bvbob 2.6s ease-in-out infinite}#dam3 .tail{transform-box:fill-box;transform-origin:right center;animation:bvtail 2.6s ease-in-out infinite}#dam3 .wake{opacity:.5}
 .mk3{position:absolute;inset:0;pointer-events:none}.mk3 .buoy{pointer-events:auto}
 .gate3{position:absolute;right:16px;top:14px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#e8731c;color:#fff;font:700 15px "Source Sans 3",sans-serif;cursor:pointer;z-index:3}
-@media (max-width:760px){#dam3{height:260px}.mk3{display:none}.gate3{top:10px;right:10px}}
-@media (min-width:900px) and (min-height:700px){#dam3{height:clamp(280px,min(36vw,100vh - 400px),560px)}}
+@media (max-width:699px){#dam3{height:260px}.mk3{display:none}.gate3{top:10px;right:10px}}
+@media (min-width:700px) and (min-height:560px){#dam3{height:clamp(280px,min(36vw,100vh - 400px),560px)}}
 
 
 /* round 3 */
 .ctl3 .c3h{margin:0;font:700 15px Archivo,sans-serif;color:#f2e7c9;letter-spacing:.04em;text-transform:uppercase}
 .ctl3 .gate3{position:static!important;width:100%;margin:0}
-@media (min-width:761px){
+@media (min-width:700px){
  .dstage{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(230px,18vw,280px);max-width:none!important}
  #dam3{grid-column:1;grid-row:1}
  .mk3{inset:0 clamp(230px,18vw,280px) 0 0!important}
@@ -448,7 +448,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .ctl3 .chk{display:flex;align-items:center;gap:6px;cursor:pointer}.ctl3 .chk input{accent-color:#e8731c;width:18px;height:18px}
 .o3{grid-column:1/-1;margin:0;font-size:13px;color:#c7dde2;font-variant-numeric:tabular-nums}.o3 b{color:#ffb066;font-weight:600}
 .c3btn{display:none}
-@media (max-width:760px){.c3btn{display:block;position:absolute;left:10px;top:10px;z-index:3;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #2b4a52;background:rgba(11,21,23,.85);color:#e8f6f8;font:600 14px "Source Sans 3",sans-serif}
+@media (max-width:699px){.c3btn{display:block;position:absolute;left:10px;top:10px;z-index:3;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #2b4a52;background:rgba(11,21,23,.85);color:#e8f6f8;font:600 14px "Source Sans 3",sans-serif}
  .ctl3{display:none;top:56px;bottom:auto;left:10px;right:10px;max-width:none;grid-template-columns:1fr 1fr}.c3-open .ctl3{display:grid}.ctl3 input[type=range]{width:100%}}
 /* ---- palette tuned to the dam model: water teal, concrete, earth, gate orange */
 :root{--bg:#0a1418;--panel:#101e24;--panel2:#14262d;--line:#24404a;--ink:#e8f1f3;--mute:#a2b8bd;--acc:#7fd6e8;--acc2:#2a9fbf;--gate:#e8731c;--sand:#f2e7c9;--earth:#9b6538}
@@ -491,7 +491,7 @@ a:hover{color:#bff1ff}
 .wsch button[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
 .wsch button:focus-visible{outline:2px solid #7fd6e8;outline-offset:2px}
 .keyhint{font:600 12px "Source Sans 3",sans-serif;color:#8aa5ab}.keyhint kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid #3b5a62;border-bottom-width:2px;border-radius:4px;color:#e8f6f8;font:700 12px "Source Sans 3",sans-serif;text-align:center}
-@media (max-width:760px){.keyhint{display:none}}
+@media (max-width:699px){.keyhint{display:none}}
 
 #dam3 .tuck{display:none}#dam3 .dsl .legs{display:none}#dam3 .dsl .tuck{display:inline}#dam3 .dsl .dh{transform:rotate(-12deg);transform-box:fill-box;transform-origin:20% 90%}
 #dam3 .fj3{animation:fishj 3.4s ease-in-out infinite;transform-box:view-box}#dam3 .sp3{opacity:0;animation:splash 3.4s ease-out infinite}
@@ -513,8 +513,8 @@ a:hover{color:#bff1ff}
 .kt3{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}.kt3 span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#0b1517;border:1px solid #27454f;color:#9fc3cb}
 #grid .card{transition:transform .2s,border-color .2s,box-shadow .2s}#grid .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 #grid .card .more{margin-top:2px}
-@media (min-width:761px) and (max-height:1080px){#grid .card{flex-direction:row!important;aspect-ratio:auto!important;width:clamp(340px,30vw,420px)!important}#grid .card .th3{flex:0 0 36%;border-bottom:0;border-right:1px solid #27454f;min-height:0}#grid .card .body{flex:1;min-width:0;justify-content:center}#grid .card .cat3{font-size:9.5px;left:6px;top:6px;padding:2px 6px}#grid .card h3{font-size:16px}#grid .card .body p{display:none}#grid .card .kt3{flex-wrap:nowrap;overflow:hidden}#grid .card .kt3 span{flex:none}#grid .card .body{gap:5px!important;padding:10px 14px!important}}
-@media (max-width:760px){.phead3{display:block}.flt3{margin-top:10px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.flt3 button{flex:none}.sub3{font-size:14px}}
+@media (min-width:700px) and (max-height:1080px){#grid .card{flex-direction:row!important;aspect-ratio:auto!important;width:clamp(340px,30vw,420px)!important}#grid .card .th3{flex:0 0 36%;border-bottom:0;border-right:1px solid #27454f;min-height:0}#grid .card .body{flex:1;min-width:0;justify-content:center}#grid .card .cat3{font-size:9.5px;left:6px;top:6px;padding:2px 6px}#grid .card h3{font-size:16px}#grid .card .body p{display:none}#grid .card .kt3{flex-wrap:nowrap;overflow:hidden}#grid .card .kt3 span{flex:none}#grid .card .body{gap:5px!important;padding:10px 14px!important}}
+@media (max-width:699px){.phead3{display:block}.flt3{margin-top:10px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.flt3 button{flex:none}.sub3{font-size:14px}}
 
 
 /* v57 about */
@@ -615,6 +615,214 @@ a:hover{color:#bff1ff}
  #systems .stage{max-width:none!important;margin:0;min-height:0;height:100%;overflow:hidden!important;border:1px solid #27454f;border-radius:14px;background:#0b1517}
  #systems .scene{min-width:0!important;width:100%;height:100%}
  #systems .profile .cap{display:none}
+}
+
+/* ===== v64 tablets ===== */
+.slides.back .slide.on{animation-name:slidein-b}
+@keyframes slidein-b{from{opacity:0;transform:translateX(-28px)}}
+.mk3 .buoy::after{height:calc(clamp(22px,3.1vw,46px) + var(--lift,0px))!important}
+.keyhint .bvk{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;margin:0 1px;border:1px solid #3b5a62;border-bottom-width:2px;border-radius:5px;background:#0b171c;color:#e8f6f8;font:700 12px "Source Sans 3",sans-serif;cursor:pointer;vertical-align:middle;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.keyhint .bvk:hover,.keyhint .bvk.on{background:#e8731c;border-color:#e8731c;color:#fff}
+@media (pointer:coarse){
+ .keyhint .bvk{min-width:44px;height:38px;font-size:18px;border-radius:10px;margin:0 2px}
+ .ctl3 .keyhint{display:block!important;grid-column:1/-1}
+}
+@media (hover:none){#grid .card:hover{transform:none;box-shadow:none}}
+/* phones: the controls pop-over sits above the tab bar (the tab bar is a flex item with z-index 5) */
+@media (max-width:699px){.ctl3{z-index:9!important}}
+
+/* header: links pinned top-right so name + role keep the full width */
+@media (min-width:700px) and (max-width:1199px){
+ .top{position:relative}
+ .toplinks{position:absolute;top:14px;right:max(3vw,16px)}
+ .deckbar{gap:5px}
+ .deckbar button{padding:0 11px;font-size:14px}
+ .deckbar button::before{margin-right:6px;width:8px;height:8px}
+ .mk3 .buoy{min-width:86px!important;min-height:34px!important;padding:0 12px!important;font-size:14px!important}
+}
+
+/* app layout: the dam takes what is left after ~250px for the sections */
+@media (min-width:700px) and (min-height:560px){
+ #dam3{height:clamp(220px,min(36vw,100vh - 400px),560px);height:clamp(220px,min(36vw,100svh - 400px),560px)}
+ .slide .tl{grid-auto-columns:minmax(0,1fr)!important}
+ .slide .stage{max-width:none}
+}
+@media (min-width:700px) and (min-height:1081px){
+ #dam3{height:clamp(220px,min(36vw,100vh - 400px,60vh),900px);height:clamp(220px,min(36vw,100svh - 400px,60svh),900px)}
+}
+@media (min-width:700px) and (min-height:560px) and (max-height:699px){
+ .top{padding-block:8px}
+ .top h1{font-size:26px}
+ .top .role{font-size:13px;margin-top:1px}
+ .toplinks{top:8px}
+ .deckbar button{min-height:34px}
+ #dam3{height:clamp(200px,min(36vw,100vh - 350px),560px);height:clamp(200px,min(36vw,100svh - 350px),560px)}
+}
+#grid .card{max-height:520px}
+@media (min-width:700px) and (min-height:560px) and (max-height:759px) and (orientation:landscape){
+ .slide{padding-top:14px;padding-bottom:10px}
+ #systems .tabs{gap:6px!important}
+ #systems .tabs button{padding:7px 12px}
+ .ab3-card p{font-size:14px}
+ #skills .skills ul{gap:5px}
+ #skills .skills li{padding:2px 9px!important}
+ #skills .skills h3{margin-bottom:6px!important}
+}
+@media (min-width:960px) and (max-width:1100px) and (orientation:landscape){
+ .ct3-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* controls side panel: as tall as the dam, never taller; tightens on short screens */
+@media (min-width:700px){
+ .ctl3{contain:size;container-type:size;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;gap:9px 10px!important;scrollbar-width:thin;scrollbar-color:#2b4a52 transparent}
+ .ctl3>*{grid-column:1/-1;margin:0}
+ .ctl3 .seg{grid-column:1/-1}
+ .ctl3 .lever{grid-row:auto}
+ .ctl3 .c3h,.ctl3 .lever,.ctl3 .wsch,.ctl3 .keyhint{justify-self:center}
+ .ctl3 .c3h{text-align:center}
+}
+@media (min-width:700px) and (pointer:coarse){
+ .ctl3 .keyhint>span{display:none}
+ .ctl3 .keyhint{white-space:nowrap}
+}
+@container (max-height:440px){
+ .ctl3 .c3h{display:none}
+ .ctl3 .lever,.ctl3>label:not(.chk){grid-column:auto}
+ .ctl3 .lever{gap:4px;justify-self:stretch}
+ .ctl3 #lv3{width:46px;height:52px}
+ .ctl3>label:not(.chk){align-self:center}
+ .ctl3 .chk{grid-column:1}
+ .ctl3 .chk+.seg{grid-column:2}
+ .ctl3 .seg button{min-height:28px}
+}
+@container (max-height:300px){
+ .ctl3 .wsch>span,.ctl3 .o3{display:none}
+ .ctl3 .gate3{min-height:34px}
+ .ctl3 #lv3{width:40px;height:46px}
+ .ctl3 .wsch button{width:26px;height:26px}
+ .keyhint .bvk{height:32px}
+}
+
+/* ---- portrait tablets: full-width dam, controls strip under it, sections stacked */
+@media (min-width:700px) and (orientation:portrait) and (min-height:860px){
+ .dstage{--dh:clamp(300px,min(50vw,100vh - 726px),640px);--dh:clamp(300px,min(50vw,100svh - 726px),640px);grid-template-columns:minmax(0,1fr)!important}
+ #dam3{height:var(--dh)!important;grid-column:1;grid-row:1}
+ .mk3{inset:0 0 auto 0!important;height:var(--dh)}
+ #wx{height:var(--dh)!important;bottom:auto!important}
+ .ctl3{contain:none!important;container-type:normal!important;grid-column:1!important;grid-row:2!important;display:flex!important;flex-flow:row wrap!important;justify-content:center;align-items:center;gap:8px 20px!important;padding:10px 16px 8px!important;border-left:0!important;border-top:1px solid #24404a!important;overflow:visible!important;background:linear-gradient(180deg,#10222a,#0b171c)!important}
+ .ctl3>*{margin:0}
+ .ctl3 .c3h{display:none}
+ .ctl3 .gate3{width:auto!important;padding:0 20px!important}
+ .ctl3 label{width:auto!important}
+ .ctl3 label input[type=range]{width:120px!important}
+ .ctl3 .lever{display:flex!important;align-items:center;gap:6px}
+ .ctl3 #lv3{width:42px;height:48px}
+ .ctl3 .wsch div{gap:6px}
+ .ctl3 .wsch button{width:26px;height:26px}
+ .ctl3 .keyhint{margin:0}
+ .ctl3 .keyhint>span{display:inline!important}
+ .ctl3 .seg{width:auto!important;display:inline-flex!important}
+ .ctl3 .seg button{flex:none!important;padding:0 12px;min-height:32px}
+ .ctl3 .o3{flex-basis:100%;text-align:center;font-size:12.5px!important;line-height:1.35}
+ .deckbar{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:6px}
+ .slides{overscroll-behavior:contain}
+ .slide{padding:14px max(3vw,16px) 22px}
+
+ /* projects: card grid, scroll down for more */
+ #projects.on{display:block!important;padding-block:12px!important}
+ #projects .wrap{display:block!important}
+ #projects .carousel{flex:none}
+ .carousel .arw{display:none!important}
+ #grid{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;grid-auto-columns:auto!important;height:auto!important;overflow:visible!important;gap:14px!important;scroll-snap-type:none!important;padding:2px 2px 6px}
+ #grid .card{height:auto!important;width:auto!important;max-height:none;aspect-ratio:auto!important;flex-direction:column!important}
+ #grid .card .th3{flex:none!important;height:clamp(118px,16vw,170px);min-height:0;border-right:0!important;border-bottom:1px solid #27454f!important}
+ #grid .card .body{justify-content:flex-start!important;padding:12px 14px 14px!important;gap:5px!important;flex:1}
+ #grid .card .body p{display:-webkit-box!important}
+ #grid .card .kt3{flex-wrap:wrap!important;overflow:visible}
+ #grid .card .cat3{font-size:10.5px!important;left:8px!important;top:8px!important;padding:2px 8px!important}
+ #grid .card h3{font-size:16.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #grid .card .meta{white-space:normal}
+
+ /* experience: two-by-two timeline */
+ #experience .tl{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px;border:0!important;margin:4px 0 0!important;overflow:visible!important}
+ #experience .tl>li{padding:20px 0 0!important;border-top:2px solid var(--acc2)}
+ #experience .tl>li::before{left:0!important;top:-8px!important}
+ #experience .tl h3{font-size:20px}
+ #experience .tl .org{margin:2px 0 0}
+ #experience .tl details ul{max-width:none}
+
+ /* about: keep two columns */
+ #about .ab3{grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr)!important}
+ .ab3-pills{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+ /* skills: chip clouds */
+ #skills .skills{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important;grid-auto-columns:auto!important;gap:14px!important;overflow:visible!important}
+ #skills .skills section{padding:12px 16px!important;background:linear-gradient(180deg,#16292f,#112127);border:1px solid #27454f;border-top:3px solid #7a62c9}
+ #skills .skills h3{margin:0 0 8px!important;font-size:16px}
+ #skills .skills ul{display:flex;flex-wrap:wrap;gap:6px}
+ #skills .skills li{border:1px solid #2b4a52!important;border-radius:999px;padding:3px 10px!important;font-size:13.5px;line-height:1.3;background:#0b1517;color:#d5e4e8}
+
+ /* education: cards */
+ #education .edu{display:grid!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:14px!important;overflow:visible!important}
+ #education .edu article{padding:14px 16px!important;border-radius:14px;background:linear-gradient(180deg,#16292f,#112127);border:1px solid #27454f;border-top:3px solid #b8892f}
+ #education .ed3-certs ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+
+ /* systems: drawing tabs on top, drawing at its own shape */
+ #systems.on{display:block!important}
+ #systems>.wrap{display:none}
+ #systems .profile{display:block!important;padding:0!important;border:0!important;background:none!important;margin:0}
+ #systems .tabs{display:flex;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center;gap:8px!important;padding:0 0 12px!important}
+ #systems .tabs button{display:grid;text-align:left;min-height:0;padding:8px 14px;border-radius:12px;font-size:15px;line-height:1.2;border-color:#2b4a52;background:#0f1f25;color:var(--ink);border-left:4px solid var(--c)}
+ #systems .tabs button small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
+ #systems .tabs button[aria-selected=true]{background:var(--c);color:#0b1517}
+ #systems .tabs button[aria-selected=true] small{color:#0b1517;opacity:.8}
+ #systems .sy3-note{display:block;flex-basis:100%;text-align:center;margin:0;font-size:12px;color:#7f9aa1}
+ #systems .stage{height:auto!important;aspect-ratio:4/1;max-width:none!important;margin:0;overflow:hidden!important;border:1px solid #27454f;border-radius:14px;background:#0b1517}
+ #systems .scene{min-width:0!important;width:100%;height:100%}
+ #systems .profile .cap{display:none}
+
+ /* training: intro on top, two packages, samples */
+ #training.on{display:block!important}
+ #training .tr3{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"intro samples" "half full";gap:14px 16px!important;align-items:stretch;padding:14px 16px!important;max-width:none!important;margin:0}
+ #training .tr3-intro{grid-area:intro}
+ #training .tr3-intro h3{margin:0 0 6px}
+ #training .tr3-intro p{margin:0;font-size:15px;line-height:1.45}
+ #training .tr3-intro .btns{margin-top:12px}
+ #training .tr3-pkgs{display:contents!important}
+ #training .tr3-pkgs .pkg{margin:0}
+ #training .tr3-pkgs .pkg:first-child{grid-area:half}
+ #training .tr3-pkgs .pkg:last-child{grid-area:full}
+ #training .tr3-samples{grid-area:samples;display:flex;flex-direction:column;justify-content:center}
+ #training .tr3-samples .smh{margin:0 0 8px}
+ #training .samples{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none!important;gap:8px}
+ #training .samples .ph{aspect-ratio:4/3!important;font-size:11px}
+
+ /* contact: side + form */
+ #contact .ct3{grid-template-columns:minmax(210px,.8fr) minmax(0,1.7fr)!important}
+ .ct3-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .ct3-msg{grid-template-columns:minmax(0,1fr) auto!important}
+ .ct3-msg .fend{flex-direction:column!important;align-items:stretch!important;max-width:190px!important}
+}
+@media (min-width:880px) and (orientation:portrait) and (min-height:860px){
+ #about .ab3-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #skills .skills{grid-template-columns:minmax(0,1.45fr) minmax(0,1.15fr) minmax(0,.8fr)!important}
+ #education .edu{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #education .ed3-certs ul{grid-template-columns:1fr}
+}
+@media (min-width:700px) and (max-width:879px) and (orientation:portrait) and (min-height:860px){
+ #about .ab3-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #education .edu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #education .ed3-certs{grid-column:1/-1}
+ #skills .skills{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .top .role .loc{display:none}
+ .ab3-pills span{display:none}
+ .deckbar{gap:4px}
+ .deckbar button{padding:0 8px;font-size:13.5px}
+ .deckbar button::before{margin-right:5px}
+}
+@media (min-width:700px) and (max-width:789px) and (orientation:portrait) and (min-height:860px){
+ .deckbar button::before{display:none}
+ .deckbar button{padding:0 9px}
 }
 </style>
 </head>
@@ -725,7 +933,7 @@ a:hover{color:#bff1ff}
     <svg id="dam3" role="img" aria-label="Illustrative 3D model of an earth dam with a gated spillway; a beaver swims to each section"></svg>
     <nav class="mk3 buoys3" id="mk3" aria-label="Sections"></nav>
     <button class="c3btn" id="c3" type="button" aria-expanded="false" aria-controls="ctl3">Model controls</button>
-    <div class="ctl3" id="ctl3" aria-label="Dam model controls"><h3 class="c3h">Controls</h3><button class="gate3" id="gate3" type="button">Open gates</button><div class="lever"><span>Flow lever <b id="g3v">100%</b></span><svg id="lv3" viewBox="0 0 70 80" width="62" height="70" role="slider" tabindex="0" aria-label="Flow lever: gate opening" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><rect x="8" y="62" width="54" height="12" rx="4" fill="#3a4a50" stroke="#111"/><path d="M14 62A21 21 0 0 1 56 62" fill="none" stroke="#2b3a40" stroke-width="6"/><g id="lvrod"><line x1="35" y1="66" x2="35" y2="16" stroke="#c9ced0" stroke-width="5" stroke-linecap="round"/><circle cx="35" cy="14" r="8" fill="#e8731c" stroke="#2a1a12" stroke-width="2"/></g><circle cx="35" cy="66" r="5" fill="#59646a" stroke="#111"/></svg><input type="range" id="g3" min="0" max="100" value="100" hidden></div><label>Reservoir level <b id="h3v"></b><input type="range" id="h3" min="16" max="31" value="22"></label><div class="wsch" role="group" aria-label="Water colour"><span>Water colour <b id="wsv">By section</b></span><div><button type="button" data-wc="section" title="By section" aria-pressed="true" style="background:conic-gradient(#2a9fbf,#7a62c9,#b8892f,#c8703a,#d0609f,#2a9fbf)"></button><button type="button" data-wc="teal" title="Teal" aria-pressed="false" style="background:#2a9fbf"></button><button type="button" data-wc="glacier" title="Glacier" aria-pressed="false" style="background:#6ec8de"></button><button type="button" data-wc="silt" title="Silty" aria-pressed="false" style="background:#96764a"></button><button type="button" data-wc="deep" title="Deep" aria-pressed="false" style="background:#1a4880"></button></div></div><p class="keyhint">Beaver: <kbd>←</kbd> <kbd>→</kbd> swim · <kbd>↑</kbd> jump</p><label class="chk"><input type="checkbox" id="l3"> Labels</label><div class="seg" role="group" aria-label="Time of day"><button type="button" data-tod="night" aria-pressed="true">Night</button><button type="button" data-tod="day" aria-pressed="false">Day</button></div><div class="seg" role="group" aria-label="Weather"><button type="button" data-wx="clear" aria-pressed="true">Clear</button><button type="button" data-wx="rain" aria-pressed="false">Rain</button><button type="button" data-wx="snow" aria-pressed="false">Snow</button></div><p class="o3" id="o3" aria-live="polite"></p></div>
+    <div class="ctl3" id="ctl3" aria-label="Dam model controls"><h3 class="c3h">Controls</h3><button class="gate3" id="gate3" type="button">Open gates</button><div class="lever"><span>Flow lever <b id="g3v">100%</b></span><svg id="lv3" viewBox="0 0 70 80" width="62" height="70" role="slider" tabindex="0" aria-label="Flow lever: gate opening" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><rect x="8" y="62" width="54" height="12" rx="4" fill="#3a4a50" stroke="#111"/><path d="M14 62A21 21 0 0 1 56 62" fill="none" stroke="#2b3a40" stroke-width="6"/><g id="lvrod"><line x1="35" y1="66" x2="35" y2="16" stroke="#c9ced0" stroke-width="5" stroke-linecap="round"/><circle cx="35" cy="14" r="8" fill="#e8731c" stroke="#2a1a12" stroke-width="2"/></g><circle cx="35" cy="66" r="5" fill="#59646a" stroke="#111"/></svg><input type="range" id="g3" min="0" max="100" value="100" hidden></div><label>Reservoir level <b id="h3v"></b><input type="range" id="h3" min="16" max="31" value="22"></label><div class="wsch" role="group" aria-label="Water colour"><span>Water colour <b id="wsv">By section</b></span><div><button type="button" data-wc="section" title="By section" aria-pressed="true" style="background:conic-gradient(#2a9fbf,#7a62c9,#b8892f,#c8703a,#d0609f,#2a9fbf)"></button><button type="button" data-wc="teal" title="Teal" aria-pressed="false" style="background:#2a9fbf"></button><button type="button" data-wc="glacier" title="Glacier" aria-pressed="false" style="background:#6ec8de"></button><button type="button" data-wc="silt" title="Silty" aria-pressed="false" style="background:#96764a"></button><button type="button" data-wc="deep" title="Deep" aria-pressed="false" style="background:#1a4880"></button></div></div><p class="keyhint bvpad" role="group" aria-label="Steer the beaver">Beaver: <button type="button" class="bvk" data-bk="-1" aria-label="Swim left (hold)">←</button> <button type="button" class="bvk" data-bk="1" aria-label="Swim right (hold)">→</button> <span>swim ·</span> <button type="button" class="bvk" data-bk="j" aria-label="Jump">↑</button> <span>jump</span></p><label class="chk"><input type="checkbox" id="l3"> Labels</label><div class="seg" role="group" aria-label="Time of day"><button type="button" data-tod="night" aria-pressed="true">Night</button><button type="button" data-tod="day" aria-pressed="false">Day</button></div><div class="seg" role="group" aria-label="Weather"><button type="button" data-wx="clear" aria-pressed="true">Clear</button><button type="button" data-wx="rain" aria-pressed="false">Rain</button><button type="button" data-wx="snow" aria-pressed="false">Snow</button></div><p class="o3" id="o3" aria-live="polite"></p></div>
     <canvas id="wx" aria-hidden="true"></canvas>
     <button class="gatebtn" id="gatebtn" type="button">Close gate</button>
     <button class="ctlbtn" id="ctlbtn" type="button" aria-expanded="false" aria-controls="ctrl">Model controls</button>
@@ -1151,7 +1359,7 @@ const gro=new ResizeObserver(arrows);gro.observe(grid);
     buoys.forEach(x=>x.setAttribute("aria-current",x.getAttribute("href")===h));
     slidesEl.scrollTop=0;
     if(!first) history.replaceState(null,"",h);
-    if(innerWidth<900&&!(innerWidth<=760&&innerHeight>=560)&&!first) document.querySelector(".deck").scrollIntoView({behavior:calm?"auto":"smooth"});
+    if(innerHeight<560&&!first) document.querySelector(".deck").scrollIntoView({behavior:calm?"auto":"smooth"});
   };
 
   // ---- spillway model: discharge, reservoir level, regime, overtopping, sky, weather
@@ -1166,7 +1374,7 @@ const gro=new ResizeObserver(arrows);gro.observe(grid);
     shut:"The gate is closed and holding back the reservoir. Open it to release flow down the chute.",
     over:"Overtopping: the water is above the top of the walls. Uncontrolled overtopping can erode the structure and its foundation, and it is one of the leading causes of dam failures."};
   // beaver: swims (and leaps the gate) to the marker of the current section
-  const phone=matchMedia("(max-width:760px)");const ZOOM=.86,dets=[...document.querySelectorAll("#details .det")];addEventListener("resize",()=>placeB());
+  const phone=matchMedia("(max-width:699px)");const ZOOM=.86,dets=[...document.querySelectorAll("#details .det")];addEventListener("resize",()=>placeB());
   const BX={"#projects":150,"#experience":330,"#about":680,"#skills":820,"#education":865,"#systems":915,"#training":960,"#consulting":1030,"#contact":1218};
   const bvEl=document.getElementById("beaver"); let S={H:100,d:20,spill:true,open:true}, bx=BX["#projects"]-68, bt=bx, bdir=1, braf=0, blast=0;
   const lerp=(a,b,t)=>a+(b-a)*t;
@@ -1298,7 +1506,7 @@ const P={H:[32,'Dam height (m)',10,50,1],C:[25,'Crest width (m)',4,30,1],SU:[1.2
 SD:[1.25,'Downstream slope (H:1V)',0.5,4,0.25],L:[130,'Length into depth (m)',30,160,5],FB:[10,'Freeboard (m)',1,15,1],A:[122,'View angle (°)',30,150,1],EC:[14,'Spillway crest height (m)',5,28,1],WC:[18,'Spillway width (m)',10,40,1],NB:[3,'Gate bays',1,5,1],SC:[4.5,'Chute slope (H:1V)',1,8,0.5],OL:[40,'Outlet channel length (m)',0,100,5]};
 const V={labels:false,zoom:false,open:false,gset:1,gp:0,head:0,tail:0,bdir:1};for(const k in P)V[k]=P[k][0];
 const svg=document.getElementById('dam3');let VW=1200,VH=420;
-const fitBox=()=>{const r=svg.getBoundingClientRect();if(r.width&&r.height){VW=1200;VH=1200*r.height/r.width}};
+const fitBox=()=>{const r=svg.getBoundingClientRect();if(r.width&&r.height){VW=1200;VH=1200*r.height/r.width;if(!V.phone)V.sk=Math.min(1,508/VH)}};
 function draw(){
  let {H,C,SU,SD,L,FB,A}=V, W=H-FB-(V.dd||0), u=SU*H, B=u+C+SD*H, R=u+30, D=Math.max(40,SU*0+(()=>{const yo=Math.min(V.EC,H-V.FB-1)-3;return u-1+9+V.SC*yo+3.2+36+V.OL-(u+C+SD*H)+12})());
  const kx=-Math.cos(A*Math.PI/180)*0.9, ky=Math.sin(A*Math.PI/180)*0.9;
@@ -1484,7 +1692,7 @@ hIn.addEventListener('input',()=>{V.FB=V.H-(+hIn.value);draw();if(tgt)tgt.x=stop
 lIn.addEventListener('change',()=>{V.labels=lIn.checked;kick()});
 document.querySelectorAll('.ctl3 [data-tod]').forEach(b=>b.addEventListener('click',()=>{V.day=b.dataset.tod==='day';document.body.classList.toggle('day3',V.day);kick()}));
 {const cb=$('c3');cb.addEventListener('click',()=>{const o=document.body.classList.toggle('c3-open');cb.setAttribute('aria-expanded',o);cb.textContent=o?'Hide controls':'Model controls'})}
-const ph=matchMedia('(max-width:760px)');const setPh=()=>{V.phone=ph.matches;V.sk=ph.matches?0.82:1};setPh();ph.addEventListener('change',()=>{setPh();kick()});
+const ph=matchMedia('(max-width:699px)');const setPh=()=>{V.phone=ph.matches;V.sk=ph.matches?0.82:Math.min(1,508/VH)};setPh();ph.addEventListener('change',()=>{setPh();kick()});
 
 const COL={projects:[42,159,191],experience:[31,158,138],about:[58,111,208],skills:[122,98,201],education:[184,137,47],systems:[47,154,94],training:[200,112,58],consulting:[43,130,168],contact:[208,96,159]};
 const SEC=["projects","experience","about","skills","education","systems","training","consulting","contact"];
@@ -1493,7 +1701,11 @@ const stopX=h=>{const G=V.geo,pj=Math.min(G.home-60,G.inv(VW*.07)),ab=Math.min(G
 const syncX=()=>{if(!V.geo)return;const pj=stopX('projects'),ex=stopX('experience');V.fishX=(pj+ex)/2;V.boomX=stopX('systems');V.boatTo=V.boomX-7;V.boatHome=pj-14};
 const nav=document.getElementById('mk3'), gbtn=document.getElementById('gate3');
 nav.innerHTML=MK.map(h=>`<a class="buoy" href="#${h}" data-h="${h}" style="--wc:rgb(${COL[h]})">${h[0].toUpperCase()+h.slice(1)}</a>`).join('');
-const placeMk=()=>{if(!V.geo||!V.geo.mk)return;nav.querySelectorAll('a').forEach(a=>{const S=V.geo.skill(),[x,y]=a.dataset.h==='skills'?V.geo.p(S.x,S.y+3,S.z):a.dataset.h==='systems'?V.geo.p(V.boomX??stopX('systems'),V.geo.W+3,Math.max(4,V.geo.bzc-50)):a.dataset.h==='education'?V.geo.p(V.geo.B+42,0,V.geo.L*0.1):V.geo.mk(stopX(a.dataset.h));a.style.left=(x/VW*100).toFixed(2)+'%';a.style.top=((y-46)/VH*100).toFixed(2)+'%'})};
+const placeMk=()=>{if(!V.geo||!V.geo.mk)return;const bw=nav.clientWidth,bh=nav.clientHeight;if(!bw||!bh)return;const Lm=[];
+ nav.querySelectorAll('a').forEach(a=>{const S=V.geo.skill(),[x,y]=a.dataset.h==='skills'?V.geo.p(S.x,S.y+3,S.z):a.dataset.h==='systems'?V.geo.p(V.boomX??stopX('systems'),V.geo.W+3,Math.max(4,V.geo.bzc-50)):a.dataset.h==='education'?V.geo.p(V.geo.B+42,0,V.geo.L*0.1):V.geo.mk(stopX(a.dataset.h));if(!a._w){a._w=a.offsetWidth;a._h=a.offsetHeight}Lm.push({a,x:x/VW*bw,y:(y-46)/VH*bh,w:a._w,h:a._h,l:0})});
+ Lm.sort((p,q)=>p.x-q.x);
+ for(let i=0;i<Lm.length;i++){const c=Lm[i];for(let n=0;n<6;n++){let hit=null;for(let j=0;j<i;j++){const o=Lm[j];if(Math.abs(c.x-o.x)<(c.w+o.w)/2+4&&Math.abs((c.y-c.l)-(o.y-o.l))<(c.h+o.h)/2+3){hit=o;break}}if(!hit)break;c.l=Math.max(0,c.y-((hit.y-hit.l)-(c.h+hit.h)/2-6))}if(c.y-c.l<c.h/2+2)c.l=Math.max(0,c.y-c.h/2-2)}
+ Lm.forEach(c=>{c.a.style.left=(c.x/bw*100).toFixed(2)+'%';c.a.style.top=((c.y-c.l)/bh*100).toFixed(2)+'%';c.a.style.setProperty('--lift',c.l.toFixed(0)+'px')})};
 let tgt=null, raf=0, last=0, cur='projects';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const frame=t=>{const dt=Math.min(.05,(t-(last||t))/1000);last=t;let busy=false;const G=V.geo;
@@ -1544,14 +1756,27 @@ const goto=h=>{if(!SEC.includes(h))h='projects';cur=h;V.cur=h;V.wcT=wcFor(h);tgt
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const tb=document.querySelector(`.deckbar [data-go="#${a.dataset.h}"]`);tb?tb.click():goto(a.dataset.h)});
 document.querySelectorAll('.deckbar button').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.go.slice(1))));
 gbtn.addEventListener('click',()=>{tgt=null;V.open=!V.open;if(V.open){V.head=0;V.tail=0}kick()});
-const resize=()=>{fitBox();draw();syncX();draw();placeMk()};
+const resize=()=>{nav.querySelectorAll('a').forEach(a=>a._w=0);fitBox();draw();syncX();draw();placeMk()};
 new ResizeObserver(()=>{resize();if(tgt)tgt.x=stopX(tgt.h)}).observe(svg);
 {const G0=(draw(),V.geo);hIn.min=Math.ceil(G0.cr+1.5);hIn.max=V.H-1;hIn.value=V.H-V.FB}
 {const ok=e=>!(e.altKey||e.metaKey||e.ctrlKey)&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable],#lv3'))&&!document.querySelector('dialog[open]');
  const snap=()=>{let best=null,bd=4;for(const h of SEC){const d=Math.abs(stopX(h)-V.bx);if(d<bd){bd=d;best=h}}if(best){const tb=document.querySelector(`.deckbar [data-go="#${best}"]`);tb?tb.click():goto(best)}};
  addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&ok(e)){const r=svg.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight*.6&&!V.land){e.preventDefault();if(!V.jt){V.jt=.001;kick()}}return}if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||!ok(e))return;const r=svg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.preventDefault();V.key=e.key==='ArrowRight'?1:-1;tgt=null;kick()});
  addEventListener('keyup',e=>{if((e.key==='ArrowLeft'&&V.key===-1)||(e.key==='ArrowRight'&&V.key===1)){V.key=0;snap()}});
- addEventListener('blur',()=>{V.key=0});}
+ addEventListener('blur',()=>{V.key=0});
+ document.querySelectorAll('.bvk').forEach(b=>{const k=b.dataset.bk;b.addEventListener('contextmenu',e=>e.preventDefault());
+  if(k==='j'){b.addEventListener('click',()=>{if(!V.land&&!V.jt){V.jt=.001;kick()}});return}
+  const d=+k;let held=false;const up=()=>{if(!held)return;held=false;b.classList.remove('on');if(V.key===d){V.key=0;snap()}};
+  b.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();held=true;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}V.key=d;tgt=null;kick()});
+  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
+  b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();held=true;b.classList.add('on');V.key=d;tgt=null;kick()}});
+  b.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')up()})});
+ {const sl=document.querySelector('.slides');let s0=null;
+  const hs=el=>{for(let a=el;a&&a!==sl;a=a.parentElement){if(a.matches&&a.matches('input,textarea,select,[contenteditable]'))return true;const ox=getComputedStyle(a).overflowX;if((ox==='auto'||ox==='scroll')&&a.scrollWidth>a.clientWidth+2)return true}return false};
+  if(sl){sl.addEventListener('touchstart',e=>{if(e.touches.length!==1){s0=null;return}const t=e.touches[0];s0={x:t.clientX,y:t.clientY,t:Date.now(),skip:hs(e.target)}},{passive:true});
+  sl.addEventListener('touchend',e=>{if(!s0||s0.skip){s0=null;return}const t=e.changedTouches[0],dx=t.clientX-s0.x,dy=t.clientY-s0.y,dt=Date.now()-s0.t;s0=null;if(dt>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;const tb=[...document.querySelectorAll('.deckbar button')],i=tb.findIndex(b=>b.getAttribute('aria-selected')==='true'),j=i+(dx<0?1:-1);if(i>=0&&j>=0&&j<tb.length)tb[j].click()},{passive:true})}}
+ {const sl=document.querySelector('.slides'),S=sl?[...sl.querySelectorAll('.slide')]:[];let pv=S.findIndex(x=>x.classList.contains('on'));
+  if(sl)new MutationObserver(()=>{const i=S.findIndex(x=>x.classList.contains('on'));if(i>=0&&i!==pv){sl.classList.toggle('back',pv>=0&&i<pv);pv=i}}).observe(sl,{subtree:true,attributes:true,attributeFilter:['class']})}}
 fitBox();draw();goto((location.hash||'#projects').slice(1));
 })();
 </script>
