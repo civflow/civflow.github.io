@@ -411,20 +411,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <linearGradient id="skyday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6f8c"/><stop offset="1" stop-color="#1c3442"/></linearGradient></defs>
       <rect class="sky" x="-1000" y="-700" width="3200" height="1400" fill="url(#skyday)"/>
       <rect x="-1000" y="-700" width="3200" height="1400" fill="url(#g)"/>
-      <g class="night-only" fill="#e9e3f0" opacity=".8"><circle cx="60" cy="22" r="1.2"/><circle cx="140" cy="40" r="0.9"/><circle cx="230" cy="14" r="1.4"/><circle cx="330" cy="34" r="1"/><circle cx="410" cy="18" r="0.8"/><circle cx="700" cy="20" r="1.3"/><circle cx="780" cy="44" r="0.9"/><circle cx="860" cy="16" r="1.1"/><circle cx="950" cy="36" r="1"/><circle cx="1040" cy="12" r="1.4"/><circle cx="1120" cy="30" r="0.9"/><circle cx="1180" cy="52" r="1"/><circle cx="90" cy="-10" r="16" fill="#efe6f2"/><circle cx="83" cy="-15" r="15" fill="#140f16" class="moonbite"/></g>
-      <g class="day-only"><circle cx="90" cy="-10" r="20" fill="#ffd98a" opacity=".9"/><circle cx="90" cy="-10" r="34" fill="#ffd98a" opacity=".15"/></g>
-      <g id="gdam" aria-hidden="true">
-        <defs><linearGradient id="damf" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#9aa3ab"/><stop offset="1" stop-color="#5f676f"/></linearGradient>
-        <clipPath id="damclip"><path d="M548 -8C440 -12 330 -24 232 -40V70H548Z"/></clipPath></defs>
-        <path d="M232 -40C190 -20 150 20 120 70H232Z" fill="#2b2430" stroke="#4a3f4f" stroke-width="1.2"/>
-        <path d="M548 -8C440 -12 330 -24 232 -40V70H548Z" fill="url(#damf)" stroke="#2b3035" stroke-width="1.5"/>
-        <g clip-path="url(#damclip)" fill="none" stroke="#59616a" stroke-width="1" opacity=".75">
-          <path d="M548 12C440 8 330 -4 232 -20M548 32C440 28 330 16 232 0M548 52C440 48 330 36 232 20"/>
-          <path d="M470 -12V70M400 -17V70M330 -24V70M270 -33V70" stroke-dasharray="3 5" opacity=".6"/></g>
-        <path d="M548 -8C440 -12 330 -24 232 -40L238 -47C334 -31 442 -19 552 -15Z" fill="#c3cad0" stroke="#2b3035" stroke-width="1.2"/>
-        <path d="M552 -15C442 -19 334 -31 238 -47" fill="none" stroke="#e6eaee" stroke-width="1"/>
-        <g stroke="#e6eaee" stroke-width="1"><path d="M540 -16V-10M500 -18V-12M460 -20V-14M420 -23V-17M380 -27V-21M340 -31V-25M300 -36V-30M268 -40V-34"/></g>
-        <text x="300" y="-56" font-family="Source Sans 3, sans-serif" font-size="13" fill="#c3cad0" class="lbl2">Concrete gravity dam</text>
+      <g class="night-only" fill="#e9e3f0" opacity=".8"><circle cx="60" cy="22" r="1.2"/><circle cx="140" cy="40" r="0.9"/><circle cx="230" cy="14" r="1.4"/><circle cx="330" cy="34" r="1"/><circle cx="410" cy="18" r="0.8"/><circle cx="700" cy="20" r="1.3"/><circle cx="780" cy="44" r="0.9"/><circle cx="860" cy="16" r="1.1"/><circle cx="950" cy="36" r="1"/><circle cx="1040" cy="12" r="1.4"/><circle cx="1120" cy="30" r="0.9"/><circle cx="1180" cy="52" r="1"/><circle cx="150" cy="-34" r="14" fill="#efe6f2"/><circle cx="144" cy="-38" r="13" fill="#140f16" class="moonbite"/></g>
+      <g class="day-only"><circle cx="150" cy="-34" r="18" fill="#ffd98a" opacity=".9"/><circle cx="150" cy="-34" r="30" fill="#ffd98a" opacity=".15"/></g>
+      <g id="farlake" aria-hidden="true">
+        <path d="M-1000 22L-760 4L-560 16L-360 -2L-160 14L40 0L220 12L420 2L470 8V60H-1000Z" fill="#1b141e"/>
+        <path id="lake" d="M-1000 30H470V60H-1000Z" fill="url(#watm)" opacity=".55"/>
+        <path id="lakeln" d="M-1000 30H470" stroke="#f6c4ee" stroke-width="1" opacity=".5" stroke-dasharray="10 8"/>
+        <text x="40" y="52" font-family="Source Sans 3, sans-serif" font-size="12" fill="#c9a9c4" class="lbl2">Reservoir</text>
+      </g>
+      <g id="gdam" aria-hidden="true" opacity=".8" transform="translate(0 -16) translate(507 60) scale(.92) translate(-507 -60)">
+        <defs><linearGradient id="damf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa3ab"/><stop offset="1" stop-color="#6a737c"/></linearGradient>
+        <clipPath id="damclip"><path d="M452 -8H528C540 62 590 140 700 212L452 212Z"/></clipPath></defs>
+        <path d="M452 -8L470 -20H546L528 -8C540 62 590 140 700 212L718 200C608 128 558 50 546 -20" fill="#40474e" stroke="#2b3035" stroke-width="1.2"/>
+        <path d="M452 -8L470 -20H546L528 -8Z" fill="#c3cad0" stroke="#2b3035" stroke-width="1.2"/>
+        <path d="M452 -8H528C540 62 590 140 700 212L452 212Z" fill="url(#damf)" stroke="#2b3035" stroke-width="1.5"/>
+        <g clip-path="url(#damclip)" stroke="#59616a" stroke-width="1" opacity=".7"><path d="M440 20H720M440 50H720M440 80H720M440 110H720M440 140H720M440 170H720M440 200H720"/><path d="M490 -8V212" stroke-dasharray="3 5" opacity=".6"/></g>
+        <g stroke="#e6eaee" stroke-width="1.2"><path d="M456 -17H532"/><path d="M460 -17V-10M472 -17V-10M484 -17V-10M496 -17V-10M508 -17V-10M520 -17V-10"/></g>
+        <text x="440" y="-30" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="13" fill="#c3cad0" class="lbl2">Concrete gravity dam</text>
       </g>
       <path d="M-1000 58H470V42H545L640 96L1200 150L2200 150V700H-1000Z" fill="url(#conc)" stroke="#b79ab3" stroke-width="1.5"/>
       <path d="M470 42V230M545 42V200" stroke="#5a4258" stroke-width="1.5"/>
@@ -915,7 +918,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     $("fw").setAttribute("d",fw);$("fs").setAttribute("d",fs);
     $("fs2").setAttribute("d",spill?`M560 ${c0+d*.55}L980 ${ce+d*.55}`:"");
     {const jEl=$("jump"),k=spill&&open&&Fr>1.05?Math.min(1,(Fr-1)/1.2):0;jEl.style.opacity=k.toFixed(2);jEl.setAttribute("transform",`translate(${(xj+L*.28).toFixed(1)} ${(yt-4).toFixed(1)}) scale(${(.9+1.1*k).toFixed(2)})`)}
-    $("sw").setAttribute("d",`M-1000 ${H}H500V700H-1000Z`);$("sl").setAttribute("d",`M-1000 ${H}H500`);
+    $("sw").setAttribute("d",`M-1000 ${H}H500V700H-1000Z`);{const ly=(24+(H-58)*.3).toFixed(1);$("lake").setAttribute("d",`M-1000 ${ly}H470V60H-1000Z`);$("lakeln").setAttribute("d",`M-1000 ${ly}H470`)}$("sl").setAttribute("d",`M-1000 ${H}H500`);
     const pos=[[140,(H+236)/2,0],[330,(H+236)/2,0],[630,floorY(630)-d/2,6.5],[780,floorY(780)-d/2,6.5],[930,floorY(930)-d/2,6.5]];
     arrG.forEach((gEl,i)=>{const [x,yy,r]=pos[i];gEl.setAttribute("transform",`translate(${x} ${yy}) rotate(${r}) scale(${i>1?Math.max(.45,d/40):1})`);gEl.style.display=(spill||i<2)?"":"none"});
     // overtopping sheet over the wall tops
