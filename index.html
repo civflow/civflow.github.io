@@ -57,7 +57,7 @@ nav ul a:hover{color:var(--ink)}
 #dam{display:block;width:100%;height:auto}
 .sys{padding-bottom:0}.sys h2{margin-bottom:0}
 .buoy{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:#1c121c;border:1.5px solid #e86bd6;color:#f6c4ee;font:600 15px "Source Sans 3",sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:bob 3.2s ease-in-out infinite;white-space:nowrap}
-.buoy::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:#e86bd6;opacity:.7}
+.buoy::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:clamp(22px,3.1vw,46px);background:#e86bd6;opacity:.7}
 .buoy:nth-child(2){animation-delay:-.8s}.buoy:nth-child(3){animation-delay:-1.6s}.buoy:nth-child(4){animation-delay:-2.4s}
 .buoy:hover,.buoy:focus-visible{background:#e86bd6;color:#1c121c}
 @keyframes bob{50%{transform:translate(-50%,calc(-50% - 4px))}}
@@ -802,7 +802,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     dam.style.setProperty("--spd",(spill?(3.4-2.9*s):6).toFixed(2)+"s");
     // floating markers ride the water
     S={H,d,spill,open};placeB();
-    document.querySelectorAll(".buoy").forEach(b=>{const x=+b.dataset.x,t=x<500?H-22:(spill&&open?floorY(x)-d:floorY(x))-24;b.style.top=(t/3).toFixed(2)+"%"});
+    document.querySelectorAll(".buoy").forEach(b=>{const x=+b.dataset.x,t=x<500?H-50:(spill&&open?floorY(x)-d:floorY(x))-52;b.style.top=(t/3).toFixed(2)+"%"});
     const regime=Fr<.9?"sub":Fr<=1.1?"crit":"sup", name={sub:"Subcritical",crit:"Critical",sup:"Supercritical"}[regime];
     if(over) read.innerHTML=`<b class="warn">Overtopping</b> · Q ${Math.round(Q)} m³/s`;
     else if(!spill) read.innerHTML=`<b>No spill</b> · level below crest`;
