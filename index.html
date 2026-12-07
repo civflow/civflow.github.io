@@ -310,13 +310,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .svcwide{max-width:760px}
 .svccard .btns{margin-top:12px}
 .contact .cform{margin-top:6px}
+/* ---- phones */
+.top .role .loc::before{content:" · "}
+@media (max-width:760px){
+  .top .role{font-size:14px;line-height:1.45}.top .role .loc{display:block;color:var(--mute);font-weight:500}.top .role .loc::before{content:none}
+  #dam{height:230px}
+  .read{white-space:normal}
+  .profile .stage{overflow-x:auto;scrollbar-width:thin}.profile .scene{min-width:760px}
+  .profile .cap::after{content:"Swipe sideways to see the whole drawing";flex-basis:100%}
+  .cs{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:16px 16px 0 0}
+  .cshead{padding:16px 16px 12px}.cshead h2{font-size:23px}.csbody{padding:16px}
+  .deckbar{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+}
 </style>
 </head>
 <body class="app">
 <header class="top">
   <div class="id">
     <h1>Juan Salcedo</h1>
-    <p class="role">Civil Projects Coordinator | Civil Engineering Technologist | B.Sc. Hydraulic Engineering · Whitehorse, YT and Victoria, BC</p>
+    <p class="role">Civil Projects Coordinator | Civil Engineering Technologist | B.Sc. Hydraulic Engineering<span class="loc">Whitehorse, YT and Victoria, BC</span></p>
   </div>
   <div class="toplinks"><a href="https://www.linkedin.com/in/jcsalcedo904/" rel="noopener">LinkedIn</a><a href="mailto:juancarlos904@gmail.com">Email</a><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
 </header>
@@ -752,7 +764,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     if(!first){ setGate(o);  }
     dam.dataset.water=h.slice(1);
     document.querySelectorAll(".slide").forEach(sl=>sl.classList.toggle("on","#"+sl.id===h));
-    dtabs.forEach(t=>{const on=t.dataset.go===h;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on)t.scrollIntoView({block:"nearest",inline:"nearest"})});
+    dtabs.forEach(t=>{const on=t.dataset.go===h;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on){const bar=t.parentElement,l=t.getBoundingClientRect().left-bar.getBoundingClientRect().left+bar.scrollLeft;if(l<bar.scrollLeft||l+t.offsetWidth>bar.scrollLeft+bar.clientWidth)bar.scrollTo({left:l-24,behavior:calm?"auto":"smooth"})}});
     buoys.forEach(x=>x.setAttribute("aria-current",x.getAttribute("href")===h));
     slidesEl.scrollTop=0;
     if(!first) history.replaceState(null,"",h);
@@ -771,12 +783,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     shut:"The gate is closed and holding back the reservoir. Open it to release flow down the chute.",
     over:"Overtopping: the water is above the top of the walls. Uncontrolled overtopping can erode the structure and its foundation, and it is one of the leading causes of dam failures."};
   // beaver: swims (and leaps the gate) to the marker of the current section
+  const phone=matchMedia("(max-width:760px)");addEventListener("resize",()=>placeB());
   const BX={"#projects":150,"#experience":330,"#about":680,"#skills":820,"#education":865,"#systems":915,"#training":960,"#consulting":1030,"#contact":1100};
   const bvEl=document.getElementById("beaver"); let S={H:100,d:20,spill:true,open:true}, bx=BX["#projects"]-68, bt=bx, bdir=1, braf=0, blast=0;
   const chuteY=x=>S.spill&&S.open?floorY(x)-S.d:floorY(x);
   const surfY=x=>x<=470?S.H:x>=575?chuteY(x):S.H+(chuteY(575)-S.H)*(x-470)/105;
   const placeB=()=>{let y=surfY(bx),r=bx>=575?6.5:0;
     if(bx>470&&bx<575){const t=(bx-470)/105,base=y;y=base-Math.sin(Math.PI*t)*(base-14);r=-bdir*32*Math.cos(Math.PI*t)}
+    if(phone.matches){const r=dam.getBoundingClientRect();if(r.height){const vw=Math.min(1200,300*r.width/r.height),vx=Math.max(0,Math.min(1200-vw,bx-vw*.4));dam.setAttribute("viewBox",`${vx.toFixed(1)} 0 ${vw.toFixed(1)} 300`)}}else if(dam.getAttribute("viewBox")!=="0 0 1200 300")dam.setAttribute("viewBox","0 0 1200 300");
     bvEl.setAttribute("transform",`translate(${bx.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${bdir*1.6} 1.6)`)};
   const swim=t=>{const dt=Math.min(.05,(t-(blast||t))/1000);blast=t;const diff=bt-bx;
     if(Math.abs(diff)<.5){bx=bt;blast=0;braf=0;bvEl.classList.remove("swim");placeB();return}
@@ -834,7 +848,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     const q0=+qIn.value,h0=+hIn.value,q1=p[0]??q0,h1=p[1]??h0,t0=performance.now(),T=calm?0:1400;
     const step=t=>{const k=T?Math.min(1,(t-t0)/T):1,e=k<.5?2*k*k:1-((-2*k+2)**2)/2;qIn.value=q0+(q1-q0)*e;hIn.value=h0+(h1-h0)*e;model();if(k<1)tw=requestAnimationFrame(step)};
     tw=requestAnimationFrame(step)};
-  const go0=go; go=(h,first)=>{go0(h,first);const hh=document.querySelector(h+".slide")?h:"#projects";if(!first)ease(hh);beaverTo(hh)};
+  const go0=go; go=(h,first)=>{go0(h,first);const hh=document.querySelector(h+".slide")?h:"#projects";if(!first)ease(hh);beaverTo(hh);if(hh==="#systems"){const st=document.querySelector(".profile .stage");requestAnimationFrame(()=>st.scrollLeft=(st.scrollWidth-st.clientWidth)/2)}};
   buoys.forEach(b=>b.addEventListener("click",e=>{e.preventDefault();go(b.getAttribute("href"))}));
   dtabs.forEach((t,i)=>{t.addEventListener("click",()=>go(t.dataset.go));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=dtabs[(i+(e.key==="ArrowRight"?1:dtabs.length-1))%dtabs.length];go(n.dataset.go);n.focus()}})});
 
