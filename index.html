@@ -322,6 +322,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .cshead{padding:16px 16px 12px}.cshead h2{font-size:23px}.csbody{padding:16px}
   .deckbar{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
 }
+.ctlbtn{display:none}
+@media (max-width:760px) and (min-height:560px){
+  body.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+  .top{padding:10px 16px;gap:4px 16px}.top h1{font-size:24px}.top .role{font-size:12.5px;line-height:1.35}.top .role .loc{display:none}
+  .toplinks a{font-size:13px}
+  main.model{position:relative}.damhero{margin:0;border-top:0}
+  #dam{height:min(185px,26vh)}
+  .gatebtn,.ctlbtn{position:absolute;top:8px;margin:0;min-height:32px;padding:0 12px;font:600 13px "Source Sans 3",sans-serif;border-radius:999px;z-index:3}
+  .gatebtn{right:10px;left:auto}
+  .ctlbtn{display:block;left:10px;border:1px solid var(--line);background:rgba(11,21,23,.85);color:var(--ink);cursor:pointer}
+  .ctlbtn[aria-expanded=true]{background:var(--acc);color:#0b1517;border-color:var(--acc)}
+  .damhero .ctrl{display:none;position:absolute;left:0;right:0;top:100%;z-index:8;background:#0f1517;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.6);padding:14px 16px}
+  body.ctl-open .damhero .ctrl{display:flex}
+  .damhero .cap{display:none}
+  .deck{display:flex;flex-direction:column;min-height:0}.deckbar{position:static}
+  .slides{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+}
 </style>
 </head>
 <body class="app">
@@ -388,9 +405,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </svg>
     <canvas id="wx" aria-hidden="true"></canvas>
     <button class="gatebtn" id="gatebtn" type="button">Close gate</button>
+    <button class="ctlbtn" id="ctlbtn" type="button" aria-expanded="false" aria-controls="ctrl">Model controls</button>
     <nav class="buoys" aria-label="Sections"><a class="buoy" href="#projects" data-x="150" style="left:12.50%">Projects</a><a class="buoy" href="#experience" data-x="330" style="left:27.50%">Experience</a><a class="buoy" href="#about" data-x="680" style="left:56.67%">About</a><a class="buoy" href="#skills" data-x="820" style="left:68.33%">Skills</a><a class="buoy" href="#training" data-x="960" style="left:80.00%">Training</a><a class="buoy" href="#contact" data-x="1100" style="left:91.67%">Contact</a></nav>
     </div>
-    <div class="ctrl" aria-label="Spillway model controls">
+    <div class="ctrl" id="ctrl" aria-label="Spillway model controls">
       <label class="sl">Discharge <input type="range" id="q" min="0" max="100" value="12"></label>
       <label class="sl">Reservoir level <input type="range" id="h" min="0" max="100" value="45"></label>
       <output id="read" class="read" aria-live="polite"></output>
@@ -768,7 +786,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     buoys.forEach(x=>x.setAttribute("aria-current",x.getAttribute("href")===h));
     slidesEl.scrollTop=0;
     if(!first) history.replaceState(null,"",h);
-    if(innerWidth<900&&!first) document.querySelector(".deck").scrollIntoView({behavior:calm?"auto":"smooth"});
+    if(innerWidth<900&&!(innerWidth<=760&&innerHeight>=560)&&!first) document.querySelector(".deck").scrollIntoView({behavior:calm?"auto":"smooth"});
   };
 
   // ---- spillway model: discharge, reservoir level, regime, overtopping, sky, weather
@@ -852,6 +870,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   buoys.forEach(b=>b.addEventListener("click",e=>{e.preventDefault();go(b.getAttribute("href"))}));
   dtabs.forEach((t,i)=>{t.addEventListener("click",()=>go(t.dataset.go));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=dtabs[(i+(e.key==="ArrowRight"?1:dtabs.length-1))%dtabs.length];go(n.dataset.go);n.focus()}})});
 
+  // phone: model controls panel
+  const cbtn=document.getElementById("ctlbtn");
+  cbtn.addEventListener("click",()=>{const o=document.body.classList.toggle("ctl-open");cbtn.setAttribute("aria-expanded",o);cbtn.textContent=o?"Hide controls":"Model controls"});
+  document.querySelector(".deck").addEventListener("pointerdown",()=>{if(document.body.classList.contains("ctl-open"))cbtn.click()});
   // case study dialog
   const cs=document.getElementById("cs");
   const openCS=i=>{const p=projects[i],c=p.cs||{};
