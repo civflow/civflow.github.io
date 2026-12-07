@@ -81,13 +81,10 @@ nav ul a:hover{color:var(--ink)}
 @keyframes bvbob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.6px)}}@keyframes bvtail{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){#beaver .bv,#beaver .tail{animation:none}}
 #details .det{opacity:0;transition:opacity 1.2s ease}#details .det.seen{opacity:1}
-.dstage{overflow:hidden}
 #fish .fishj{animation:fishj 5s ease-in-out infinite;transform-box:view-box}#fish .splash{opacity:0;animation:splash 5s ease-out infinite}
 @keyframes fishj{0%,58%{transform:translate(-14px,6px) rotate(-50deg);opacity:0}62%{opacity:1}70%{transform:translate(4px,-22px) rotate(0deg)}80%{transform:translate(22px,4px) rotate(55deg);opacity:1}82%,100%{transform:translate(22px,8px) rotate(55deg);opacity:0}}
 @keyframes splash{0%,60%{opacity:0}62%{opacity:.8}74%{opacity:0}79%{opacity:0}82%{opacity:.8}95%,100%{opacity:0}}
-#details .trickle{animation:trk .6s linear infinite}@keyframes trk{to{stroke-dashoffset:-8}}
-#dam.day .win{fill:#2a1d2a}
-@media (prefers-reduced-motion:reduce){#fish .fishj,#fish .splash,#details .trickle{animation:none}}
+@media (prefers-reduced-motion:reduce){#fish .fishj,#fish .splash{animation:none}}
 .buoy[aria-current=true]{background:#e86bd6;color:#1c121c}
 @media (prefers-reduced-motion:reduce){.drawer{transition:none}}
 #dam .gate{cursor:pointer;transition:transform 1.4s ease-in-out}
@@ -417,32 +414,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <g id="details" aria-hidden="true" pointer-events="none">
         <g class="det" data-x="240" id="fish"><g class="fishj"><path d="M-9 0Q0 -6 9 0Q0 6 -9 0Z" fill="#9fd3c7" stroke="#2a1d2a" stroke-width=".7"/><path d="M-9 0L-15 -4V4Z" fill="#7fb8ab" stroke="#2a1d2a" stroke-width=".6"/><circle cx="5" cy="-1" r=".9" fill="#1c121c"/></g>
           <g class="splash" fill="none" stroke="#f6c4ee" stroke-width="1"><ellipse cx="-14" cy="0" rx="7" ry="1.6"/><ellipse cx="22" cy="0" rx="5" ry="1.2"/></g></g>
-        <g class="det" data-x="430">
-<g transform="translate(436 58) scale(1.55) translate(-436 -58)">
-          <g stroke="#e3cfe0" stroke-width="1.2"><path d="M398 58V46M470 58V46"/></g><path d="M398 46h6v3h-6zM470 46h6v3h-6z" fill="#ff8a3d"/>
-          <g transform="translate(418 58)"><path d="M0 0L4 -14L8 0M4 -14V0" fill="none" stroke="#d9bfd5" stroke-width="1"/><rect x="1" y="-19" width="6" height="5" rx="1" fill="#5fe0c8"/></g>
-          <g transform="translate(434 58)" class="crew"><path d="M-2 0L0 -8L2 0M0 -8V-16M0 -14L-5 -16" fill="none" stroke="#e3cfe0" stroke-width="1.6" stroke-linecap="round"/><path d="M-2.6 -16H2.6" stroke="#ff8a3d" stroke-width="3"/><circle cx="0" cy="-19.5" r="2.6" fill="#c0926c"/><path d="M-3 -20.5Q0 -25 3 -20.5Z" fill="#f5c518"/></g>
-          <g transform="translate(456 58)" class="crew"><path d="M-2 0L0 -8L2 0M0 -8V-16M0 -14L4 -12" fill="none" stroke="#e3cfe0" stroke-width="1.6" stroke-linecap="round"/><path d="M-2.6 -16H2.6" stroke="#ff8a3d" stroke-width="3"/><circle cx="0" cy="-19.5" r="2.6" fill="#c0926c"/><path d="M-3 -20.5Q0 -25 3 -20.5Z" fill="#f5c518"/><path d="M5 -30V0" stroke="#f4efe6" stroke-width="1.4"/><path d="M5 -30V-24M5 -18V-12M5 -6V0" stroke="#e85d5d" stroke-width="1.4"/></g>
-</g>
-        </g>
-        <g class="det" data-x="895">
-          <path d="M880 146H902V162H880Z" fill="#3a2b39" stroke="#b79ab3" stroke-width="1"/>
-          <ellipse cx="902" cy="154" rx="4" ry="9" fill="#1a121a" stroke="#d9bfd5" stroke-width="1.5"/>
-          <path class="trickle" d="M904 160Q910 172 910 192" fill="none" stroke="#9fd3f0" stroke-width="2.2" stroke-dasharray="4 4" opacity=".8"/>
-          <text x="868" y="140" font-family="Source Sans 3, sans-serif" font-size="9" fill="#b79ab3">CSP outfall</text>
-        </g>
-        <g class="det" data-x="1030">
-          <path d="M1004 136H1052" stroke="#b79ab3" stroke-width="1.5"/>
-          <path d="M1008 136V116H1048V136Z" fill="#5a3a28" stroke="#2a1d2a" stroke-width="1"/>
-          <path d="M1008 120H1048M1008 125H1048M1008 130H1048" stroke="#4a2f22" stroke-width=".8"/>
-          <path d="M1003 117L1028 100L1053 117Z" fill="#3a2b39" stroke="#d9bfd5" stroke-width="1.2"/>
-          <rect x="1038" y="102" width="5" height="9" fill="#3a2b39" stroke="#d9bfd5" stroke-width=".8"/>
-          <rect class="win" x="1014" y="121" width="9" height="7" fill="#ffd98a" stroke="#2a1d2a" stroke-width=".8"/>
-          <rect x="1030" y="124" width="8" height="12" fill="#2a1d2a"/>
-          <path d="M1066 136V108" stroke="#d9bfd5" stroke-width="1.4"/>
-          <rect x="1053" y="100" width="34" height="12" rx="2" fill="#5fe0c8" stroke="#2a1d2a" stroke-width=".8"/>
-          <text x="1070" y="109" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#0b1517">HIRE ME</text>
-        </g>
       </g>
       <g id="beaver" aria-hidden="true" pointer-events="none"><g class="bv">
         <path class="wake" d="M-30 1Q-38 -2 -46 1M-32 4Q-42 2 -52 5" fill="none" stroke="#f6c4ee" stroke-width="1.3" stroke-linecap="round"/>
@@ -873,7 +844,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     if(bx>470&&bx<575){const t=(bx-470)/105,base=y;y=base-Math.sin(Math.PI*t)*(base-14);r=-bdir*32*Math.cos(Math.PI*t)}
     let V;
     if(phone.matches){const r=dam.getBoundingClientRect();if(r.height){const vw=Math.min(1200,300*r.width/r.height);V=[Math.max(0,Math.min(1200-vw,bx-vw*.4)),0,vw,300]}}
-    else{const vw=1200*ZOOM,vh=300*ZOOM,base=surfY(bx);V=[Math.max(0,Math.min(1200-vw,bx-vw*.4)),Math.max(0,Math.min(300-vh,base-vh*.55)),vw,vh]}
+    else V=[0,0,1200,300];
     if(V){dam.setAttribute("viewBox",V.map(v=>v.toFixed(1)).join(" "));
       buoys.forEach(b=>{b.style.left=((+b.dataset.x-V[0])/V[2]*100).toFixed(2)+"%";if(b._t!=null)b.style.top=((b._t-V[1])/V[3]*100).toFixed(2)+"%"})}
     dets.forEach(g=>{if(!g.classList.contains("seen")&&Math.abs(bx-g.dataset.x)<250)g.classList.add("seen")});
