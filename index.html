@@ -339,6 +339,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .deck{display:flex;flex-direction:column;min-height:0}.deckbar{position:static}
   .slides{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 }
+/* phones: compact sections that fit under the pinned spillway */
+@media (max-width:760px) and (min-height:560px){
+  .slide{padding:12px 14px 18px;font-size:15px;line-height:1.5}
+  .slide h3{font-size:17px}
+  .hscroll,.slide .tl,.slide .skills,.slide .edu{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+  .slide .tl>li,.slide .skills section,.slide .edu article{scroll-snap-align:start}
+  .slide .tl{border-left:0;border-top:2px solid var(--line);margin-top:8px;overflow-y:visible}
+  .carousel .arw{display:none}
+  .slide .tl>li{padding:14px 0 0}.slide .tl>li::before{left:0;top:-2px;width:12px;height:12px}
+  .tl .when{font-size:13px}.slide .tl h3{font-size:19px}.tl .org{margin:2px 0 4px;font-size:14px}.tl summary{min-height:30px;font-size:14px}.tl details ul{font-size:14px}
+  .slide .skills section{padding:14px 16px}.slide .skills h3{margin-bottom:6px}.slide .skills li{padding:5px 0;font-size:14px}
+  .slide .edu article{padding:14px 16px}.slide .edu .meta{margin:4px 0 6px;font-size:14px}.slide .edu ul{font-size:14px;padding-left:18px}
+  .slide .certs{margin-top:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.slide .certs div{padding:8px 10px;font-size:13px;line-height:1.35}.slide .certs small{font-size:12px}
+  #grid{grid-auto-columns:78%;gap:12px}
+  #grid .card .ph{aspect-ratio:auto;height:clamp(70px,14vh,130px)}
+  #grid .card .body{padding:12px 14px 14px;gap:6px}#grid .card h3{font-size:17px}#grid .card .meta{font-size:13px}#grid .card p{font-size:14px}
+  .slide .about{gap:14px}.slide .about p{margin:0 0 10px}.slide .about .ph{display:none}
+  .slide .facts{margin-top:12px}.slide .facts div{padding:10px 12px}.slide .facts b{font-size:19px}.slide .facts span{font-size:12.5px}
+  .slide .tabs{padding:0 0 8px;gap:6px}.slide .tabs button{min-height:32px;padding:0 12px;font-size:13px}
+  .pkgs{gap:8px;margin:8px 0}.pkg{padding:10px 12px}.pkg h4{font-size:15px}.pkg p{font-size:13px}
+  .consult{margin:10px 0;padding-left:12px}
+  .cform{padding:12px 14px;gap:8px}.cform input,.cform select,.cform textarea{min-height:38px;padding:7px 10px}.cform textarea{min-height:60px}
+  .slide .btn{min-height:40px;padding:0 18px;font-size:15px}
+  .contact p{margin:0 0 10px}
+}
 </style>
 </head>
 <body class="app">
