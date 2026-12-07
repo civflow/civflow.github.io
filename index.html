@@ -228,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .tl details ul{margin-top:8px;font-size:15px}
 /* gentle turquoise tint on section change */
 #watm stop{transition:stop-color 1.2s ease}
-#dam[data-water=experience] #watm stop:first-child{stop-color:#1f7d76}#dam[data-water=experience] #watm stop:last-child{stop-color:#0f4a46}#dam[data-water=about] #watm stop:first-child{stop-color:#2a5f9e}#dam[data-water=about] #watm stop:last-child{stop-color:#163463}#dam[data-water=skills] #watm stop:first-child{stop-color:#6a4fb0}#dam[data-water=skills] #watm stop:last-child{stop-color:#352560}#dam[data-water=education] #watm stop:first-child{stop-color:#9a6a2e}#dam[data-water=education] #watm stop:last-child{stop-color:#4d3416}#dam[data-water=systems] #watm stop:first-child{stop-color:#2f7a52}#dam[data-water=systems] #watm stop:last-child{stop-color:#173d29}#dam[data-water=projects] #watm stop:first-child{stop-color:#a83a5a}#dam[data-water=projects] #watm stop:last-child{stop-color:#55182b}#dam[data-water=contact] #watm stop:first-child{stop-color:#e86bd6}#dam[data-water=contact] #watm stop:last-child{stop-color:#a8459b}
+#dam[data-water=experience] #watm stop:first-child{stop-color:#1f7d76}#dam[data-water=experience] #watm stop:last-child{stop-color:#0f4a46}#dam[data-water=about] #watm stop:first-child{stop-color:#2a5f9e}#dam[data-water=about] #watm stop:last-child{stop-color:#163463}#dam[data-water=skills] #watm stop:first-child{stop-color:#6a4fb0}#dam[data-water=skills] #watm stop:last-child{stop-color:#352560}#dam[data-water=education] #watm stop:first-child{stop-color:#9a6a2e}#dam[data-water=education] #watm stop:last-child{stop-color:#4d3416}#dam[data-water=systems] #watm stop:first-child{stop-color:#2f7a52}#dam[data-water=systems] #watm stop:last-child{stop-color:#173d29}#dam[data-water=projects] #watm stop:first-child{stop-color:#a83a5a}#dam[data-water=projects] #watm stop:last-child{stop-color:#55182b}#dam[data-water=consulting] #watm stop:first-child{stop-color:#2b6f8f}#dam[data-water=consulting] #watm stop:last-child{stop-color:#163a4b}#dam[data-water=contact] #watm stop:first-child{stop-color:#e86bd6}#dam[data-water=contact] #watm stop:last-child{stop-color:#a8459b}
 #dam .flow>path:first-child{filter:none!important}
 
 /* model controls */
@@ -253,6 +253,44 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media (max-width:760px){.sl input{width:120px}.ctrl{gap:8px 12px}}
 @media (prefers-reduced-motion:reduce){#dam.over #otlbl{animation:none}}
 .consult p{margin:0 0 8px}.svc{margin:0 0 10px;padding-left:20px;color:var(--mute)}.svc li{margin-bottom:8px}.svc b{color:var(--ink)}
+
+/* case studies */
+#grid .card{cursor:pointer;transition:border-color .2s,transform .2s}
+#grid .card:hover,#grid .card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+#grid .card .more{font-size:13px;font-weight:600;color:var(--acc)}
+.cs{width:min(780px,94vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:16px;background:#0f1d1c;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.cs[open]{display:flex;flex-direction:column}
+.cs::backdrop{background:rgba(5,10,12,.7);backdrop-filter:blur(3px)}
+.cshead{display:flex;justify-content:space-between;gap:16px;align-items:start;padding:20px 24px 14px;border-bottom:1px solid var(--line)}
+.cshead h2{font-size:28px}.cshead .meta{margin:6px 0 0;color:var(--mute);font-size:15px}
+.csx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:26px;cursor:pointer}
+.csx:hover{border-color:var(--acc);color:var(--acc)}
+.csbody{overflow:auto;padding:20px 24px 24px}
+.csph{aspect-ratio:16/7;margin-bottom:20px}
+.csgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.csgrid h3{font-size:16px;color:var(--acc);margin-bottom:6px}.csgrid p{margin:0;font-size:16px}
+.tbd{color:var(--mute);font-style:italic}
+#cs-k{margin-top:20px}
+@media (max-width:600px){.csgrid{grid-template-columns:minmax(0,1fr)}}
+/* consulting */
+.consultg h3{margin-bottom:8px}
+.consultg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 36px;align-items:start}
+.svcs{display:grid;gap:14px}
+.svccard{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel2)}
+.svccard p{margin:0 0 6px;color:var(--mute)}.svccard.lead{border-color:var(--acc)}
+.svccard.lead h3{color:var(--acc)}
+.cform{display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#0f1d1c}
+.cform h3{font-size:18px}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cform label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.cform small{font-weight:400}
+.cform input,.cform select,.cform textarea{font:16px "Source Sans 3",sans-serif;color:var(--ink);background:#0b1517;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px}
+.cform textarea{resize:vertical;min-height:72px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.fend{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.fend .btn{border:0;cursor:pointer;font:600 16px "Source Sans 3",sans-serif}
+.fstat{margin:0;font-size:14px;color:var(--mute)}
+@media (max-width:900px){.consultg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.frow{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="app">
@@ -318,7 +356,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </main>
 <section class="deck" aria-label="Portfolio sections">
-  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
+  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-consulting" data-go="#consulting" aria-selected="false" aria-controls="consulting">Consulting</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
   <div class="slides" id="slides">
 <section class="slide" id="projects" role="tabpanel" aria-labelledby="t-projects">
   <div class="wrap">
@@ -544,19 +582,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <div class="cap"><span id="cap">Sewer profile with hydraulic grade line</span><span>Illustrative drawings, not real projects</span></div>
   </div>
+</section><section class="slide" id="consulting" role="tabpanel" aria-labelledby="t-consulting">
+  <div class="wrap consultg">
+    <h2>Consulting</h2>
+    <div class="svcs">
+      <article class="svccard lead">
+        <h3>Crew training</h3>
+        <p>Practical, field-ready training for construction and field crews, built from instructional material I've developed and used on real municipal and land development projects.</p>
+        <p class="tbd">Training topics to be added.</p>
+      </article>
+      <article class="svccard">
+        <h3>Site representative services</h3>
+        <p>Owner's or site representative support on civil and municipal construction: inspection, quantity verification, contractor coordination and daily reporting.</p>
+      </article>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <h3>Tell me about your project or crew</h3>
+      <div class="frow">
+        <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
+        <label>Email<input name="email" id="f-email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="frow">
+        <label>Organization <small>(optional)</small><input name="organization" id="f-org" autocomplete="organization"></label>
+        <label>I'm interested in<select name="service" id="f-svc"><option>Crew training</option><option>Site representative services</option><option>Something else</option></select></label>
+      </div>
+      <label>Message<textarea name="message" id="f-msg" rows="3" required></textarea></label>
+      <div class="fend"><button class="btn solid" type="submit">Send message</button><p class="fstat" id="fstat" role="status"></p></div>
+    </form>
+  </div>
 </section><section class="slide" id="contact" role="tabpanel" aria-labelledby="t-contact">
   <div class="wrap contact">
     <div>
       <h2>Let's talk</h2>
       <p>I'm always glad to hear about roles in municipal infrastructure, water resources and construction delivery in British Columbia and the Yukon.</p>
-      <div class="consult">
-        <p>I'm also open to select consulting work:</p>
-        <ul class="svc">
-          <li><b>Site representative services.</b> Owner's or site representative support on civil and municipal construction: inspection, quantity verification, contractor coordination and daily reporting.</li>
-          <li><b>Crew training.</b> Practical training for construction and field crews, built from instructional material I've developed and used on real projects.</li>
-        </ul>
-        <p>If you have a project or a crew in mind, send me a note.</p>
-      </div>
+      <p class="consult">Looking for crew training or a site representative? See <a href="#consulting" data-jump="#consulting">Consulting</a> for services and a quick contact form.</p>
       <!-- <div class="btns"><a class="btn solid" href="resume.pdf">Download my résumé</a></div> -->
     </div>
     <ul class="links">
@@ -568,36 +627,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </section>
   </div>
 </section>
+<dialog class="cs" id="cs" aria-labelledby="cs-t">
+  <div class="cshead"><div><h2 id="cs-t"></h2><p class="meta" id="cs-m"></p></div><button type="button" class="csx" id="csx" aria-label="Close case study">&times;</button></div>
+  <div class="csbody">
+    <div class="ph csph">Project photo to come</div>
+    <div class="csgrid" id="cs-g"></div>
+    <div class="tags" id="cs-k"></div>
+  </div>
+</dialog>
 <script>
 {
   const projects = [
-    {t:"Whistle Bend subdivision", m:"Whitehorse, YT · Associated Engineering · 2023–2026",
+    {t:"Whistle Bend subdivision", cs:{"s": "Multi-phase residential land development in Whitehorse, including Phase 6 (175 lots), with ongoing phases planned.", "r": "Member of the engineering team and civil inspector: monitored contractor work, verified installed quantities and prepared daily reports. Also inspected Phases 7 and 9.", "c": "", "o": ""}, m:"Whitehorse, YT · Associated Engineering · 2023–2026",
      d:"Field inspection on a multi-phase land development in Whitehorse, including Phase 6 (175 lots) and inspection on Phases 7 and 9: contractor monitoring, quantity verification and daily reporting.",
      k:["Civil inspection","Land development","Civil 3D","InfraWorks"]},
-    {t:"Sinclair Road Upgrades", m:"Saanich, BC · Associated Engineering",
+    {t:"Sinclair Road Upgrades", cs:{"s": "Urban municipal infrastructure upgrade in the District of Saanich, BC.", "r": "Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.", "c": "Working in an urban, regulated municipal setting with stakeholders including contractors, consultants and the municipality.", "o": ""}, m:"Saanich, BC · Associated Engineering",
      d:"Urban municipal infrastructure upgrade in the District of Saanich. Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.",
      k:["Municipal","Urban upgrades","Civil 3D"]},
-    {t:"Saanich municipal model", m:"InfraWorks model · May 2023",
+    {t:"Saanich municipal model", cs:{"s": "A municipal design model built from District of Saanich contours, with water, sewer and storm mains.", "r": "Built the model in InfraWorks and Civil 3D.", "c": "", "o": ""}, m:"InfraWorks model · May 2023",
      d:"A municipal design model built from District of Saanich contours, with water, sewer and storm mains laid out in 3D.",
      k:["InfraWorks","Civil 3D","Water · Sewer · Storm"]},
-    {t:"Water distribution improvement", m:"Portoviejo, Ecuador · Portoaguas EP · 2019",
+    {t:"Water distribution improvement", cs:{"s": "Analysis of the water distribution network in an underserved sector of Portoviejo, Ecuador, for the public water utility Portoaguas EP.", "r": "Modelled the existing network in WaterCAD, Civil 3D and ArcGIS under the supervision of a senior engineer.", "c": "Identifying the areas of the network with pressure losses.", "o": "Proposed system upgrades for the sector."}, m:"Portoviejo, Ecuador · Portoaguas EP · 2019",
      d:"Modelled an existing distribution network in an underserved sector, identified pressure-loss areas and proposed system upgrades under a senior engineer.",
      k:["WaterCAD","Civil 3D","ArcGIS","Hydraulic modelling"]},
-    {t:"Hydraulic stress in crops", m:"Drone thermal study · Jan 2020",
+    {t:"Hydraulic stress in crops", cs:{"s": "A 14-day study of crop water stress using drone flights and FLIR thermal imaging.", "r": "", "c": "", "o": "The thermal imagery showed that poor irrigation was causing water stress across the crop."}, m:"Drone thermal study · Jan 2020",
      d:"A 14-day study using drone flights and FLIR thermal imaging, which showed how poor irrigation caused water stress across a crop.",
      k:["FLIR Tools","Python","Irrigation"]},
-    {t:"Well sample mapping", m:"Courtenay, BC · ArcGIS · Apr 2023",
+    {t:"Well sample mapping", cs:{"s": "A GIS map of well-water samples in Courtenay, BC.", "r": "Built the map in ArcGIS, filtering samples by proximity to main roads.", "c": "", "o": ""}, m:"Courtenay, BC · ArcGIS · Apr 2023",
      d:"A GIS map of well-water samples in Courtenay, filtered by proximity to main roads.",
      k:["ArcGIS","Water quality","GIS analysis"]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById("grid").innerHTML = projects.map(p => `
-    <article class="card">
+  document.getElementById("grid").innerHTML = projects.map((p,i) => `
+    <article class="card" tabindex="0" role="button" aria-haspopup="dialog" data-i="${i}">
       <div class="ph">Photo to come</div>
       <div class="body">
         <h3>${esc(p.t)}</h3>
         <div class="meta">${esc(p.m)}</div>
         <p title="${esc(p.d)}">${esc(p.d)}</p>
+        <span class="more">View case study</span>
       </div>
     </article>`).join("");
   const grid=document.getElementById("grid"), prev=document.querySelector(".arw.prev"), next=document.querySelector(".arw.next");
@@ -696,6 +764,34 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   const go0=go; go=(h,first)=>{go0(h,first);if(!first)ease(document.querySelector(h+".slide")?h:"#projects")};
   buoys.forEach(b=>b.addEventListener("click",e=>{e.preventDefault();go(b.getAttribute("href"))}));
   dtabs.forEach((t,i)=>{t.addEventListener("click",()=>go(t.dataset.go));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=dtabs[(i+(e.key==="ArrowRight"?1:dtabs.length-1))%dtabs.length];go(n.dataset.go);n.focus()}})});
+
+  // case study dialog
+  const cs=document.getElementById("cs");
+  const openCS=i=>{const p=projects[i],c=p.cs||{};
+    document.getElementById("cs-t").textContent=p.t;document.getElementById("cs-m").textContent=p.m;
+    const sec=(h,v)=>`<section><h3>${h}</h3>${v?`<p>${esc(v)}</p>`:`<p class="tbd">To be added.</p>`}</section>`;
+    document.getElementById("cs-g").innerHTML=sec("Scope",c.s||p.d)+sec("My role",c.r)+sec("Challenges",c.c)+sec("Outcome",c.o);
+    document.getElementById("cs-k").innerHTML=p.k.map(x=>`<span>${esc(x)}</span>`).join("");
+    cs.showModal();cs.querySelector(".csbody").scrollTop=0};
+  document.getElementById("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openCS(+c.dataset.i)});
+  document.getElementById("grid").addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCS(+c.dataset.i)}});
+  document.getElementById("csx").addEventListener("click",()=>cs.close());
+  cs.addEventListener("click",e=>{if(e.target===cs)cs.close()});
+  // consulting form: posts to Formspree when FORM_ENDPOINT is set, otherwise opens an email draft
+  const FORM_ENDPOINT="";
+  const TO="juancarlos904@gmail.com", form=document.getElementById("cform"), fstat=document.getElementById("fstat");
+  form.addEventListener("submit",async e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(form));
+    if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message.trim()){fstat.textContent="Please add your name, a valid email and a short message.";return}
+    if(FORM_ENDPOINT){fstat.textContent="Sending…";
+      try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(form)});
+        if(!r.ok)throw 0;form.reset();fstat.textContent="Thanks, your message was sent. I'll get back to you soon."}
+      catch(_){fstat.textContent="That didn't go through. Please email me directly at "+TO+"."}
+      return}
+    const body=`Name: ${d.name}\nEmail: ${d.email}\nOrganization: ${d.organization||"-"}\nInterested in: ${d.service}\n\n${d.message}`;
+    location.href=`mailto:${TO}?subject=${encodeURIComponent("Consulting inquiry: "+d.service)}&body=${encodeURIComponent(body)}`;
+    fstat.textContent="Your email app should open with the message ready to send. If it doesn't, email me at "+TO+"."});
+  document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.jump)}));
   addEventListener("hashchange",()=>go(location.hash));
   go(location.hash||"#projects",true);
   tabs.forEach((t,i)=>t.addEventListener("click",()=>{stop();show(i)}));
