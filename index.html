@@ -291,6 +291,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .fstat{margin:0;font-size:14px;color:var(--mute)}
 @media (max-width:900px){.consultg{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.frow{grid-template-columns:minmax(0,1fr)}}
+
+.pkgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 10px}
+.pkg{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0f1d1c}
+.pkg h4{margin:0 0 4px;font:700 16px Archivo,sans-serif;color:var(--ink)}
+.pkg p{font-size:14px;margin:0 0 6px}.pkg .price{color:var(--acc);font-weight:600;margin:0}
+.smh{margin:14px 0 8px;font:700 15px Archivo,sans-serif;color:var(--ink)}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.samples .ph{aspect-ratio:16/9;font-size:12px;border-radius:10px;padding:6px}
+@media (max-width:600px){.pkgs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="app">
@@ -587,9 +596,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <h2>Consulting</h2>
     <div class="svcs">
       <article class="svccard lead">
-        <h3>Crew training</h3>
-        <p>Practical, field-ready training for construction and field crews, built from instructional material I've developed and used on real municipal and land development projects.</p>
+        <h3>Municipal crew training</h3>
+        <p>Practical, field-ready training for municipal infrastructure crews, built from instructional material I've developed and used on real municipal and land development projects.</p>
+        <div class="pkgs">
+          <div class="pkg"><h4>Half-day session</h4><p>A focused session on one topic, suited to a crew meeting or a slow day on site.</p><p class="price">Pricing on request</p></div>
+          <div class="pkg"><h4>Full-day session</h4><p>A deeper session covering several topics, with time for questions and real examples from site.</p><p class="price">Pricing on request</p></div>
+        </div>
         <p class="tbd">Training topics to be added.</p>
+        <h4 class="smh">Sample material</h4>
+        <div class="samples">
+          <div class="ph">Sample slide to come</div>
+          <div class="ph">Sample slide to come</div>
+          <div class="ph">Sample slide to come</div>
+        </div>
       </article>
       <article class="svccard">
         <h3>Site representative services</h3>
@@ -597,14 +616,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       </article>
     </div>
     <form class="cform" id="cform" novalidate>
-      <h3>Tell me about your project or crew</h3>
+      <h3>Book training or ask about a project</h3>
       <div class="frow">
         <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
         <label>Email<input name="email" id="f-email" type="email" autocomplete="email" required></label>
       </div>
       <div class="frow">
         <label>Organization <small>(optional)</small><input name="organization" id="f-org" autocomplete="organization"></label>
-        <label>I'm interested in<select name="service" id="f-svc"><option>Crew training</option><option>Site representative services</option><option>Something else</option></select></label>
+        <label>I'm interested in<select name="service" id="f-svc"><option>Crew training: half-day session</option><option>Crew training: full-day session</option><option>Site representative services</option><option>Something else</option></select></label>
       </div>
       <label>Message<textarea name="message" id="f-msg" rows="3" required></textarea></label>
       <div class="fend"><button class="btn solid" type="submit">Send message</button><p class="fstat" id="fstat" role="status"></p></div>
