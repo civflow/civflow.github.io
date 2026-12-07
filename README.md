@@ -1,5 +1,7 @@
 # Juan Salcedo – portfolio site
 
+Live at https://jsalcedo.ca (GitHub Pages, repo civflow/civflow.github.io).
+
 A single-page static site (`index.html`, no build step). Works on GitHub Pages, Netlify or Cloudflare Pages for free.
 
 ## Before going live
