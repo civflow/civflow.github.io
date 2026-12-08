@@ -1131,6 +1131,8 @@ a:hover{color:#bff1ff}
 .oa-btns button.hot{border-color:#8a3d34;background:#2b1513;color:#ffc4ba}
 .oa-lab{width:100%}.oa-lab[aria-pressed=true]{background:#e8731c;color:#1b0e05;border-color:#e8731c}
 .ops3 .seg button.shut{background:#3a1512;color:#ff9a8f}
+.oa-keys{margin:0;font:600 11.5px "Source Sans 3",system-ui,sans-serif;color:#8fb0b8;text-align:center}
+@media (max-width:699px){.oa-keys{display:none}}
 .oa-full{display:block;margin-top:2px;font:600 12.5px "Source Sans 3",system-ui,sans-serif;color:#7fd6e8;text-align:right}
 .ops3 .oa .o3{display:block!important}
 </style>
@@ -2224,7 +2226,7 @@ const pick=(m)=>{cur=m;st={};win=null;clear();sw.querySelectorAll('button').forE
  if(c3&&c3.getAttribute('aria-expanded')==='true')c3.click();
  if(m==='dam'){hero.classList.remove('alt');fr.hidden=true;fr.innerHTML='';if(ttl)ttl.textContent=ttl0;dispatchEvent(new Event('resize'));return}
  const S=SYS[m];hero.classList.add('alt');if(ttl)ttl.textContent=S.title;
- ops.querySelector('.og-sys').insertAdjacentHTML('afterend',S.html()+`<a class="oa-full" href="${APP+S.full}" target="_blank" rel="noopener">Open the full model →</a>`);
+ ops.querySelector('.og-sys').insertAdjacentHTML('afterend',S.html()+`<a class="oa-full" href="${APP+S.full}" target="_blank" rel="noopener">Open the full model →</a>`+'<p class="oa oa-wide oa-keys">Engineer: ← → walk · ↑ jump</p>');
  fr.hidden=false;fr.innerHTML=`<iframe src="${APP}embed/${m}?host=1" title="${S.frame}"></iframe>`;win=fr.firstChild.contentWindow;fit();requestAnimationFrame(fit);setTimeout(fit,400)};
 sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.m)});
 ops.addEventListener('click',e=>{const b=e.target.closest('.oa button');if(!b)return;if(b.classList.contains('oa-lab'))send({labels:!st.labels});else if(b.dataset.c)send(JSON.parse(b.dataset.c))});
@@ -2234,6 +2236,8 @@ addEventListener('message',e=>{const f=fr.firstChild,d=e.data;if(!f||e.source!==
  if(d.fkl==='ready'&&bar)send({markers:[...bar.querySelectorAll('button[data-go]')].map(b=>({id:b.dataset.go,label:b.textContent.trim()})),go:sel()});
  if(d.fkl==='state'){st=d;paint()}
  if(d.fkl==='open'&&bar){const b=[...bar.querySelectorAll('button[data-go]')].find(x=>x.dataset.go===d.id);if(b)b.click()}});
+const key=(e,down)=>{if(cur==='dam'||!/^Arrow(Left|Right|Up)$/.test(e.key)||e.target.closest('input,textarea,select,dialog'))return;send({key:e.key,down});if(e.key==='ArrowUp')e.preventDefault()};
+addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false));
 if(bar)new MutationObserver(()=>{if(cur!=='dam')send({go:sel()})}).observe(bar,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
 })();
 </script>
