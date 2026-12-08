@@ -1114,6 +1114,18 @@ a:hover{color:#bff1ff}
 @keyframes bstep3{to{transform:translateY(-.8px)}}
 @keyframes bleg3{to{transform:translateY(-1.8px)}}
 @media (prefers-reduced-motion:reduce){#dam3 .bwalk,#dam3 .bwalk .bear,#dam3 .bwalk .bear rect{animation:none}}
+
+/* Hero model switcher: the watermain and sanitary scenes load from the Field Knowledge Library only when picked */
+.hsw{position:absolute;z-index:60;top:10px;left:12px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(9,18,22,.82);border:1px solid rgba(138,165,171,.35);backdrop-filter:blur(6px)}
+.hsw button{font:600 13px "Source Sans 3",system-ui,sans-serif;color:#b9cdd2;background:transparent;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.hsw button[aria-pressed="true"]{background:#2ec4b6;color:#06201d}
+.hsw button:focus-visible{outline:2px solid #7fd6e8;outline-offset:1px}
+.hframe{position:absolute;z-index:50;inset:48px 0 0 0;background:#0b1517}
+.hframe iframe{display:block;width:100%;height:100%;border:0}
+.hframe[hidden]{display:none}
+.damhero.alt .dstage>*:not(.hsw):not(.hframe),.damhero.alt .dstage>*:not(.hsw):not(.hframe) *{visibility:hidden!important;animation-play-state:paused!important}
+.damhero.alt .cap{visibility:hidden}
+@media (max-width:699px){.hsw{top:auto;bottom:8px;left:8px}.hsw button{padding:6px 10px;font-size:12px}.hframe{inset:0 0 46px 0}}
 </style>
 </head>
 <body class="app">
@@ -1238,6 +1250,8 @@ a:hover{color:#bff1ff}
       <div class="seg" role="group" aria-label="Weather"><button type="button" data-wx="clear" aria-pressed="true">Clear</button><button type="button" data-wx="rain" aria-pressed="false">Rain</button><button type="button" data-wx="snow" aria-pressed="false">Snow</button></div>
       <p class="lesson" id="lesson"></p>
     </div>
+    <div class="hsw" id="hsw" role="group" aria-label="Choose a model"><button type="button" data-m="dam" aria-pressed="true">Dam</button><button type="button" data-m="water" aria-pressed="false">Watermain</button><button type="button" data-m="sewer" aria-pressed="false">Sanitary main</button></div>
+    <div class="hframe" id="hframe" hidden></div>
     </div>
     <div class="cap"><span>Pick a marker or a tab below, open the gates, or steer the beaver with the arrow keys</span><span>Illustrative model, approximate numbers</span></div>
   </div>
@@ -2169,6 +2183,15 @@ new ResizeObserver(()=>{resize();if(tgt)tgt.x=stopX(tgt.h);if(V.start&&tgt&&!V.k
 fitBox();draw();goto((location.hash||'#projects').slice(1));
 {const G=V.geo;if(tgt&&G){if(tgt.x>G.xg){V.open=true;V.gp=V.gset;V.head=1;V.tail=0}V.bx=tgt.x;V.start=1;kick()}}
 })();
+</script>
+<script>
+/* Hero model switcher. Nothing is fetched for the other models until one is picked. */
+(()=>{const APP='https://field-knowledge-library.vercel.app/embed/',T={water:'Live watermain model',sewer:'Live sanitary main model'};
+const sw=document.getElementById('hsw'),fr=document.getElementById('hframe'),hero=document.querySelector('.damhero');if(!sw||!fr||!hero)return;
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;
+ sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(m==='dam'){hero.classList.remove('alt');fr.hidden=true;fr.innerHTML='';return}
+ hero.classList.add('alt');fr.hidden=false;fr.innerHTML='<iframe src="'+APP+m+'" title="'+T[m]+'" loading="lazy"></iframe>'})})();
 </script>
 </body>
 </html>
