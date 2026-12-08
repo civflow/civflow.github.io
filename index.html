@@ -1115,16 +1115,23 @@ a:hover{color:#bff1ff}
 @keyframes bleg3{to{transform:translateY(-1.8px)}}
 @media (prefers-reduced-motion:reduce){#dam3 .bwalk,#dam3 .bwalk .bear,#dam3 .bwalk .bear rect{animation:none}}
 
-/* System switch in the Operations panel: the watermain and sanitary scenes load from the Field Knowledge Library only when picked */
+/* System switch in the Operations panel: the watermain and sanitary scenes load from the Field Knowledge Library only when picked, and the panel shows that system's controls */
 .og-sys .seg{display:flex;width:100%}.og-sys .seg button{flex:1 0 auto;white-space:nowrap;padding-inline:10px}
-@media (max-width:699px){.ops3 .og-sys{grid-column:1/-1;grid-row:6}}
+@media (max-width:699px){.ops3 .og-sys{grid-column:1/-1;grid-row:6}.damhero.alt .ops3 .og-sys{grid-row:auto;order:-1}.damhero.alt .ops3 .oa-wide{grid-column:1/-1}}
 .hframe{position:absolute;z-index:2;background:#0b1517}
 .hframe iframe{display:block;width:100%;height:100%;border:0}
 .hframe[hidden]{display:none}
 .damhero.alt .dstage>*:not(.hframe):not(.ops3):not(.c3btn),.damhero.alt .dstage>*:not(.hframe):not(.ops3):not(.c3btn) *{visibility:hidden!important;animation-play-state:paused!important}
 .damhero.alt .cap{visibility:hidden}
-.damhero.alt .ops3 .og:not(.og-sys){opacity:.3;pointer-events:none}
-@media (max-width:699px){.damhero.alt #dam3{height:330px!important}}
+.damhero.alt .ops3 .og:not(.og-sys):not(.oa){display:none!important}
+.oa-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.oa-btns button,.oa-lab{min-height:30px;padding:2px 6px;border-radius:9px;border:1px solid #2b4a52;background:#0b171c;color:#c7dde2;font:600 12.5px/1.15 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.oa-btns button:hover,.oa-lab:hover{border-color:#e8731c;color:#fff}
+.oa-btns button.hot{border-color:#8a3d34;background:#2b1513;color:#ffc4ba}
+.oa-lab{width:100%}.oa-lab[aria-pressed=true]{background:#e8731c;color:#1b0e05;border-color:#e8731c}
+.ops3 .seg button.shut{background:#3a1512;color:#ff9a8f}
+.oa-full{display:block;margin-top:2px;font:600 12.5px "Source Sans 3",system-ui,sans-serif;color:#7fd6e8;text-align:right}
+.ops3 .oa .o3{display:block!important}
 </style>
 </head>
 <body class="app">
@@ -2183,17 +2190,51 @@ fitBox();draw();goto((location.hash||'#projects').slice(1));
 })();
 </script>
 <script>
-/* System switch. Nothing is fetched for the other models until one is picked. */
-(()=>{const APP='https://field-knowledge-library.vercel.app/embed/',T={water:'Live watermain model',sewer:'Live sanitary main model'};
-const sw=document.getElementById('hsw'),fr=document.getElementById('hframe'),hero=document.querySelector('.damhero'),dam=document.getElementById('dam3'),c3=document.getElementById('c3');if(!sw||!fr||!hero||!dam)return;
-const fit=()=>{if(fr.hidden)return;const a=dam.getBoundingClientRect(),b=fr.parentElement.getBoundingClientRect(),top=c3&&getComputedStyle(c3).display!=='none'?56:0;
- fr.style.left=(a.left-b.left)+'px';fr.style.top=(a.top-b.top+top)+'px';fr.style.width=a.width+'px';fr.style.height=Math.max(0,a.height-top)+'px'};
-addEventListener('resize',fit);
-sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;
- sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+/* System switch. Nothing is fetched for the other models until one is picked. The scene runs in a frame; this panel sends it commands and shows its readings. */
+(()=>{const APP='https://field-knowledge-library.vercel.app/';
+const $=(id)=>document.getElementById(id),sw=$('hsw'),fr=$('hframe'),hero=document.querySelector('.damhero'),dam=$('dam3'),c3=$('c3'),ops=$('ctl3');if(!sw||!fr||!hero||!dam||!ops)return;
+const ttl=ops.querySelector('.ops-h span'),ttl0=ttl?ttl.textContent:'',bar=document.querySelector('.deckbar');
+const B=(c,t,k,x)=>`<button type="button" data-c='${JSON.stringify(c)}'${k?` data-k="${k}"`:''}${x?` class="${x}"`:''}>${t}</button>`;
+const view=(extra)=>`<div class="og oa oa-wide"><h4><span>View</span></h4><button type="button" class="oa-lab" data-k="labels" aria-pressed="false">Show labels</button><div class="seg" role="group" aria-label="Time of day">${B({sky:'day'},'Day','sky-day')}${B({sky:'dusk'},'Dusk','sky-dusk')}${B({sky:'night'},'Night','sky-night')}</div>${extra||''}</div>`;
+const read=(h,t)=>`<div class="og oa"><h4><span>${h}</span></h4><div class="ops-tiles">${t.map(([k,l])=>`<div><b data-o="${k}">–</b><span>${l}</span></div>`).join('')}</div><p class="o3" data-o="msg"></p></div>`;
+const SYS={water:{title:'Watermain Operations',frame:'Live watermain model',full:'models/watermain-plan',html:()=>
+ `<div class="og oa"><h4><span>Scenario</span></h4><div class="oa-btns">${B({preset:'normal'},'Normal day')}${B({preset:'fire'},'Fire flow')}${B({preset:'noblock'},'No thrust block')}${B({preset:'joint'},'Bad joint')}${B({preset:'break'},'Main break','', 'hot')}${B({preset:'isolate'},'Isolate break')}</div><div class="oa-btns" style="grid-template-columns:1fr">${B({repair:true},'Repair the damage')}</div></div>`+
+ `<div class="og oa"><h4><span>Gate valves</span><b>tap to close</b></h4><div class="seg" role="group" aria-label="Gate valves">${[0,1,2,3].map(k=>B({valve:k},'V'+(k+1),'v'+k)).join('')}</div><h4><span>Hydrants</span></h4><div class="seg" role="group" aria-label="Hydrants">${B({hydrant:0},'H1','h0')}${B({hydrant:1},'H2','h1')}</div></div>`+
+ `<div class="og oa"><h4><span>Tower level</span><b data-o="tower"></b></h4><input type="range" min="25" max="55" data-s="tower" aria-label="Water level in tower"></div>`+
+ read('Pressure, kPa',[['p0','Hydrant 1'],['p1','Bends'],['p2','Hydrant 2']])+view()},
+ sewer:{title:'Sanitary Operations',frame:'Live sanitary main model',full:'models/sanitary-main-profile',html:()=>
+ `<div class="og oa"><h4><span>Scenario</span></h4><div class="oa-btns">${B({preset:'dry'},'Dry weather')}${B({preset:'peak'},'Morning peak')}${B({preset:'leak'},'Leaky joints')}${B({preset:'block'},'Blocked main')}${B({preset:'extreme'},'Total blockage','','hot')}${B({preset:'storm'},'Storm overload','','hot')}</div><div class="oa-btns" style="grid-template-columns:1fr">${B({reset:true},'Reset')}</div></div>`+
+ `<div class="og oa"><h4><span>Sewage inflow</span><b data-o="inflow"></b></h4><input type="range" min="0" max="120" data-s="inflow" aria-label="Sewage inflow"><h4><span>Groundwater table</span><b data-o="groundwater"></b></h4><input type="range" min="0" max="100" data-s="groundwater" aria-label="Groundwater table"></div>`+
+ `<div class="og oa"><h4><span>Pipe material</span></h4><div class="seg" role="group" aria-label="Pipe material">${B({set:{material:'pvc'}},'PVC','m-pvc')}${B({set:{material:'hdpe'}},'HDPE','m-hdpe')}${B({set:{material:'ac'}},'AC','m-ac')}</div></div>`+
+ read('Live readings',[['flow','L/s flow'],['depth','% depth'],['vel','m/s']])+view(`<div class="seg" role="group" aria-label="Weather">${B({rain:0},'Clear','r0')}${B({rain:1},'Rain','r1')}${B({rain:2},'Storm','r2')}</div>`)}};
+let cur='dam',win=null,st={};
+const send=(c)=>{if(win)win.postMessage(Object.assign({fkl:'cmd'},c),'*')};
+const sel=()=>{const b=bar&&bar.querySelector('button[aria-selected=true]');return b?b.dataset.go:null};
+const fit=()=>{if(fr.hidden)return;const a=dam.getBoundingClientRect(),b=fr.parentElement.getBoundingClientRect();fr.style.left=(a.left-b.left)+'px';fr.style.top=(a.top-b.top)+'px';fr.style.width=a.width+'px';fr.style.height=a.height+'px'};
+const clear=()=>ops.querySelectorAll('.oa,.oa-full').forEach(n=>n.remove());
+const press=(k,on,cls)=>{const b=ops.querySelector(`[data-k="${k}"]`);if(b){b.setAttribute('aria-pressed',!!on);if(cls)b.classList.toggle(cls[0],cls[1])}};
+const out=(k,v)=>{const o=ops.querySelector(`.oa [data-o="${k}"]`);if(o&&o.textContent!==String(v))o.textContent=v};
+const slide=(k,v,u)=>{const i=ops.querySelector(`.oa [data-s="${k}"]`);if(i&&document.activeElement!==i)i.value=v;out(k,v+u)};
+const paint=()=>{const i=st.inp||{};const lab=ops.querySelector('.oa-lab');if(lab){lab.setAttribute('aria-pressed',!!st.labels);lab.textContent=st.labels?'Hide labels':'Show labels'}
+ ['day','dusk','night'].forEach(k=>press('sky-'+k,st.sky===k));out('msg',(st.msg||'').split(/(?<=[.!?])\s/)[0]);
+ if(cur==='water'){(i.valves||[]).forEach((o,k)=>press('v'+k,o,['shut',!o]));(i.hydrants||[]).forEach((o,k)=>press('h'+k,o));slide('tower',i.tower,' m');(st.p||[]).forEach((v,k)=>out('p'+k,v<5?'0':v))}
+ if(cur==='sewer'){slide('inflow',i.inflow,' L/s');slide('groundwater',i.groundwater,'%');['pvc','hdpe','ac'].forEach(k=>press('m-'+k,i.material===k));[0,1,2].forEach(k=>press('r'+k,st.rain===k));out('flow',st.flow);out('depth',st.over?'Over':st.depth);out('vel',st.vel)}};
+const pick=(m)=>{cur=m;st={};win=null;clear();sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));
  if(c3&&c3.getAttribute('aria-expanded')==='true')c3.click();
- if(m==='dam'){hero.classList.remove('alt');fr.hidden=true;fr.innerHTML='';dispatchEvent(new Event('resize'));return}
- hero.classList.add('alt');fr.hidden=false;fr.innerHTML='<iframe src="'+APP+m+'" title="'+T[m]+'" loading="lazy"></iframe>';fit();requestAnimationFrame(fit);setTimeout(fit,400)})})();
+ if(m==='dam'){hero.classList.remove('alt');fr.hidden=true;fr.innerHTML='';if(ttl)ttl.textContent=ttl0;dispatchEvent(new Event('resize'));return}
+ const S=SYS[m];hero.classList.add('alt');if(ttl)ttl.textContent=S.title;
+ ops.querySelector('.og-sys').insertAdjacentHTML('afterend',S.html()+`<a class="oa-full" href="${APP+S.full}" target="_blank" rel="noopener">Open the full model →</a>`);
+ fr.hidden=false;fr.innerHTML=`<iframe src="${APP}embed/${m}?host=1" title="${S.frame}"></iframe>`;win=fr.firstChild.contentWindow;fit();requestAnimationFrame(fit);setTimeout(fit,400)};
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.m)});
+ops.addEventListener('click',e=>{const b=e.target.closest('.oa button');if(!b)return;if(b.classList.contains('oa-lab'))send({labels:!st.labels});else if(b.dataset.c)send(JSON.parse(b.dataset.c))});
+ops.addEventListener('input',e=>{const i=e.target.closest('.oa input[data-s]');if(i){send({set:{[i.dataset.s]:+i.value}});out(i.dataset.s,i.value)}});
+addEventListener('resize',fit);
+addEventListener('message',e=>{const f=fr.firstChild,d=e.data;if(!f||e.source!==f.contentWindow||!d||typeof d!=='object')return;win=f.contentWindow;
+ if(d.fkl==='ready'&&bar)send({markers:[...bar.querySelectorAll('button[data-go]')].map(b=>({id:b.dataset.go,label:b.textContent.trim()})),go:sel()});
+ if(d.fkl==='state'){st=d;paint()}
+ if(d.fkl==='open'&&bar){const b=[...bar.querySelectorAll('button[data-go]')].find(x=>x.dataset.go===d.id);if(b)b.click()}});
+if(bar)new MutationObserver(()=>{if(cur!=='dam')send({go:sel()})}).observe(bar,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+})();
 </script>
 </body>
 </html>
