@@ -1127,6 +1127,7 @@ a:hover{color:#bff1ff}
 .oa-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .oa-btns button,.oa-lab{min-height:30px;padding:2px 6px;border-radius:9px;border:1px solid #2b4a52;background:#0b171c;color:#c7dde2;font:600 12.5px/1.15 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
 .oa-btns button:hover,.oa-lab:hover{border-color:#e8731c;color:#fff}
+.oa-btns button:disabled{opacity:.45;cursor:default}
 .oa-btns button.hot{border-color:#8a3d34;background:#2b1513;color:#ffc4ba}
 .oa-lab{width:100%}.oa-lab[aria-pressed=true]{background:#e8731c;color:#1b0e05;border-color:#e8731c}
 .ops3 .seg button.shut{background:#3a1512;color:#ff9a8f}
@@ -2198,7 +2199,7 @@ const B=(c,t,k,x)=>`<button type="button" data-c='${JSON.stringify(c)}'${k?` dat
 const view=(extra)=>`<div class="og oa oa-wide"><h4><span>View</span></h4><button type="button" class="oa-lab" data-k="labels" aria-pressed="false">Show labels</button><div class="seg" role="group" aria-label="Time of day">${B({sky:'day'},'Day','sky-day')}${B({sky:'dusk'},'Dusk','sky-dusk')}${B({sky:'night'},'Night','sky-night')}</div>${extra||''}</div>`;
 const read=(h,t)=>`<div class="og oa"><h4><span>${h}</span></h4><div class="ops-tiles">${t.map(([k,l])=>`<div><b data-o="${k}">–</b><span>${l}</span></div>`).join('')}</div><p class="o3" data-o="msg"></p></div>`;
 const SYS={water:{title:'Watermain Operations',frame:'Live watermain model',full:'models/watermain-plan',html:()=>
- `<div class="og oa"><h4><span>Scenario</span></h4><div class="oa-btns">${B({preset:'normal'},'Normal day')}${B({preset:'fire'},'Fire flow')}${B({preset:'noblock'},'No thrust block')}${B({preset:'joint'},'Bad joint')}${B({preset:'break'},'Main break','', 'hot')}${B({preset:'isolate'},'Isolate break')}</div><div class="oa-btns" style="grid-template-columns:1fr">${B({repair:true},'Repair the damage')}</div></div>`+
+ `<div class="og oa"><h4><span>Scenario</span></h4><div class="oa-btns">${B({preset:'normal'},'Normal day')}${B({preset:'fire'},'Fire flow')}${B({preset:'noblock'},'No thrust block')}${B({preset:'joint'},'Bad joint')}${B({preset:'break'},'Main break','', 'hot')}${B({preset:'isolate'},'Isolate break')}</div><div class="oa-btns" style="grid-template-columns:1fr">${B({crew:true},'Send repair crew','crew')}</div></div>`+
  `<div class="og oa"><h4><span>Gate valves</span><b>tap to close</b></h4><div class="seg" role="group" aria-label="Gate valves">${[0,1,2,3].map(k=>B({valve:k},'V'+(k+1),'v'+k)).join('')}</div><h4><span>Hydrants</span></h4><div class="seg" role="group" aria-label="Hydrants">${B({hydrant:0},'H1','h0')}${B({hydrant:1},'H2','h1')}</div></div>`+
  `<div class="og oa"><h4><span>Tower level</span><b data-o="tower"></b></h4><input type="range" min="25" max="55" data-s="tower" aria-label="Water level in tower"></div>`+
  read('Pressure, kPa',[['p0','Hydrant 1'],['p1','Bends'],['p2','Hydrant 2']])+view()},
@@ -2217,7 +2218,7 @@ const out=(k,v)=>{const o=ops.querySelector(`.oa [data-o="${k}"]`);if(o&&o.textC
 const slide=(k,v,u)=>{const i=ops.querySelector(`.oa [data-s="${k}"]`);if(i&&document.activeElement!==i)i.value=v;out(k,v+u)};
 const paint=()=>{const i=st.inp||{};const lab=ops.querySelector('.oa-lab');if(lab){lab.setAttribute('aria-pressed',!!st.labels);lab.textContent=st.labels?'Hide labels':'Show labels'}
  ['day','dusk','night'].forEach(k=>press('sky-'+k,st.sky===k));out('msg',(st.msg||'').split(/(?<=[.!?])\s/)[0]);
- if(cur==='water'){(i.valves||[]).forEach((o,k)=>press('v'+k,o,['shut',!o]));(i.hydrants||[]).forEach((o,k)=>press('h'+k,o));slide('tower',i.tower,' m');(st.p||[]).forEach((v,k)=>out('p'+k,v<5?'0':v))}
+ if(cur==='water'){(i.valves||[]).forEach((o,k)=>press('v'+k,o,['shut',!o]));(i.hydrants||[]).forEach((o,k)=>press('h'+k,o));slide('tower',i.tower,' m');(st.p||[]).forEach((v,k)=>out('p'+k,v<5?'0':v));const cb=ops.querySelector('[data-k=crew]');if(cb){cb.textContent={in:'Crew on the way',wait:'Isolate first: close V2 and V3',work:'Crew repairing'}[st.crew]||'Send repair crew';cb.classList.toggle('hot',st.crew==='wait');cb.disabled=!st.damaged||['in','wait','work'].includes(st.crew)}}
  if(cur==='sewer'){slide('inflow',i.inflow,' L/s');slide('groundwater',i.groundwater,'%');['pvc','hdpe','ac'].forEach(k=>press('m-'+k,i.material===k));[0,1,2].forEach(k=>press('r'+k,st.rain===k));out('flow',st.flow);out('depth',st.over?'Over':st.depth);out('vel',st.vel)}};
 const pick=(m)=>{cur=m;st={};win=null;clear();sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));
  if(c3&&c3.getAttribute('aria-expanded')==='true')c3.click();
