@@ -1339,6 +1339,15 @@ a:hover{color:#bff1ff}
 #about .ab3-cred span{font:600 12px/1 "Source Sans 3",sans-serif;padding:5px 9px;border-radius:999px;border:1px solid #2b4a52;color:#b9cdd2;background:rgba(127,227,240,.05)}
 #about .ab3-card p{position:relative;padding-left:16px}
 #about .ab3-card p::before{content:"";position:absolute;left:0;top:auto;margin-top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gate)}
+
+/* Experience: machines ride the timeline */
+#experience .tl>li.mc5::before{display:none!important}
+#experience .mach5{position:absolute;left:-2px;top:-37px;width:62px;height:39px;display:block;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+#experience .mach5 svg{width:100%;height:100%;display:block;overflow:visible}
+#experience .tl{margin-top:36px!important}
+#experience .tl>li.mc5 .when{display:block}
+@media (hover:hover){#experience .tl>li.mc5 .mach5{transition:transform .5s ease}#experience .tl>li.mc5:hover .mach5{transform:translateX(14px)}}
+@media (max-width:699px){#experience .mach5{position:static;margin:0 0 4px;width:44px;height:28px}#experience .tl{margin-top:8px!important}}
 </style>
 </head>
 <body class="app">
@@ -1487,7 +1496,8 @@ a:hover{color:#bff1ff}
   <div class="wrap">
     <h2>Experience</h2>
     <ol class="tl">
-      <li>
+      <li class="mc5">
+        <span class="mach5" aria-hidden="true" title="Excavator"><svg viewBox="0 0 54 34"><rect x="4" y="25" width="26" height="7" rx="3.5" fill="#1b2a30" stroke="#8fa3a9" stroke-width="1.2"/><circle cx="7.5" cy="28.5" r="1.3" fill="#8fa3a9"/><circle cx="13.8" cy="28.5" r="1.3" fill="#8fa3a9"/><circle cx="20.2" cy="28.5" r="1.3" fill="#8fa3a9"/><circle cx="26.5" cy="28.5" r="1.3" fill="#8fa3a9"/><rect x="7" y="17" width="20" height="8" rx="1.5" fill="#f2b632" stroke="#0c1518" stroke-width="1"/><rect x="15" y="7" width="11" height="11" rx="1.5" fill="#f2b632" stroke="#0c1518" stroke-width="1"/><rect x="17" y="9" width="7" height="5.5" rx="1" fill="#9fe3ef"/><path d="M24 16L38 4L41 6L28 19Z" fill="#f2b632" stroke="#0c1518" stroke-width="1" stroke-linejoin="round"/><path d="M38 4L41 6L48 18L45 19Z" fill="#f2b632" stroke="#0c1518" stroke-width="1" stroke-linejoin="round"/><path d="M44 18L50 18L49 25L44 23Z" fill="#5d7178" stroke="#0c1518" stroke-width="1" stroke-linejoin="round"/></svg></span>
         <span class="when">September 2026 – Present</span>
         <h3>Civil Projects Coordinator</h3>
         <p class="org">Yukon Energy Corporation · Whitehorse, YT (hybrid)</p>
@@ -1502,7 +1512,8 @@ a:hover{color:#bff1ff}
         </ul>
         </details>
       </li>
-      <li>
+      <li class="mc5">
+        <span class="mach5" aria-hidden="true" title="Dump truck"><svg viewBox="0 0 54 34"><circle cx="11" cy="27" r="5" fill="#1b2a30" stroke="#8fa3a9" stroke-width="1.2"/><circle cx="11" cy="27" r="1.8" fill="#8fa3a9"/><circle cx="34" cy="27" r="5" fill="#1b2a30" stroke="#8fa3a9" stroke-width="1.2"/><circle cx="34" cy="27" r="1.8" fill="#8fa3a9"/><circle cx="44" cy="27" r="5" fill="#1b2a30" stroke="#8fa3a9" stroke-width="1.2"/><circle cx="44" cy="27" r="1.8" fill="#8fa3a9"/><rect x="3" y="19" width="46" height="4" fill="#1b2a30"/><rect x="3" y="9" width="12" height="12" rx="1.5" fill="#f2b632" stroke="#0c1518" stroke-width="1"/><rect x="5" y="11" width="8" height="6.0" rx="1" fill="#9fe3ef"/><path d="M17 8L52 5L50 20L19 20Z" fill="#f2b632" stroke="#0c1518" stroke-width="1" stroke-linejoin="round"/><path d="M21 8Q30 1 40 4Q47 3 50 6Z" fill="#8a6a45" stroke="#0c1518" stroke-width=".8"/></svg></span>
         <span class="when">May 2023 – September 2026</span>
         <h3>Civil Engineering Technologist</h3>
         <p class="org">Associated Engineering · Whitehorse, YT and Victoria, BC</p>
@@ -1525,7 +1536,8 @@ a:hover{color:#bff1ff}
         </div>
         </details>
       </li>
-      <li>
+      <li class="mc5">
+        <span class="mach5" aria-hidden="true" title="Wheel loader"><svg viewBox="0 0 54 34"><circle cx="13" cy="26" r="6" fill="#1b2a30" stroke="#8fa3a9" stroke-width="1.2"/><circle cx="13" cy="26" r="2.1" fill="#8fa3a9"/><circle cx="34" cy="26" r="6" fill="#1b2a30" stroke="#8fa3a9" stroke-width="1.2"/><circle cx="34" cy="26" r="2.1" fill="#8fa3a9"/><rect x="8" y="15" width="30" height="8" rx="2" fill="#f2b632" stroke="#0c1518" stroke-width="1"/><rect x="14" y="5" width="12" height="11" rx="1.5" fill="#f2b632" stroke="#0c1518" stroke-width="1"/><rect x="16" y="7" width="8" height="5.5" rx="1" fill="#9fe3ef"/><path d="M30 16L44 12L45 15L32 20Z" fill="#f2b632" stroke="#0c1518" stroke-width="1" stroke-linejoin="round"/><path d="M43 9L52 12L50 24L44 24Q46 17 43 9Z" fill="#5d7178" stroke="#0c1518" stroke-width="1" stroke-linejoin="round"/></svg></span>
         <span class="when">June 2020 – May 2022</span>
         <h3>Engineering Consultant</h3>
         <p class="org">MODUS INMENDIZQ S.A. · Portoviejo, Ecuador</p>
@@ -1537,7 +1549,8 @@ a:hover{color:#bff1ff}
         </ul>
         </details>
       </li>
-      <li>
+      <li class="mc5">
+        <span class="mach5" aria-hidden="true" title="Skid steer"><svg viewBox="0 0 54 34"><circle cx="15" cy="27" r="5" fill="#1b2a30" stroke="#8fa3a9" stroke-width="1.2"/><circle cx="15" cy="27" r="1.8" fill="#8fa3a9"/><circle cx="29" cy="27" r="5" fill="#1b2a30" stroke="#8fa3a9" stroke-width="1.2"/><circle cx="29" cy="27" r="1.8" fill="#8fa3a9"/><rect x="9" y="12" width="26" height="12" rx="2" fill="#f2b632" stroke="#0c1518" stroke-width="1"/><rect x="15" y="6" width="13" height="12" rx="1.5" fill="#f2b632" stroke="#0c1518" stroke-width="1"/><rect x="17" y="8" width="9" height="8" rx="1" fill="#9fe3ef"/><path d="M12 10L30 8L40 20L37 22L28 12L12 13Z" fill="#f2b632" stroke="#0c1518" stroke-width="1" stroke-linejoin="round"/><path d="M38 17L46 19L45 28L38 28Q40 22 38 17Z" fill="#5d7178" stroke="#0c1518" stroke-width="1" stroke-linejoin="round"/></svg></span>
         <span class="when">April 2019 – August 2019</span>
         <h3>Technical Department Intern</h3>
         <p class="org">Portoaguas EP · Portoviejo, Ecuador</p>
