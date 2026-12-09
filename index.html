@@ -1177,6 +1177,74 @@ a:hover{color:#bff1ff}
 @media (min-width:700px) and (max-height:800px){#grid .card .res3{-webkit-line-clamp:1}#grid .card .body{gap:3px!important;padding:8px 12px!important}}
 @media (min-width:700px) and (min-height:1000px) and (max-height:1080px){#grid .card .sc3{display:flex}}
 .th3.ph3 img[src^="hillcrest"]{object-position:50% 25%}
+
+/* ===== Projects v3: square photo tiles + side menu ===== */
+#projects .pj4{display:flex;gap:22px;min-height:0;flex:1}
+#projects .side4{flex:0 0 172px;display:flex;flex-direction:column;gap:6px;min-height:0}
+#projects .side4 h2{margin:0;font-size:26px}
+#projects .sub4{margin:0 0 6px;color:var(--mute);font-size:13.5px;line-height:1.35}
+#projects .side4 .flt3{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;border-left:2px solid #22404a;padding-left:0}
+#projects .side4 .flt3 button{display:flex;justify-content:space-between;align-items:center;min-height:32px;padding:0 10px 0 12px;margin-left:-2px;border:0;border-left:2px solid transparent;border-radius:0 8px 8px 0;background:transparent;color:#a9c0c6;font:600 14px "Source Sans 3",sans-serif;text-align:left}
+#projects .side4 .flt3 button i{font-style:normal;font-size:12px;color:#6f8f97;font-weight:600}
+#projects .side4 .flt3 button:hover{color:var(--ink);background:rgba(127,227,240,.06)}
+#projects .side4 .flt3 button[aria-pressed=true]{color:var(--ink);background:rgba(127,227,240,.1);border-left-color:var(--acc)}
+#projects .side4 .flt3 button[aria-pressed=true] i{color:var(--acc)}
+#projects .pj4 .carousel{flex:1;min-width:0;min-height:0;position:relative}
+#projects #grid.g4{display:flex!important;flex-direction:row!important;gap:14px!important;height:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;padding:2px!important}
+#projects #grid.g4 .card.pt4{position:relative!important;flex:none!important;height:100%!important;width:auto!important;aspect-ratio:1/1!important;max-height:440px!important;min-height:0!important;display:block!important;padding:0!important;border:1px solid #27454f!important;border-radius:14px!important;background:#0e1d22!important;overflow:hidden!important;scroll-snap-align:start;box-shadow:none}
+#projects #grid.g4 .card.pt4[hidden]{display:none!important}
+#projects #grid.g4 .card.pt4 .th3{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;border:0!important;margin:0!important;flex:none!important}
+#projects #grid.g4 .card.pt4 .th3 img{object-fit:cover;width:100%;height:100%;transition:transform .5s ease}
+#projects #grid.g4 .card.pt4 .th3::after{background:linear-gradient(180deg,rgba(5,10,12,.55) 0%,rgba(5,10,12,.18) 30%,rgba(5,10,12,.35) 55%,rgba(5,10,12,.88) 100%)!important}
+#projects #grid.g4 .card.pt4.nf4 .th3{background:radial-gradient(120% 90% at 50% 30%,#17343c,#0b171b)!important}
+#projects #grid.g4 .card.pt4.nf4 .th3 svg{position:absolute;left:12%;top:10%;width:76%;height:52%;opacity:.9}
+#projects #grid.g4 .card.pt4 .cat3{left:10px!important;top:10px!important;font-size:10px!important;padding:2px 8px!important;background:rgba(5,10,12,.7)!important;backdrop-filter:blur(4px)}
+#projects #grid.g4 .card.pt4.feat .cat3{background:#e8731c!important;color:#1b0e05!important}
+#projects #grid.g4 .ov4{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:8px;z-index:2}
+#projects #grid.g4 .tg4{display:flex;flex-wrap:wrap;gap:4px;max-height:48px;overflow:hidden}
+#projects #grid.g4 .tg4 span{font:600 11px/1 "Source Sans 3",sans-serif;padding:4px 7px;border-radius:5px;background:rgba(5,10,12,.62);border:1px solid rgba(127,227,240,.28);color:#d7eef2;backdrop-filter:blur(3px);white-space:nowrap}
+#projects #grid.g4 .card.feat .tg4 span{border-color:rgba(232,115,28,.55);color:#ffe0c6}
+#projects #grid.g4 .cap4{background:rgba(6,14,17,.86);border:1px solid rgba(127,227,240,.18);border-left:3px solid var(--acc);border-radius:8px;padding:7px 10px 8px;backdrop-filter:blur(4px)}
+#projects #grid.g4 .card.feat .cap4{border-left-color:var(--gate)}
+#projects #grid.g4 .cap4 h3{margin:0;font:700 15.5px/1.2 Archivo,sans-serif;color:var(--sand);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+#projects #grid.g4 .fx4{margin-top:3px;font-size:12px;color:#9db8bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#projects #grid.g4 .go4{display:block;max-height:0;overflow:hidden;font:600 12.5px "Source Sans 3",sans-serif;color:var(--acc);transition:max-height .25s,margin .25s}
+#projects #grid.g4 .card.pt4:hover,#projects #grid.g4 .card.pt4:focus-visible{border-color:var(--acc)!important;transform:translateY(-2px)}
+#projects #grid.g4 .card.pt4:hover .th3 img,#projects #grid.g4 .card.pt4:focus-visible .th3 img{transform:scale(1.04)}
+#projects #grid.g4 .card.pt4:hover .go4,#projects #grid.g4 .card.pt4:focus-visible .go4{max-height:20px;margin-top:3px}
+.th3.ph3 img[src^="whistle-bend"]{object-position:45% 60%}
+.th3.ph3 img[src^="hydrovac"]{object-position:50% 50%}
+.th3.ph3 img[src^="underground-ducts"]{object-position:40% 50%}
+.th3.ph3 img[src^="sinclair-road"]{object-position:35% 50%}
+.th3.ph3 img[src^="wareham"]{object-position:45% 50%}
+@media (min-width:700px) and (max-height:820px){#projects #grid.g4 .tg4{max-height:22px}#projects #grid.g4 .cap4 h3{font-size:14.5px;-webkit-line-clamp:1}#projects .side4 .flt3 button{min-height:28px}#projects .sub4{display:none}}
+@media (min-width:700px) and (orientation:portrait) and (min-height:860px){#projects .pj4{flex-direction:row}#projects #grid.g4{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;height:auto!important;overflow:visible!important}#projects #grid.g4 .card.pt4{height:auto!important;max-height:none!important}}
+@media (max-width:699px),(max-height:559px){
+ #projects .pj4{display:block}
+ #projects .side4{margin-bottom:10px}
+ #projects .side4 .flt3{flex-direction:row;overflow-x:auto;border-left:0;gap:6px;padding-bottom:4px}
+ #projects .side4 .flt3 button{flex:none;border:1px solid #2b4a52;border-radius:999px;margin:0;min-height:34px;gap:6px}
+ #projects .side4 .flt3 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#06222a}
+ #projects .side4 .flt3 button[aria-pressed=true] i{color:#06222a}
+ #projects #grid.g4{display:grid!important;grid-template-columns:1fr 1fr!important;height:auto!important;overflow:visible!important;gap:10px!important;scroll-snap-type:none!important}
+ #projects #grid.g4 .card.pt4{height:auto!important;max-height:none!important}
+ #projects #grid.g4 .tg4{max-height:21px}
+ #projects #grid.g4 .tg4 span{font-size:10.5px;padding:3px 6px}
+ #projects #grid.g4 .cap4 h3{font-size:13.5px}
+ #projects #grid.g4 .fx4{font-size:11px}
+ #projects #grid.g4 .ov4{padding:7px;gap:6px}
+}
+
+#projects .side4 h2{position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;white-space:normal!important}
+#projects #grid.g4 .cap4 h3{white-space:normal!important;font-size:15.5px!important;line-height:1.2!important;text-overflow:clip!important}
+#projects #grid.g4 .card.pt4 .body{display:none!important}
+@media (min-width:700px) and (max-height:1000px){#projects #grid.g4 .tg4{max-height:22px}}
+@media (min-width:700px) and (max-height:820px){#projects #grid.g4 .cap4 h3{font-size:14.5px!important}#projects .side4 h2{font-size:22px}}
+@media (max-width:699px),(max-height:559px){#projects #grid.g4 .cap4 h3{font-size:13.5px!important}}
+
+@media (max-width:699px),(max-height:559px){#projects #grid.g4{grid-auto-flow:row!important;grid-auto-columns:auto!important}}
+@media (min-width:700px) and (orientation:portrait) and (min-height:860px){#projects #grid.g4{grid-auto-flow:row!important;grid-auto-columns:auto!important}}
+@media (min-width:700px) and (max-height:1000px){#projects .sub4{display:none}#projects .side4{gap:8px}#projects .side4 .flt3 button{min-height:29px;font-size:13.5px}}
 </style>
 </head>
 <body class="app">
@@ -1311,12 +1379,14 @@ a:hover{color:#bff1ff}
   <div class="slides" id="slides">
 <section class="slide" id="projects" role="tabpanel" aria-labelledby="t-projects">
   <div class="wrap">
-    <div class="phead3"><div><h2>Selected projects</h2><p class="sub3">Field inspection, design and modelling across Yukon, BC and Ecuador. Pick a card for the case study.</p></div>
-    <div class="flt3" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="field" aria-pressed="false">Field &amp; construction</button><button type="button" data-f="design" aria-pressed="false">Design &amp; modelling</button><button type="button" data-f="gis" aria-pressed="false">GIS &amp; research</button><button type="button" data-f="digital" aria-pressed="false">Digital tools</button></div></div>
+    <div class="pj4">
+    <aside class="side4"><h2>Projects</h2><p class="sub4">Field, design and modelling across Yukon, BC and Ecuador.</p>
+    <div class="flt3" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="field" aria-pressed="false">Field</button><button type="button" data-f="design" aria-pressed="false">Design</button><button type="button" data-f="gis" aria-pressed="false">GIS</button><button type="button" data-f="digital" aria-pressed="false">Digital tools</button></div></aside>
     <div class="carousel">
       <button class="arw prev" type="button" aria-label="Previous projects">&#8249;</button>
-      <div class="grid" id="grid"></div>
+      <div class="grid g4" id="grid"></div>
       <button class="arw next" type="button" aria-label="More projects">&#8250;</button>
+    </div>
     </div>
   </div>
 </section><section class="slide" id="experience" role="tabpanel" aria-labelledby="t-experience">
@@ -1632,37 +1702,34 @@ a:hover{color:#bff1ff}
 <script>
 {
   const projects = [
-    {t:"Wareham Spillway Reconstruction", g:"field", ic:"spill", feat:1, img:"wareham-spillway.jpg", img2:"wareham-spillway-720.jpg", alt:"Winter drone view of the Wareham spillway reconstruction: the gated intake beside the frozen reservoir, the old spillway chute, and the new excavation under heated hoarding", role:"Civil Projects Coordinator", res:"Coordinating Yukon Energy, contractors, consultants, operations and survey on a full spillway rebuild.", sc:["Drill and blast","Foundation prep","Grout curtain","Concrete works","Haul roads"], fx:["Yukon","Yukon Energy","2026–present"], cs:{"s": "Reconstruction of the spillway at Yukon Energy's Wareham Dam: heavy civil and hydraulic works including excavation, drill and blast, rock foundation preparation, grout curtain construction, concrete works, and access and haul roads.", "r": "Civil Projects Coordinator: coordinate construction between Yukon Energy, contractors, engineering consultants, operations and survey; monitor field work; keep Daily Construction Reports; review equipment records, timecards and invoices against field observations; track look-aheads, RFIs, submittals and field changes.", "c": "", "o": ""}, m:"Yukon · Yukon Energy · 2026–present",
+    {t:"Wareham Spillway Reconstruction", tg:["Geotech", "Concrete", "Wall stabilization", "Retaining walls", "Heavy civil", "Dam engineering"], g:"field", ic:"spill", feat:1, img:"wareham-spillway.jpg", img2:"wareham-spillway-720.jpg", alt:"Winter drone view of the Wareham spillway reconstruction: the gated intake beside the frozen reservoir, the old spillway chute, and the new excavation under heated hoarding", role:"Civil Projects Coordinator", res:"Coordinating Yukon Energy, contractors, consultants, operations and survey on a full spillway rebuild.", sc:["Drill and blast","Foundation prep","Grout curtain","Concrete works","Haul roads"], fx:["Yukon","Yukon Energy","2026–present"], cs:{"s": "Reconstruction of the spillway at Yukon Energy's Wareham Dam: heavy civil and hydraulic works including excavation, drill and blast, rock foundation preparation, grout curtain construction, concrete works, and access and haul roads.", "r": "Civil Projects Coordinator: coordinate construction between Yukon Energy, contractors, engineering consultants, operations and survey; monitor field work; keep Daily Construction Reports; review equipment records, timecards and invoices against field observations; track look-aheads, RFIs, submittals and field changes.", "c": "", "o": ""}, m:"Yukon · Yukon Energy · 2026–present",
      d:"My current project: field coordination and construction monitoring on a spillway reconstruction, from drill and blast and foundation prep to grout curtain and concrete works.",
      k:["Construction coordination","Hydraulic structures","Daily reporting","Cost control"]},
-    {t:"Whistle Bend subdivision", g:"field", ic:"lots", role:"Civil inspector", res:"Monitored contractors, verified installed quantities and wrote daily reports across Phase 6 (175 lots), plus Phases 7 and 9.", fx:["Whitehorse, YT","Associated Engineering","2023–2026"], cs:{"s": "Multi-phase residential land development in Whitehorse, including Phase 6 (175 lots), with ongoing phases planned.", "r": "Member of the engineering team and civil inspector: monitored contractor work, verified installed quantities and prepared daily reports. Also inspected Phases 7 and 9.", "c": "", "o": ""}, m:"Whitehorse, YT · Associated Engineering · 2023–2026",
+    {t:"Whistle Bend subdivision", tg:["Utilities", "Watermain", "Sanitary main", "Storm main", "Subdivision"], g:"field", ic:"lots", img:"whistle-bend.jpg", img2:"whistle-bend-720.jpg", alt:"Crew in a deep excavation connecting a blue watermain with a red gate valve", role:"Civil inspector", res:"Monitored contractors, verified installed quantities and wrote daily reports across Phase 6 (175 lots), plus Phases 7 and 9.", fx:["Whitehorse, YT","Associated Engineering","2023–2026"], cs:{"s": "Multi-phase residential land development in Whitehorse, including Phase 6 (175 lots), with ongoing phases planned.", "r": "Member of the engineering team and civil inspector: monitored contractor work, verified installed quantities and prepared daily reports. Also inspected Phases 7 and 9.", "c": "", "o": ""}, m:"Whitehorse, YT · Associated Engineering · 2023–2026",
      d:"Field inspection on a multi-phase land development in Whitehorse, including Phase 6 (175 lots) and inspection on Phases 7 and 9: contractor monitoring, quantity verification and daily reporting.",
      k:["Civil inspection","Land development","Civil 3D","InfraWorks"]},
-    {t:"Hillcrest Reconstruction PH1", g:"field", ic:"lots", img:"hillcrest-ph1.jpg", img2:"hillcrest-ph1-720.jpg", alt:"Precast concrete manhole sections being lowered into a deep excavation by an excavator, with trench rammers and a trench box on the floor of the dig", role:"Field inspection", res:"Deep underground utility work on a neighbourhood reconstruction: precast manholes and mains set in shored excavations.", fx:["Whitehorse, YT","Associated Engineering","2025"], cs:{"s": "Phase 1 reconstruction of the Hillcrest neighbourhood, with deep underground utility installation: precast concrete manholes and mains placed in shored excavations and trench boxes.", "r": "Field inspection on site for Associated Engineering.", "c": "", "o": ""}, m:"Whitehorse, YT · Associated Engineering · 2025",
+    {t:"Hillcrest Reconstruction PH1", tg:["Sidewalks", "Road base", "Manholes", "Underground utilities"], g:"field", ic:"lots", img:"hillcrest-ph1.jpg", img2:"hillcrest-ph1-720.jpg", alt:"Precast concrete manhole sections being lowered into a deep excavation by an excavator, with trench rammers and a trench box on the floor of the dig", role:"Field inspection", res:"Deep underground utility work on a neighbourhood reconstruction: precast manholes and mains set in shored excavations.", fx:["Whitehorse, YT","Associated Engineering","2025"], cs:{"s": "Phase 1 reconstruction of the Hillcrest neighbourhood, with deep underground utility installation: precast concrete manholes and mains placed in shored excavations and trench boxes.", "r": "Field inspection on site for Associated Engineering.", "c": "", "o": ""}, m:"Whitehorse, YT · Associated Engineering · 2025",
      d:"Field inspection on the Phase 1 reconstruction of the Hillcrest neighbourhood: deep utility installation with precast manholes set in shored excavations.",
      k:["Civil inspection","Underground utilities","Municipal reconstruction"]},
-    {t:"Hydrovac excavation and utility exposure", g:"field", ic:"net", img:"hydrovac.jpg", img2:"hydrovac-720.jpg", alt:"Looking down into a shored excavation where a worker uses a hydrovac wand and vacuum hose to expose an existing buried pipe", role:"Field practice across projects", res:"Hydrovac work to expose and verify all existing utilities before digging, on most of the projects I have worked on.", fx:["Many projects","Yukon and BC"], cs:{"s": "Hydrovac excavation is part of almost every project I have worked on. Pressurized water and a vacuum truck expose buried utilities without damaging them, so every line can be located and verified before excavation.", "r": "Experience with hydrovac works on site: exposing all existing utilities so they can be confirmed before excavation goes ahead.", "c": "", "o": ""}, m:"Field practice · many projects",
+    {t:"Hydrovac excavation and utility exposure", tg:["Hydrovac", "Exposing utilities", "All utility types"], g:"field", ic:"net", img:"hydrovac.jpg", img2:"hydrovac-720.jpg", alt:"Looking down into a shored excavation where a worker uses a hydrovac wand and vacuum hose to expose an existing buried pipe", role:"Field practice across projects", res:"Hydrovac work to expose and verify all existing utilities before digging, on most of the projects I have worked on.", fx:["Many projects","Yukon and BC"], cs:{"s": "Hydrovac excavation is part of almost every project I have worked on. Pressurized water and a vacuum truck expose buried utilities without damaging them, so every line can be located and verified before excavation.", "r": "Experience with hydrovac works on site: exposing all existing utilities so they can be confirmed before excavation goes ahead.", "c": "", "o": ""}, m:"Field practice · many projects",
      d:"Experience with hydrovac works on site: exposing and verifying all existing utilities before excavation, on most of my field projects.",
      k:["Hydrovac","Utility exposure","Underground utilities","Excavation safety"]},
-    {t:"Underground power and telecom ducts", g:"field", ic:"net", img:"underground-ducts.jpg", img2:"underground-ducts-720.jpg", alt:"Two workers in a trench setting spacers between rows of orange and pink underground duct pipes", role:"Field practice across projects", res:"Installation of underground power and telecom duct banks with proper duct techniques, on many of my projects.", fx:["Many projects","Power · Telecom"], cs:{"s": "Many of the projects I have worked on include underground utilities such as power and telecom duct banks.", "r": "Experience on site with underground utility installation, including proper underground duct techniques for power and telecom.", "c": "", "o": ""}, m:"Field practice · many projects",
+    {t:"Underground power and telecom ducts", tg:["Power", "Telecom", "Duct installation"], g:"field", ic:"net", img:"underground-ducts.jpg", img2:"underground-ducts-720.jpg", alt:"Two workers in a trench setting spacers between rows of orange and pink underground duct pipes", role:"Field practice across projects", res:"Installation of underground power and telecom duct banks with proper duct techniques, on many of my projects.", fx:["Many projects","Power · Telecom"], cs:{"s": "Many of the projects I have worked on include underground utilities such as power and telecom duct banks.", "r": "Experience on site with underground utility installation, including proper underground duct techniques for power and telecom.", "c": "", "o": ""}, m:"Field practice · many projects",
      d:"Experience with underground power and telecom utilities and proper duct installation techniques, across many of my field projects.",
      k:["Underground utilities","Power ducts","Telecom ducts","Duct installation"]},
-    {t:"Sinclair Road Upgrades", g:"field", ic:"road", img:"sinclair-road.jpg", img2:"sinclair-road-720.jpg", alt:"Residential street under reconstruction: geotextile laid over the excavated road subbase beside a gravel lane, with a backhoe working further up the street", role:"Field coordination", res:"Kept drawings current with Civil 3D redlines that matched site conditions on an urban municipal upgrade.", fx:["Saanich, BC","Associated Engineering"], cs:{"s": "Urban municipal infrastructure upgrade in the District of Saanich, BC, including road reconstruction with geotextile placed over the subbase.", "r": "Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.", "c": "Working in an urban, regulated municipal setting with stakeholders including contractors, consultants and the municipality.", "o": ""}, m:"Saanich, BC · Associated Engineering",
+    {t:"Sinclair Road Upgrades", tg:["Road subbase", "Geotextile", "Urban upgrades", "Civil 3D"], g:"field", ic:"road", img:"sinclair-road.jpg", img2:"sinclair-road-720.jpg", alt:"Residential street under reconstruction: geotextile laid over the excavated road subbase beside a gravel lane, with a backhoe working further up the street", role:"Field coordination", res:"Kept drawings current with Civil 3D redlines that matched site conditions on an urban municipal upgrade.", fx:["Saanich, BC","Associated Engineering"], cs:{"s": "Urban municipal infrastructure upgrade in the District of Saanich, BC, including road reconstruction with geotextile placed over the subbase.", "r": "Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.", "c": "Working in an urban, regulated municipal setting with stakeholders including contractors, consultants and the municipality.", "o": ""}, m:"Saanich, BC · Associated Engineering",
      d:"Urban municipal infrastructure upgrade in the District of Saanich. Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.",
      k:["Municipal","Urban upgrades","Road subbase","Geotextile","Civil 3D"]},
-    {t:"Water distribution improvement", g:"design", ic:"net", role:"Hydraulic modelling", res:"Found the pressure-loss areas in an underserved sector and proposed system upgrades.", fx:["Portoviejo, Ecuador","Portoaguas EP","2019"], cs:{"s": "Analysis of the water distribution network in an underserved sector of Portoviejo, Ecuador, for the public water utility Portoaguas EP.", "r": "Modelled the existing network in WaterCAD, Civil 3D and ArcGIS under the supervision of a senior engineer.", "c": "Identifying the areas of the network with pressure losses.", "o": "Proposed system upgrades for the sector."}, m:"Portoviejo, Ecuador · Portoaguas EP · 2019",
+    {t:"Water distribution improvement", tg:["WaterCAD", "Hydraulic modelling", "Pressure losses"], g:"design", ic:"net", role:"Hydraulic modelling", res:"Found the pressure-loss areas in an underserved sector and proposed system upgrades.", fx:["Portoviejo, Ecuador","Portoaguas EP","2019"], cs:{"s": "Analysis of the water distribution network in an underserved sector of Portoviejo, Ecuador, for the public water utility Portoaguas EP.", "r": "Modelled the existing network in WaterCAD, Civil 3D and ArcGIS under the supervision of a senior engineer.", "c": "Identifying the areas of the network with pressure losses.", "o": "Proposed system upgrades for the sector."}, m:"Portoviejo, Ecuador · Portoaguas EP · 2019",
      d:"Modelled an existing distribution network in an underserved sector, identified pressure-loss areas and proposed system upgrades under a senior engineer.",
      k:["WaterCAD","Civil 3D","ArcGIS","Hydraulic modelling"]},
-    {t:"Hydraulic stress in crops", g:"gis", ic:"drone", role:"Drone thermal study", res:"Thermal imagery showed that poor irrigation was causing water stress across the crop.", fx:["14 days","FLIR thermal","2020"], cs:{"s": "A 14-day study of crop water stress using drone flights and FLIR thermal imaging.", "r": "", "c": "", "o": "The thermal imagery showed that poor irrigation was causing water stress across the crop."}, m:"Drone thermal study · Jan 2020",
+    {t:"Hydraulic stress in crops", tg:["Drone", "FLIR thermal", "Irrigation"], g:"gis", ic:"drone", role:"Drone thermal study", res:"Thermal imagery showed that poor irrigation was causing water stress across the crop.", fx:["14 days","FLIR thermal","2020"], cs:{"s": "A 14-day study of crop water stress using drone flights and FLIR thermal imaging.", "r": "", "c": "", "o": "The thermal imagery showed that poor irrigation was causing water stress across the crop."}, m:"Drone thermal study · Jan 2020",
      d:"A 14-day study using drone flights and FLIR thermal imaging, which showed how poor irrigation caused water stress across a crop.",
      k:["FLIR Tools","Python","Irrigation"]},
-    {t:"Smaller studies", g:"design", ic:"model", role:"Modelling and GIS", res:"A municipal design model in InfraWorks and Civil 3D, and a GIS map of well-water samples.", fx:["Saanich and Courtenay, BC","2023"], cs:{"s": "Two short studies. Saanich municipal model: a design model built from District of Saanich contours, with water, sewer and storm mains laid out in 3D. Well sample mapping: a GIS map of well-water samples in Courtenay, BC, filtered by proximity to main roads.", "r": "Built the Saanich model in InfraWorks and Civil 3D (May 2023) and the Courtenay map in ArcGIS (April 2023).", "c": "", "o": ""}, m:"Saanich and Courtenay, BC · 2023",
+    {t:"Smaller studies", tg:["InfraWorks", "Civil 3D", "ArcGIS"], g:"design", ic:"model", role:"Modelling and GIS", res:"A municipal design model in InfraWorks and Civil 3D, and a GIS map of well-water samples.", fx:["Saanich and Courtenay, BC","2023"], cs:{"s": "Two short studies. Saanich municipal model: a design model built from District of Saanich contours, with water, sewer and storm mains laid out in 3D. Well sample mapping: a GIS map of well-water samples in Courtenay, BC, filtered by proximity to main roads.", "r": "Built the Saanich model in InfraWorks and Civil 3D (May 2023) and the Courtenay map in ArcGIS (April 2023).", "c": "", "o": ""}, m:"Saanich and Courtenay, BC · 2023",
      d:"A municipal design model built from District of Saanich contours, and a GIS map of well-water samples in Courtenay.",
      k:["InfraWorks","Civil 3D","ArcGIS","Water · Sewer · Storm"]},
-    {t:"Well sample mapping", g:"gis", ic:"map", cs:{"s": "A GIS map of well-water samples in Courtenay, BC.", "r": "Built the map in ArcGIS, filtering samples by proximity to main roads.", "c": "", "o": ""}, m:"Courtenay, BC · ArcGIS · Apr 2023",
-     d:"A GIS map of well-water samples in Courtenay, filtered by proximity to main roads.",
-     k:["ArcGIS","Water quality","GIS analysis"]},
-    {t:"This website", g:"digital", ic:"web", role:"Design and build", res:"A hand-built interactive dam and spillway model that teaches hydraulics and dam safety while you browse.", fx:["jsalcedo.ca","SVG and JavaScript","2026"], cs:{"s": "My portfolio site, built as a single page with an interactive 3D model of an earth dam and gated spillway as the hero.", "r": "Designed the concept and every scene detail: gate controls and a flow lever, a discharge and Froude number readout, reservoir drawdown, and dam-safety notes on fish passage, debris booms, animal tracks and vegetation. A beaver guide swims to each section.", "c": "Keeping the hydraulics believable (ogee crest, chute, plunge pool) while staying light and fast on phones.", "o": "Hosted on GitHub Pages, with a monthly résumé sync."}, m:"jsalcedo.ca · SVG and JavaScript · 2026",
+    {t:"This website", tg:["SVG", "JavaScript", "Hydraulics"], g:"digital", ic:"web", role:"Design and build", res:"A hand-built interactive dam and spillway model that teaches hydraulics and dam safety while you browse.", fx:["jsalcedo.ca","SVG and JavaScript","2026"], cs:{"s": "My portfolio site, built as a single page with an interactive 3D model of an earth dam and gated spillway as the hero.", "r": "Designed the concept and every scene detail: gate controls and a flow lever, a discharge and Froude number readout, reservoir drawdown, and dam-safety notes on fish passage, debris booms, animal tracks and vegetation. A beaver guide swims to each section.", "c": "Keeping the hydraulics believable (ogee crest, chute, plunge pool) while staying light and fast on phones.", "o": "Hosted on GitHub Pages, with a monthly résumé sync."}, m:"jsalcedo.ca · SVG and JavaScript · 2026",
      d:"The site you're on: a hand-built interactive dam and spillway model that teaches a little hydraulics and dam safety while you browse.",
      k:["JavaScript","SVG","Hydraulics","GitHub Pages"]}
   ];
@@ -1684,15 +1751,11 @@ a:hover{color:#bff1ff}
    const y=Math.floor(m/12),el=document.getElementById("yrs3");if(el)el.textContent=y+"+"}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("grid").innerHTML = projects.map((p,i) => `
-    <article class="card${p.feat?' feat':''}" tabindex="0" role="button" aria-haspopup="dialog" data-i="${i}" data-g="${p.g}">
+    <article class="card pt4${p.feat?' feat':''}${p.img?'':' nf4'}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${esc(p.t)}: view case study" data-i="${i}" data-g="${p.g}">
       ${thumb(p)}
-      <div class="body">
-        <h3>${esc(p.t)}</h3>
-        <div class="role3">${esc(p.role||'')}</div>
-        <p class="res3">${esc(p.res||p.d)}</p>
-        ${p.sc?`<div class="sc3">${p.sc.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:''}
-        <div class="fx3">${esc((p.fx||[p.m]).join(" · "))}</div>
-        <span class="more">View case study →</span>
+      <div class="ov4">
+        ${p.tg?`<div class="tg4">${p.tg.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:''}
+        <div class="cap4"><h3>${esc(p.t)}</h3><div class="fx4">${esc((p.fx||[p.m]).join(" · "))}</div><span class="go4">Case study →</span></div>
       </div>
     </article>`).join("");
   const grid=document.getElementById("grid"), prev=document.querySelector(".arw.prev"), next=document.querySelector(".arw.next");
@@ -1702,6 +1765,7 @@ a:hover{color:#bff1ff}
   grid.addEventListener("scroll",arrows,{passive:true});
   document.querySelectorAll('.flt3 button').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;document.querySelectorAll('.flt3 button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.g===f));grid.scrollLeft=0;arrows()}));
 const gro=new ResizeObserver(arrows);gro.observe(grid);
+  document.querySelectorAll('.flt3 button').forEach(b=>{const f=b.dataset.f,n=projects.filter(p=>f==='all'||p.g===f).length;b.insertAdjacentHTML('beforeend',`<i>${n}</i>`)});
   const tabs=[...document.querySelectorAll(".tabs button")], scenes=[...document.querySelectorAll(".scene")];
   const caps=["Sewer profile with hydraulic grade line","Watermain plan with hydrant, valves and services","Urban road cross-section with buried utilities"];
   let cur=0, timer=null;
