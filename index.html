@@ -1845,6 +1845,7 @@ a:hover{color:#bff1ff}
       </ul>
     </div>
     <form class="cform ct3-form" id="cform" novalidate>
+      <input type="hidden" name="_subject" value="New message from jsalcedo.ca"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <h3>Send me a message</h3>
       <div class="ct3-row">
         <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
@@ -2081,7 +2082,7 @@ const gro=new ResizeObserver(arrows);gro.observe(grid);
   document.getElementById("csx").addEventListener("click",()=>cs.close());
   cs.addEventListener("click",e=>{if(e.target===cs)cs.close()});
   // consulting form: posts to Formspree when FORM_ENDPOINT is set, otherwise opens an email draft
-  const FORM_ENDPOINT="";
+  const FORM_ENDPOINT="https://formspree.io/f/moewjnen";
   const TO="juancarlos904@gmail.com", form=document.getElementById("cform"), fstat=document.getElementById("fstat");
   form.addEventListener("submit",async e=>{e.preventDefault();
     const d=Object.fromEntries(new FormData(form));
