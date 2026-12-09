@@ -1328,6 +1328,17 @@ a:hover{color:#bff1ff}
  #projects #grid.g4 .card.pt4:hover .tg4,#projects #grid.g4 .card.pt4:focus-visible .tg4{opacity:1;transform:none}
  #projects #grid.g4 .card.pt4:hover .cap4 h3,#projects #grid.g4 .card.pt4:focus-visible .cap4 h3{color:#fff!important}
 }
+
+/* v3.6 About polish */
+#about .ab3-stats{background:transparent!important;border:0!important;gap:8px!important}
+#about .ab3-stats div{background:linear-gradient(180deg,#16292f,#112127)!important;border:1px solid #27454f!important;border-radius:10px!important;border-top:2px solid var(--acc2)!important}
+#about .ab3-stats div.yrs3{border-top-color:var(--acc)!important}
+#about .ab3-stats .deg5 b{font-size:17px!important;color:var(--sand)}
+#about .ab3-stats span{color:#a9c0c6}
+#about .ab3-cred{display:flex!important;flex-wrap:wrap;gap:6px;margin:10px 0 0!important}
+#about .ab3-cred span{font:600 12px/1 "Source Sans 3",sans-serif;padding:5px 9px;border-radius:999px;border:1px solid #2b4a52;color:#b9cdd2;background:rgba(127,227,240,.05)}
+#about .ab3-card p{position:relative;padding-left:16px}
+#about .ab3-card p::before{content:"";position:absolute;left:0;top:auto;margin-top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gate)}
 </style>
 </head>
 <body class="app">
@@ -1458,7 +1469,7 @@ a:hover{color:#bff1ff}
   </div>
 </main>
 <section class="deck" aria-label="Portfolio sections">
-  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-training" data-go="#training" aria-selected="false" aria-controls="training">Training</button><button role="tab" id="t-consulting" data-go="#consulting" aria-selected="false" aria-controls="consulting">Consulting</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
+  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-training" data-go="#training" aria-selected="false" aria-controls="training">Training</button><button role="tab" id="t-consulting" data-go="#consulting" aria-selected="false" aria-controls="consulting">Consulting</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
   <div class="slides" id="slides">
 <section class="slide" id="projects" role="tabpanel" aria-labelledby="t-projects">
   <div class="wrap">
@@ -1637,22 +1648,22 @@ a:hover{color:#bff1ff}
       <div class="ab3-head"><span class="ab3-av" aria-hidden="true">JS</span><div><h2>Hydraulics background, field-proven delivery.</h2><p class="ab3-role">Civil Projects Coordinator · Yukon Energy · Whitehorse</p></div></div>
       <div class="facts ab3-stats">
         <div class="yrs3"><b id="yrs3">5+</b><span>years of experience</span></div>
-        <div><b>15+</b><span>projects inspected</span></div>
-        <div><b>2</b><span>regions: Yukon and BC</span></div>
-        <div><b>EIT</b><span>in progress (EGBC)</span></div>
+        <div><b>15+</b><span>projects as site rep</span></div>
+        <div class="deg5"><b>B.Sc.</b><span>Hydraulic Engineering</span></div>
+        <div class="deg5"><b>Diploma</b><span>Civil Engineering Technology</span></div>
       </div>
       <p class="ab3-lede">I know why a system is designed the way it is. I make sure it's built that way, documented and paid for correctly.</p>
       <div class="ab3-pills">
         <div><b>Design</b><span>Water and sanitary systems, hydraulic modelling</span></div>
-        <div><b>Field</b><span>Inspection and coordination on 15+ projects</span></div>
+        <div><b>Field</b><span>Site representative on 15+ projects</span></div>
         <div><b>Records</b><span>Daily reports, quantities, payment checks</span></div>
       </div>
-      <p class="ab3-cred">B.Sc. Hydraulic Engineering (WES-assessed) · Civil Engineering Technology, Camosun College (co-op)</p>
+      <p class="ab3-cred"><span>EIT in progress (EGBC)</span><span>Yukon and BC</span><span>B.Sc. WES-assessed</span></p>
     </div>
     <div class="ab3-form ab3-card">
       <h3>About me</h3>
       <p>I started in Ecuador, designing and modelling water and sanitary systems for public infrastructure.</p>
-      <p>In Canada I moved to the field: inspection and contract coordination on 15+ municipal and subdivision projects in Whitehorse and Victoria.</p>
+      <p>In Canada I moved to the field as site representative on 15+ municipal and subdivision projects in Whitehorse and Victoria.</p>
       <p>Today I coordinate heavy civil and hydraulic construction at Yukon Energy.</p>
     </div>
   </div>
@@ -2285,10 +2296,11 @@ const ph=matchMedia('(max-width:699px)');const setPh=()=>{V.phone=ph.matches;V.s
 const COL={projects:[42,159,191],experience:[31,158,138],about:[58,111,208],skills:[122,98,201],education:[184,137,47],systems:[47,154,94],training:[200,112,58],consulting:[43,130,168],contact:[208,96,159]};
 const SEC=["projects","experience","about","skills","education","systems","training","consulting","contact"];
 const MK=["projects","experience","systems","about","skills","education","training","consulting","contact"];
+const S2K={about:"projects",projects:"experience",experience:"systems",systems:"about"},K2S={projects:"about",experience:"projects",systems:"experience",about:"systems"},sk=h=>S2K[h]||h,ks=k=>K2S[k]||k;
 const stopX=h=>{const G=V.geo,pj=Math.min(G.home-60,G.inv(VW*.07)),ab=Math.min(G.home-12,G.inv(VW*.37)),ex=(pj+ab)/2;return {projects:pj,experience:ex,about:ab,skills:G.xoT+5,education:G.xoT+(G.xgr-G.xoT)*.5,systems:ex+(ab-ex)*.5,training:G.xgr+28,consulting:G.xe-8,contact:G.px0+40}[h]};
 const syncX=()=>{if(!V.geo)return;const pj=stopX('projects'),ex=stopX('experience');V.pjX=pj;V.exX=ex;V.fishX=(pj+ex)/2;V.boomX=stopX('systems');V.boatTo=V.boomX-7;V.boatHome=pj-14};
 const nav=document.getElementById('mk3'), gbtn=document.getElementById('gate3');
-nav.innerHTML=MK.map(h=>`<a class="buoy" href="#${h}" data-h="${h}" style="--wc:rgb(${COL[h]})">${h[0].toUpperCase()+h.slice(1)}</a>`).join('');
+nav.innerHTML=MK.map(h=>`<a class="buoy" href="#${ks(h)}" data-h="${h}" style="--wc:rgb(${COL[ks(h)]})">${ks(h)[0].toUpperCase()+ks(h).slice(1)}</a>`).join('');
 const placeMk=()=>{if(!V.geo||!V.geo.anc)return;const bw=nav.clientWidth,bh=nav.clientHeight;if(!bw||!bh){V.mkR=[];return}const Lm=[],gap=Math.max(13,Math.min(30,bw*.021));
  nav.querySelectorAll('a').forEach(a=>{const[x,y]=V.geo.anc(a.dataset.h);if(!a._w){a._w=a.offsetWidth;a._h=a.offsetHeight}Lm.push({a,x:x/VW*bw,y:y/VH*bh-gap-a._h/2,w:a._w,h:a._h,l:0})});
  Lm.sort((p,q)=>p.x-q.x);
@@ -2326,7 +2338,7 @@ const frame=t=>{const dt=Math.min(.05,(t-(last||t))/1000);last=t;let busy=false;
   if(V.storm){V.stormT=(V.stormT||0)+dt;if(ovr>.3)V.stormO=(V.stormO||0)+dt;busy=true;if(V.stormO>14||V.stormT>50)stormEnd()}}
  if(V.jt>0){V.jt+=dt/0.8;if(V.jt>=1)V.jt=0;busy=true}
  if(V.boat&&V.boatTo!=null){const bt=V.cur==='systems'?V.boatTo:V.boatHome,d=bt-V.boat.x;if(Math.abs(d)>.05){V.boat.dir=d>0?1:-1;V.boat.x+=Math.sign(d)*Math.min(Math.abs(d),dt*22);busy=true}}
- if(V.key&&G){const lo=G.inv(VW*.03),hi=G.px1-4;let nx=V.bx+V.key*dt*(V.bx<G.xg?58:85);if(V.key>0&&nx>G.xg){if(!V.open){V.open=true;V.head=0;V.tail=0}if(V.head<1)nx=Math.min(nx,Math.max(V.bx,G.xH-3))}V.bx=Math.max(lo,Math.min(hi,nx));V.bdir=V.key;V.bop=1;busy=true;{let best=cur,bd=1e9;for(const h of SEC){const d=Math.abs(stopX(h)-V.bx);if(d<bd){bd=d;best=h}}if(best!==cur){const tb=document.querySelector(`.deckbar [data-go="#${best}"]`);tb?tb.click():goto(best);tgt=null}}}
+ if(V.key&&G){const lo=G.inv(VW*.03),hi=G.px1-4;let nx=V.bx+V.key*dt*(V.bx<G.xg?58:85);if(V.key>0&&nx>G.xg){if(!V.open){V.open=true;V.head=0;V.tail=0}if(V.head<1)nx=Math.min(nx,Math.max(V.bx,G.xH-3))}V.bx=Math.max(lo,Math.min(hi,nx));V.bdir=V.key;V.bop=1;busy=true;{let best=cur,bd=1e9;for(const h of SEC){const d=Math.abs(stopX(h)-V.bx);if(d<bd){bd=d;best=h}}if(best!==cur){const tb=document.querySelector(`.deckbar [data-go="#${ks(best)}"]`);tb?tb.click():goto(best);tgt=null}}}
  const fadeTo=(fn)=>{V.bop=(V.bop??1)-dt*2.5;if(V.bop<=0){V.bop=0;fn()}busy=true};
  const walk=()=>{const w=V.path[0];if(!w)return true;const d=[w.x-V.land.x,w.y-V.land.y,w.z-V.land.z],n=Math.hypot(...d),st=dt*(Math.abs(w.y-(V.geo.W||0))<.01&&Math.abs(V.land.y-w.y)<.01?30:18);
    const a=G.p(V.land.x,V.land.y,V.land.z),b2=G.p(w.x,w.y,w.z);if(Math.abs(b2[0]-a[0])>.5)V.bdir=b2[0]>a[0]?1:-1;
@@ -2366,14 +2378,14 @@ document.querySelectorAll('.deckbar button').forEach(b=>{const c=COL[b.dataset.g
 const SCH={teal:[42,159,191],glacier:[110,200,222],silt:[150,118,74],deep:[26,72,128]};let scheme='section';const wcFor=h=>scheme==='section'?COL[h]:SCH[scheme];
 document.querySelectorAll('.wsch button').forEach(b=>b.addEventListener('click',()=>{scheme=b.dataset.wc;document.querySelectorAll('.wsch button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('wsv').textContent=b.title;V.wcT=wcFor(cur);kick()}));
 const goto=h=>{if(!SEC.includes(h))h='projects';if(h!==cur)V.start=0;if(h==='skills'&&cur!=='skills'&&V.bear&&V.bear.wk){const f=((performance.now()-(V.bear.w0||0))/1000%16)/16,A=24,l=f<.45?A*f/.45:f<.5?A:f<.95?A*(1-(f-.5)/.45):0;V.bear.wo=l*.5*(V.bear.dir||-1)}cur=h;V.cur=h;V.wcT=wcFor(h);tgt={h,land:false,x:stopX(h)};nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.h===h));kick()};
-nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const tb=document.querySelector(`.deckbar [data-go="#${a.dataset.h}"]`);tb?tb.click():goto(a.dataset.h)});
-document.querySelectorAll('.deckbar button').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.go.slice(1))));
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const tb=document.querySelector(`.deckbar [data-go="#${ks(a.dataset.h)}"]`);tb?tb.click():goto(a.dataset.h)});
+document.querySelectorAll('.deckbar button').forEach(b=>b.addEventListener('click',()=>goto(sk(b.dataset.go.slice(1)))));
 gbtn.addEventListener('click',()=>{tgt=null;V.open=!V.open;if(V.open){V.head=0;V.tail=0}kick()});
 const resize=()=>{nav.querySelectorAll('a').forEach(a=>a._w=0);V.hudK='';fitBox();draw();syncX();draw();placeMk();placeNote()};
 new ResizeObserver(()=>{resize();if(tgt)tgt.x=stopX(tgt.h);if(V.start&&tgt&&!V.key){V.bx=tgt.x;draw()}}).observe(svg);
 {const G0=(draw(),V.geo);hIn.min=Math.ceil(G0.cr+1.5);hIn.max=V.H-1;hIn.step=.1;hIn.value=V.H-V.FB}
 {const ok=e=>!(e.altKey||e.metaKey||e.ctrlKey)&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable],#lv3'))&&!document.querySelector('dialog[open]');
- const snap=()=>{let best=null,bd=4;for(const h of SEC){const d=Math.abs(stopX(h)-V.bx);if(d<bd){bd=d;best=h}}if(best){const tb=document.querySelector(`.deckbar [data-go="#${best}"]`);tb?tb.click():goto(best)}};
+ const snap=()=>{let best=null,bd=4;for(const h of SEC){const d=Math.abs(stopX(h)-V.bx);if(d<bd){bd=d;best=h}}if(best){const tb=document.querySelector(`.deckbar [data-go="#${ks(best)}"]`);tb?tb.click():goto(best)}};
  addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&ok(e)){const r=svg.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight*.6&&!V.land){e.preventDefault();if(!V.jt){V.jt=.001;kick()}}return}if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||!ok(e))return;const r=svg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.preventDefault();V.key=e.key==='ArrowRight'?1:-1;tgt=null;kick()});
  addEventListener('keyup',e=>{if((e.key==='ArrowLeft'&&V.key===-1)||(e.key==='ArrowRight'&&V.key===1)){V.key=0;snap()}});
  addEventListener('blur',()=>{V.key=0});
@@ -2390,7 +2402,7 @@ new ResizeObserver(()=>{resize();if(tgt)tgt.x=stopX(tgt.h);if(V.start&&tgt&&!V.k
   sl.addEventListener('touchend',e=>{if(!s0||s0.skip){s0=null;return}const t=e.changedTouches[0],dx=t.clientX-s0.x,dy=t.clientY-s0.y,dt=Date.now()-s0.t;s0=null;if(dt>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;const tb=[...document.querySelectorAll('.deckbar button')],i=tb.findIndex(b=>b.getAttribute('aria-selected')==='true'),j=i+(dx<0?1:-1);if(i>=0&&j>=0&&j<tb.length)tb[j].click()},{passive:true})}}
  {const sl=document.querySelector('.slides'),S=sl?[...sl.querySelectorAll('.slide')]:[];let pv=S.findIndex(x=>x.classList.contains('on'));
   if(sl)new MutationObserver(()=>{const i=S.findIndex(x=>x.classList.contains('on'));if(i>=0&&i!==pv){sl.classList.toggle('back',pv>=0&&i<pv);pv=i}}).observe(sl,{subtree:true,attributes:true,attributeFilter:['class']})}}
-fitBox();draw();goto((location.hash||'#about').slice(1));
+fitBox();draw();goto(sk((location.hash||'#about').slice(1)));
 {const G=V.geo;if(tgt&&G){if(tgt.x>G.xg){V.open=true;V.gp=V.gset;V.head=1;V.tail=0}V.bx=tgt.x;V.start=1;kick()}}
 })();
 </script>
