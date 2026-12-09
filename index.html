@@ -1153,6 +1153,29 @@ a:hover{color:#bff1ff}
 .kbh3 kbd.on{background:#00e5ff;color:#03262c;text-shadow:none;transform:translateY(2px);border-bottom-width:1px;box-shadow:0 0 10px #00f0ff,0 0 22px rgba(0,240,255,.85),0 0 40px rgba(0,240,255,.5)}
 .kbh3.used{border-color:rgba(0,240,255,.8)}
 @media (prefers-reduced-motion:reduce){.kbh3 kbd{transition:none}}
+
+/* ===== projects v2: feature card, role + result, fact strip ===== */
+#grid .card .role3{font:700 11.5px/1.2 "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}
+#grid .card .res3{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:14px!important;line-height:1.4;color:#d5e4e8!important}
+#grid .card .fx3{margin-top:auto;padding-top:2px;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .card .sc3{display:flex;flex-wrap:wrap;gap:5px}
+#grid .card .sc3 span{font-size:12px;padding:2px 8px;border-radius:6px;background:rgba(232,115,28,.12);border:1px solid rgba(232,115,28,.45);color:#ffd2ad}
+#grid .card .kt3{display:none!important}
+#grid .card .body>p:not(.res3){display:none!important}
+.th3.ph3{background:#0e1d22}
+.th3.ph3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%;display:block}
+.th3.ph3::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,16,.15),rgba(7,13,16,0) 40%,rgba(7,13,16,.25));pointer-events:none}
+.th3.ph3 .cat3{z-index:1}
+#grid .card.feat{border-top-color:var(--gate)!important}
+#grid .card.feat .cat3{border-color:var(--gate);color:#1b0e05;background:#e8731c}
+#grid .card.feat h3{font-size:19px!important}
+@media (min-width:700px){#grid .card.feat{grid-column:span 2}}
+@media (min-width:700px) and (max-height:1080px){#grid .card.feat{width:clamp(560px,48vw,760px)!important}#grid .card.feat .th3{flex:0 0 46%!important}}
+@media (max-width:699px){#grid .card.feat .th3{height:180px!important}}
+#grid .card .body{justify-content:flex-start!important;overflow:hidden}
+@media (min-width:700px) and (max-height:1080px){#grid .card .res3{-webkit-line-clamp:2}#grid .card .sc3{display:none}#grid .card h3{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}}
+@media (min-width:700px) and (max-height:800px){#grid .card .res3{-webkit-line-clamp:1}#grid .card .body{gap:3px!important;padding:8px 12px!important}}
+@media (min-width:700px) and (min-height:1000px) and (max-height:1080px){#grid .card .sc3{display:flex}}
 </style>
 </head>
 <body class="app">
@@ -1608,28 +1631,28 @@ a:hover{color:#bff1ff}
 <script>
 {
   const projects = [
-    {t:"Wareham Spillway Reconstruction", g:"field", ic:"spill", cs:{"s": "Reconstruction of the spillway at Yukon Energy's Wareham Dam: heavy civil and hydraulic works including excavation, drill and blast, rock foundation preparation, grout curtain construction, concrete works, and access and haul roads.", "r": "Civil Projects Coordinator: coordinate construction between Yukon Energy, contractors, engineering consultants, operations and survey; monitor field work; keep Daily Construction Reports; review equipment records, timecards and invoices against field observations; track look-aheads, RFIs, submittals and field changes.", "c": "", "o": ""}, m:"Yukon · Yukon Energy · 2026–present",
+    {t:"Wareham Spillway Reconstruction", g:"field", ic:"spill", feat:1, img:"wareham-spillway.jpg", img2:"wareham-spillway-720.jpg", alt:"Winter drone view of the Wareham spillway reconstruction: the gated intake beside the frozen reservoir, the old spillway chute, and the new excavation under heated hoarding", role:"Civil Projects Coordinator", res:"Coordinating Yukon Energy, contractors, consultants, operations and survey on a full spillway rebuild.", sc:["Drill and blast","Foundation prep","Grout curtain","Concrete works","Haul roads"], fx:["Yukon","Yukon Energy","2026–present"], cs:{"s": "Reconstruction of the spillway at Yukon Energy's Wareham Dam: heavy civil and hydraulic works including excavation, drill and blast, rock foundation preparation, grout curtain construction, concrete works, and access and haul roads.", "r": "Civil Projects Coordinator: coordinate construction between Yukon Energy, contractors, engineering consultants, operations and survey; monitor field work; keep Daily Construction Reports; review equipment records, timecards and invoices against field observations; track look-aheads, RFIs, submittals and field changes.", "c": "", "o": ""}, m:"Yukon · Yukon Energy · 2026–present",
      d:"My current project: field coordination and construction monitoring on a spillway reconstruction, from drill and blast and foundation prep to grout curtain and concrete works.",
      k:["Construction coordination","Hydraulic structures","Daily reporting","Cost control"]},
-    {t:"Whistle Bend subdivision", g:"field", ic:"lots", cs:{"s": "Multi-phase residential land development in Whitehorse, including Phase 6 (175 lots), with ongoing phases planned.", "r": "Member of the engineering team and civil inspector: monitored contractor work, verified installed quantities and prepared daily reports. Also inspected Phases 7 and 9.", "c": "", "o": ""}, m:"Whitehorse, YT · Associated Engineering · 2023–2026",
+    {t:"Whistle Bend subdivision", g:"field", ic:"lots", role:"Civil inspector", res:"Monitored contractors, verified installed quantities and wrote daily reports across Phase 6 (175 lots), plus Phases 7 and 9.", fx:["Whitehorse, YT","Associated Engineering","2023–2026"], cs:{"s": "Multi-phase residential land development in Whitehorse, including Phase 6 (175 lots), with ongoing phases planned.", "r": "Member of the engineering team and civil inspector: monitored contractor work, verified installed quantities and prepared daily reports. Also inspected Phases 7 and 9.", "c": "", "o": ""}, m:"Whitehorse, YT · Associated Engineering · 2023–2026",
      d:"Field inspection on a multi-phase land development in Whitehorse, including Phase 6 (175 lots) and inspection on Phases 7 and 9: contractor monitoring, quantity verification and daily reporting.",
      k:["Civil inspection","Land development","Civil 3D","InfraWorks"]},
-    {t:"Sinclair Road Upgrades", g:"field", ic:"road", cs:{"s": "Urban municipal infrastructure upgrade in the District of Saanich, BC.", "r": "Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.", "c": "Working in an urban, regulated municipal setting with stakeholders including contractors, consultants and the municipality.", "o": ""}, m:"Saanich, BC · Associated Engineering",
+    {t:"Sinclair Road Upgrades", g:"field", ic:"road", role:"Field coordination", res:"Kept drawings current with Civil 3D redlines that matched site conditions on an urban municipal upgrade.", fx:["Saanich, BC","Associated Engineering"], cs:{"s": "Urban municipal infrastructure upgrade in the District of Saanich, BC.", "r": "Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.", "c": "Working in an urban, regulated municipal setting with stakeholders including contractors, consultants and the municipality.", "o": ""}, m:"Saanich, BC · Associated Engineering",
      d:"Urban municipal infrastructure upgrade in the District of Saanich. Supported field coordination and kept drawings current with Civil 3D redlines that reflected site conditions.",
      k:["Municipal","Urban upgrades","Civil 3D"]},
-    {t:"Saanich municipal model", g:"design", ic:"model", cs:{"s": "A municipal design model built from District of Saanich contours, with water, sewer and storm mains.", "r": "Built the model in InfraWorks and Civil 3D.", "c": "", "o": ""}, m:"InfraWorks model · May 2023",
-     d:"A municipal design model built from District of Saanich contours, with water, sewer and storm mains laid out in 3D.",
-     k:["InfraWorks","Civil 3D","Water · Sewer · Storm"]},
-    {t:"Water distribution improvement", g:"design", ic:"net", cs:{"s": "Analysis of the water distribution network in an underserved sector of Portoviejo, Ecuador, for the public water utility Portoaguas EP.", "r": "Modelled the existing network in WaterCAD, Civil 3D and ArcGIS under the supervision of a senior engineer.", "c": "Identifying the areas of the network with pressure losses.", "o": "Proposed system upgrades for the sector."}, m:"Portoviejo, Ecuador · Portoaguas EP · 2019",
+    {t:"Water distribution improvement", g:"design", ic:"net", role:"Hydraulic modelling", res:"Found the pressure-loss areas in an underserved sector and proposed system upgrades.", fx:["Portoviejo, Ecuador","Portoaguas EP","2019"], cs:{"s": "Analysis of the water distribution network in an underserved sector of Portoviejo, Ecuador, for the public water utility Portoaguas EP.", "r": "Modelled the existing network in WaterCAD, Civil 3D and ArcGIS under the supervision of a senior engineer.", "c": "Identifying the areas of the network with pressure losses.", "o": "Proposed system upgrades for the sector."}, m:"Portoviejo, Ecuador · Portoaguas EP · 2019",
      d:"Modelled an existing distribution network in an underserved sector, identified pressure-loss areas and proposed system upgrades under a senior engineer.",
      k:["WaterCAD","Civil 3D","ArcGIS","Hydraulic modelling"]},
-    {t:"Hydraulic stress in crops", g:"gis", ic:"drone", cs:{"s": "A 14-day study of crop water stress using drone flights and FLIR thermal imaging.", "r": "", "c": "", "o": "The thermal imagery showed that poor irrigation was causing water stress across the crop."}, m:"Drone thermal study · Jan 2020",
+    {t:"Hydraulic stress in crops", g:"gis", ic:"drone", role:"Drone thermal study", res:"Thermal imagery showed that poor irrigation was causing water stress across the crop.", fx:["14 days","FLIR thermal","2020"], cs:{"s": "A 14-day study of crop water stress using drone flights and FLIR thermal imaging.", "r": "", "c": "", "o": "The thermal imagery showed that poor irrigation was causing water stress across the crop."}, m:"Drone thermal study · Jan 2020",
      d:"A 14-day study using drone flights and FLIR thermal imaging, which showed how poor irrigation caused water stress across a crop.",
      k:["FLIR Tools","Python","Irrigation"]},
+    {t:"Smaller studies", g:"design", ic:"model", role:"Modelling and GIS", res:"A municipal design model in InfraWorks and Civil 3D, and a GIS map of well-water samples.", fx:["Saanich and Courtenay, BC","2023"], cs:{"s": "Two short studies. Saanich municipal model: a design model built from District of Saanich contours, with water, sewer and storm mains laid out in 3D. Well sample mapping: a GIS map of well-water samples in Courtenay, BC, filtered by proximity to main roads.", "r": "Built the Saanich model in InfraWorks and Civil 3D (May 2023) and the Courtenay map in ArcGIS (April 2023).", "c": "", "o": ""}, m:"Saanich and Courtenay, BC · 2023",
+     d:"A municipal design model built from District of Saanich contours, and a GIS map of well-water samples in Courtenay.",
+     k:["InfraWorks","Civil 3D","ArcGIS","Water · Sewer · Storm"]},
     {t:"Well sample mapping", g:"gis", ic:"map", cs:{"s": "A GIS map of well-water samples in Courtenay, BC.", "r": "Built the map in ArcGIS, filtering samples by proximity to main roads.", "c": "", "o": ""}, m:"Courtenay, BC · ArcGIS · Apr 2023",
      d:"A GIS map of well-water samples in Courtenay, filtered by proximity to main roads.",
      k:["ArcGIS","Water quality","GIS analysis"]},
-    {t:"This website", g:"digital", ic:"web", cs:{"s": "My portfolio site, built as a single page with an interactive 3D model of an earth dam and gated spillway as the hero.", "r": "Designed the concept and every scene detail: gate controls and a flow lever, a discharge and Froude number readout, reservoir drawdown, and dam-safety notes on fish passage, debris booms, animal tracks and vegetation. A beaver guide swims to each section.", "c": "Keeping the hydraulics believable (ogee crest, chute, plunge pool) while staying light and fast on phones.", "o": "Hosted on GitHub Pages, with a monthly résumé sync."}, m:"jsalcedo.ca · SVG and JavaScript · 2026",
+    {t:"This website", g:"digital", ic:"web", role:"Design and build", res:"A hand-built interactive dam and spillway model that teaches hydraulics and dam safety while you browse.", fx:["jsalcedo.ca","SVG and JavaScript","2026"], cs:{"s": "My portfolio site, built as a single page with an interactive 3D model of an earth dam and gated spillway as the hero.", "r": "Designed the concept and every scene detail: gate controls and a flow lever, a discharge and Froude number readout, reservoir drawdown, and dam-safety notes on fish passage, debris booms, animal tracks and vegetation. A beaver guide swims to each section.", "c": "Keeping the hydraulics believable (ogee crest, chute, plunge pool) while staying light and fast on phones.", "o": "Hosted on GitHub Pages, with a monthly résumé sync."}, m:"jsalcedo.ca · SVG and JavaScript · 2026",
      d:"The site you're on: a hand-built interactive dam and spillway model that teaches a little hydraulics and dam safety while you browse.",
      k:["JavaScript","SVG","Hydraulics","GitHub Pages"]}
   ];
@@ -1644,20 +1667,21 @@ a:hover{color:#bff1ff}
    web:`<rect x="18" y="12" width="124" height="80" rx="6" fill="#0b1517" stroke="#7fd6e8" stroke-width="1.5"/><path d="M18 24H142" stroke="#2b4a52"/><circle cx="26" cy="18" r="2" fill="#e8731c"/><circle cx="33" cy="18" r="2" fill="#f2c230"/><circle cx="40" cy="18" r="2" fill="#3fa36a"/><path d="M18 64L50 52L60 52L70 46L80 46L96 60L142 72V92H18Z" fill="#2a9fbf" opacity=".7"/><path d="M60 52L76 38L92 38L110 92H50Z" fill="#8a5a32"/><path d="M76 38H92" stroke="#c9d6da" stroke-width="3"/><rect x="104" y="30" width="30" height="8" rx="4" fill="#0b1517" stroke="#fff" stroke-width="1"/><circle cx="38" cy="60" r="3" fill="#f2c230"/>`,
    map:`<path d="M10 20L52 12L100 22L150 14V90L100 98L52 88L10 96Z" fill="#132a30" stroke="#2b4a52"/><path d="M10 62Q60 50 150 58M60 12Q70 50 56 88" stroke="#c9d6da" stroke-width="3" fill="none" opacity=".7"/>${[[40,40,'#2a9fbf'],[88,70,'#2a9fbf'],[120,36,'#e8731c'],[70,30,'#2a9fbf'],[110,78,'#2a9fbf']].map(([x,y,c])=>`<path d="M${x} ${y}c-5-6-5-12 0-12s5 6 0 12z" fill="${c}"/>`).join('')}`};
   const GN={field:"Field & construction",design:"Design & modelling",gis:"GIS & research",digital:"Digital tools"};
-  const thumb=(p,big)=>`<div class="th3${big?' big':''}" aria-hidden="true"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${TH[p.ic]||''}</svg><span class="cat3 c-${p.g}">${GN[p.g]||''}</span></div>`;
+  const thumb=(p,big)=>p.img?`<div class="th3 ph3${big?' big':''}"><img src="${p.img2&&!big?p.img2:p.img}" srcset="${p.img2?p.img2+' 720w, ':''}${p.img} 1400w" sizes="${big?'(max-width:900px) 100vw, 860px':'(max-width:699px) 100vw, 560px'}" alt="${p.alt||''}" loading="lazy" decoding="async"><span class="cat3 c-${p.g}">${p.feat&&!big?'Current project':(GN[p.g]||'')}</span></div>`:`<div class="th3${big?' big':''}" aria-hidden="true"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${TH[p.ic]||''}</svg><span class="cat3 c-${p.g}">${GN[p.g]||''}</span></div>`;
 
   // years of experience: summed from job dates, so it grows on its own
   {const J=[["2020-06","2022-05"],["2023-05",null]],now=new Date();let m=0;for(const[a,b]of J){const s=new Date(a+"-01"),e=b?new Date(b+"-28"):now;m+=(e.getFullYear()-s.getFullYear())*12+e.getMonth()-s.getMonth()}
    const y=Math.floor(m/12),el=document.getElementById("yrs3");if(el)el.textContent=y+"+"}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("grid").innerHTML = projects.map((p,i) => `
-    <article class="card" tabindex="0" role="button" aria-haspopup="dialog" data-i="${i}" data-g="${p.g}">
+    <article class="card${p.feat?' feat':''}" tabindex="0" role="button" aria-haspopup="dialog" data-i="${i}" data-g="${p.g}">
       ${thumb(p)}
       <div class="body">
         <h3>${esc(p.t)}</h3>
-        <div class="meta">${esc(p.m)}</div>
-        <p title="${esc(p.d)}">${esc(p.d)}</p>
-        <div class="kt3">${p.k.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+        <div class="role3">${esc(p.role||'')}</div>
+        <p class="res3">${esc(p.res||p.d)}</p>
+        ${p.sc?`<div class="sc3">${p.sc.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:''}
+        <div class="fx3">${esc((p.fx||[p.m]).join(" · "))}</div>
         <span class="more">View case study →</span>
       </div>
     </article>`).join("");
