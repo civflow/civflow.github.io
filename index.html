@@ -1315,6 +1315,19 @@ a:hover{color:#bff1ff}
 #projects #grid.g4 .cap4{justify-content:center!important;text-align:center}
 #projects #grid.g4 .cap4 h3{text-align:center!important;flex:1}
 #projects #grid.g4 .go4{display:none!important}
+
+/* v3.5: project tiles rest dark, light up on hover/focus (mouse devices only) */
+@media (hover:hover) and (min-width:700px){
+ #projects #grid.g4 .card.pt4 .th3 img,#projects #grid.g4 .card.pt4.nf4 .th3 svg{transition:filter .35s ease,transform .5s ease,opacity .35s ease}
+ #projects #grid.g4 .card.pt4 .th3 img{filter:brightness(.5) saturate(.55) contrast(1.02)!important}
+ #projects #grid.g4 .card.pt4.nf4 .th3 svg{opacity:.45!important}
+ #projects #grid.g4 .tg4{opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease}
+ #projects #grid.g4 .cap4 h3{color:#cfdde1!important;transition:color .3s}
+ #projects #grid.g4 .card.pt4:hover .th3 img,#projects #grid.g4 .card.pt4:focus-visible .th3 img{filter:saturate(1.1) contrast(1.04) brightness(1.04)!important}
+ #projects #grid.g4 .card.pt4.nf4:hover .th3 svg,#projects #grid.g4 .card.pt4.nf4:focus-visible .th3 svg{opacity:.95!important}
+ #projects #grid.g4 .card.pt4:hover .tg4,#projects #grid.g4 .card.pt4:focus-visible .tg4{opacity:1;transform:none}
+ #projects #grid.g4 .card.pt4:hover .cap4 h3,#projects #grid.g4 .card.pt4:focus-visible .cap4 h3{color:#fff!important}
+}
 </style>
 </head>
 <body class="app">
@@ -1445,7 +1458,7 @@ a:hover{color:#bff1ff}
   </div>
 </main>
 <section class="deck" aria-label="Portfolio sections">
-  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-training" data-go="#training" aria-selected="false" aria-controls="training">Training</button><button role="tab" id="t-consulting" data-go="#consulting" aria-selected="false" aria-controls="consulting">Consulting</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
+  <div class="deckbar" role="tablist" aria-label="Sections"><button role="tab" id="t-about" data-go="#about" aria-selected="false" aria-controls="about">About</button><button role="tab" id="t-projects" data-go="#projects" aria-selected="false" aria-controls="projects">Projects</button><button role="tab" id="t-experience" data-go="#experience" aria-selected="false" aria-controls="experience">Experience</button><button role="tab" id="t-skills" data-go="#skills" aria-selected="false" aria-controls="skills">Skills</button><button role="tab" id="t-education" data-go="#education" aria-selected="false" aria-controls="education">Education</button><button role="tab" id="t-systems" data-go="#systems" aria-selected="false" aria-controls="systems">Systems</button><button role="tab" id="t-training" data-go="#training" aria-selected="false" aria-controls="training">Training</button><button role="tab" id="t-consulting" data-go="#consulting" aria-selected="false" aria-controls="consulting">Consulting</button><button role="tab" id="t-contact" data-go="#contact" aria-selected="false" aria-controls="contact">Contact</button></div>
   <div class="slides" id="slides">
 <section class="slide" id="projects" role="tabpanel" aria-labelledby="t-projects">
   <div class="wrap">
@@ -1996,7 +2009,7 @@ const gro=new ResizeObserver(arrows);gro.observe(grid);
     fstat.textContent="Your email app should open with the message ready to send. If it doesn't, email me at "+TO+"."});
   document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(a.dataset.svc)document.getElementById("f-svc").value=a.dataset.svc;go(a.dataset.jump);if(a.dataset.svc)setTimeout(()=>document.getElementById("f-name").focus({preventScroll:true}),50)}));
   addEventListener("hashchange",()=>go(location.hash));
-  go(location.hash||"#projects",true);
+  go(location.hash||"#about",true);
   tabs.forEach((t,i)=>t.addEventListener("click",()=>{stop();show(i)}));
   document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){stop();const n=(cur+(e.key==="ArrowRight"?1:2))%3;show(n);tabs[n].focus()}});
   show(1); // watermain is the default drawing in Systems
@@ -2377,7 +2390,7 @@ new ResizeObserver(()=>{resize();if(tgt)tgt.x=stopX(tgt.h);if(V.start&&tgt&&!V.k
   sl.addEventListener('touchend',e=>{if(!s0||s0.skip){s0=null;return}const t=e.changedTouches[0],dx=t.clientX-s0.x,dy=t.clientY-s0.y,dt=Date.now()-s0.t;s0=null;if(dt>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;const tb=[...document.querySelectorAll('.deckbar button')],i=tb.findIndex(b=>b.getAttribute('aria-selected')==='true'),j=i+(dx<0?1:-1);if(i>=0&&j>=0&&j<tb.length)tb[j].click()},{passive:true})}}
  {const sl=document.querySelector('.slides'),S=sl?[...sl.querySelectorAll('.slide')]:[];let pv=S.findIndex(x=>x.classList.contains('on'));
   if(sl)new MutationObserver(()=>{const i=S.findIndex(x=>x.classList.contains('on'));if(i>=0&&i!==pv){sl.classList.toggle('back',pv>=0&&i<pv);pv=i}}).observe(sl,{subtree:true,attributes:true,attributeFilter:['class']})}}
-fitBox();draw();goto((location.hash||'#projects').slice(1));
+fitBox();draw();goto((location.hash||'#about').slice(1));
 {const G=V.geo;if(tgt&&G){if(tgt.x>G.xg){V.open=true;V.gp=V.gset;V.head=1;V.tail=0}V.bx=tgt.x;V.start=1;kick()}}
 })();
 </script>
