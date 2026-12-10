@@ -2295,7 +2295,7 @@ function draw(){V.lbR=[];V.fn=null;
   const fl=HM.map(([hx,hz,K,T],i)=>({X:X0+hx+(-(i+1)*RG-hx)*e,Z:zo+hz*(1-e),K:K+(.86-K)*e,T,i}));
   fl.push({X:X0,Z:zo,K:1,T:0,i:-1});fl.sort((q,r)=>r.Z-q.Z);
   for(const d of fl)g+=d.i<0?dkG(d.X,d.Z,1,'',0,0):dkG(d.X,d.Z,d.K,'dk5 dk5'+(d.i%2?'b':'a'),d.T,1-e);
-  if(dr>.92){const[tx,ty]=p(X0-1.5*RG,W,zo);g+=`<text x="${tx.toFixed(1)}" y="${(ty+s*4).toFixed(1)}" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="${(s*3.1).toFixed(1)}" fill="#fff3c2" stroke="#0b1418" stroke-width="${(s*.55).toFixed(2)}" paint-order="stroke" opacity="${((dr-.92)/.08).toFixed(2)}">Ducks in a row ✓</text>`}}
+  if(dr>.92){const[tx,ty]=p(X0-1.5*RG,W,zo);g+=`<text x="${tx.toFixed(1)}" y="${(ty+s*5.6).toFixed(1)}" text-anchor="middle" font-family="Archivo,Source Sans 3,sans-serif" font-weight="800" font-size="${(s*4.7).toFixed(1)}" letter-spacing=".02em" fill="#ffe14d" stroke="#0b1418" stroke-width="${(s*.85).toFixed(2)}" stroke-linejoin="round" paint-order="stroke" opacity="${((dr-.92)/.08).toFixed(2)}">Ducks in a row <tspan fill="#39e879" font-size="${(s*5.6).toFixed(1)}">✓</tspan></text>`}}
  V.geo={ov,Wc,xg,xe,xH,xT,home:xg-16,xoT,xgr,xb0,xb1,u,C,R,cr,nb,bw,W,H,yoT};
  if(V.bx==null)V.bx=V.geo.home;
  {const bzc=bays[Math.floor(nb/2)]+bw/2, onW=V.bx<=xg?W:wf(V.bx);
