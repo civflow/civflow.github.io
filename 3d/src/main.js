@@ -421,7 +421,8 @@ jb.addEventListener('pointerup', jend); jb.addEventListener('pointercancel', jen
 let zoom = MOB ? 1.25 : 1;
 addEventListener('wheel', e => { if (e.target === cv) zoom = cl(zoom * (1 + Math.sign(e.deltaY) * .08), .55, 1.7); }, { passive: true });
 
-function start() { if (started) return; started = true; document.body.classList.add('go'); }
+function start() { if (started) return; started = true; document.body.classList.add('go'); dockToBar(); }
+function dockToBar() { if (innerWidth <= 760) return; const d = $('#dock'); d.classList.add('inbar'); $('header').insertBefore(d, $('#nav')); }
 $('#startbtn').addEventListener('click', () => { start(); cv.focus?.(); });
 const panelEl = $('#panel');
 function openPanel(id, fromNav) {
@@ -439,7 +440,7 @@ function goTo(id) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); goTo(b.dataset.go); } });
 // ---------- controls dock ----------
-let gateCmd = null, dkT = 1, watchT = 0;
+let gateCmd = null, dkT = 0, watchT = 0;
 const gBtn = $('#c-gates'), skyBtns = document.querySelectorAll('[data-sky]');
 function gatesOpen() { return gateCmd ?? (active === 'systems'); }
 function syncDock() { const o = gatesOpen(); gBtn.setAttribute('aria-pressed', o); gBtn.querySelector('b').textContent = o ? 'Close gates' : 'Open gates'; $('#dock').dataset.open = o ? 1 : 0; }
@@ -474,7 +475,7 @@ function honk() {
 }
 let hop = 0;
 $('#c-honk').addEventListener('click', honk);
-applySky(1);
+applySky(0);
 // welcome card: as wide as possible without touching the dam
 const pcam = new THREE.PerspectiveCamera();
 function fitCard() {
@@ -489,8 +490,8 @@ function fitCard() {
     for (const p of pts) { const v = p.clone().project(pcam); if (v.z > 1) continue; sp.push([(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]); }
   }
   const hud = $('#hud'), left = hud.offsetLeft, top = hud.offsetTop, dw = $('#dock').offsetWidth;
-  let best = 440;
-  for (let w = 580; w >= 420; w -= 10) {
+  let best = 450;
+  for (let w = 580; w >= 450; w -= 10) {
     el.style.width = w + 'px'; const bot = top + hud.offsetHeight + 18; let minX = innerWidth;
     for (const [sx, sy] of sp) if (sy > top - 10 && sy < bot && sx > 0) minX = Math.min(minX, sx);
     if (left + w + dw + 28 <= minX) { best = w; break; }
