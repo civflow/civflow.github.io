@@ -478,7 +478,7 @@ applySky(1);
 // welcome card: as wide as possible without touching the dam
 const pcam = new THREE.PerspectiveCamera();
 function fitCard() {
-  const el = $('#intro'); if (started || innerWidth <= 760) { el.style.width = ''; el.classList.remove('wide'); return; }
+  const el = $('#intro'); if (started || innerWidth <= 760) { el.style.width = ''; return; }
   pcam.fov = cam.fov; pcam.aspect = innerWidth / innerHeight; pcam.near = .5; pcam.far = 3000; pcam.updateProjectionMatrix();
   const pts = [];
   for (let z = -150; z <= 175; z += 4) for (const x of [-4, 4, 14, 26, 42]) { const y = damY(x) - 1.8; if (H(x + Math.sign(x) * 3, z) < y - .5) pts.push(new THREE.Vector3(x, y, z)); }
@@ -488,14 +488,14 @@ function fitCard() {
     pcam.position.set(268 + Math.sin(ph) * 14, 34, -118 + Math.cos(ph) * 8); pcam.lookAt(60, 22, 10); pcam.updateMatrixWorld();
     for (const p of pts) { const v = p.clone().project(pcam); if (v.z > 1) continue; sp.push([(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]); }
   }
-  const left = el.offsetLeft, top = el.offsetTop, maxW = Math.min(760, innerWidth * .6);
-  let best = 380;
-  for (let w = Math.floor(maxW); w >= 380; w -= 10) {
-    el.classList.toggle('wide', w >= 600); el.style.width = w + 'px'; const bot = top + el.offsetHeight + 18; let minX = innerWidth;
+  const hud = $('#hud'), left = hud.offsetLeft, top = hud.offsetTop, dw = $('#dock').offsetWidth;
+  let best = 440;
+  for (let w = 580; w >= 420; w -= 10) {
+    el.style.width = w + 'px'; const bot = top + hud.offsetHeight + 18; let minX = innerWidth;
     for (const [sx, sy] of sp) if (sy > top - 10 && sy < bot && sx > 0) minX = Math.min(minX, sx);
-    if (left + w + 28 <= minX) { best = w; break; }
+    if (left + w + dw + 28 <= minX) { best = w; break; }
   }
-  el.classList.toggle('wide', best >= 600); el.style.width = best + 'px';
+  el.style.width = best + 'px';
 }
 addEventListener('resize', () => { fitCard(); setTimeout(fitCard, 50); });
 document.fonts?.ready.then(() => { fitCard(); fitCard(); });

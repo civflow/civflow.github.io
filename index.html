@@ -56,11 +56,6 @@ header>*{pointer-events:auto}
 body:not(.go) .brand b,body:not(.go) .brand span:not(.mono){opacity:0}
 .mono{position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--aqua);color:var(--aqua);font:800 15px/1 Archivo,sans-serif;letter-spacing:.02em;background:linear-gradient(160deg,rgba(127,214,232,.16),rgba(232,115,28,.12));box-shadow:0 0 14px -4px rgba(127,214,232,.6);transition:opacity .5s}
 .go .mono{opacity:0}
-#intro.wide{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:30px;align-items:start}
-#intro.wide .loc{grid-column:1;grid-row:1}#intro.wide h1{grid-column:1;grid-row:2}#intro.wide .roles{grid-column:1;grid-row:3/5}
-#intro.wide p.wel{grid-column:2;grid-row:1/3;margin:0;padding:2px 0 0 26px;border-top:0;border-left:1px solid rgba(160,200,220,.14);align-self:stretch}
-#intro.wide .btns{grid-column:2;grid-row:3;padding-left:26px;border-left:1px solid rgba(160,200,220,.14);margin-top:0;padding-top:12px}
-#intro.wide .ql{grid-column:2;grid-row:4;padding-left:26px;border-left:1px solid rgba(160,200,220,.14);margin-top:0;padding-top:12px}
 #intro .loc{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:#a9bcc6}
 #intro .loc i{width:8px;height:8px;border-radius:50%;background:#4fe3b0;box-shadow:0 0 10px #4fe3b0}
 #intro h1{font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.015em;line-height:1}
@@ -115,11 +110,29 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 
 #dock .seg button[aria-pressed="true"]{background:linear-gradient(135deg,#ff8a4c,#ff4fc0);color:#fff;font-weight:700}
 #dock .seg button[data-sky="night"][aria-pressed="true"]{background:linear-gradient(135deg,#2b4a8a,#6a4fd8)}
 #dock .dh2{padding:0 14px;font-weight:700}
+@media (min-width:761px){
+#hud{position:fixed;left:20px;top:66px;z-index:7;display:flex;align-items:stretch;border-radius:20px;background:linear-gradient(165deg,rgba(14,26,38,.9),rgba(5,11,17,.9));backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(160,200,220,.18);box-shadow:0 30px 70px -24px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.06) inset}
+#hud #intro{position:relative;left:auto;top:auto;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:18px 24px 14px}
+.go #hud #intro{display:none}
+#hud #intro .roles{margin-top:10px;gap:4px}
+#hud #intro p.wel{margin-top:12px;padding-top:10px}
+#hud #intro .btns{margin-top:12px}
+#hud #intro .btns{align-items:center}#hud #intro .ql{margin:0 0 0 6px;gap:12px}
+#hud #intro h1{font-size:clamp(34px,3.2vw,42px)}
+#hud #dock{position:relative;right:auto;bottom:auto;z-index:auto;flex-direction:column;align-items:stretch;gap:7px;width:212px;padding:18px 18px 14px;background:rgba(255,255,255,.025);border:0;border-left:1px solid rgba(160,200,220,.14);border-radius:0 20px 20px 0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.go #hud #dock{border-left:0;border-radius:20px}
+#dock .dh{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:12px;color:#e6eef2}
+#dock .dh svg{width:18px;height:18px;fill:none;stroke:#ff4fc0;stroke-width:1.8;stroke-linecap:round}
+#dock .dl{margin:6px 0 0;font:700 10.5px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f95a1}
+#dock .dg{width:100%}#dock .dg span{flex:1}
+#dock .seg button{flex:1;min-height:38px}
+#dock .dh2{min-height:38px}
+#dock .classic{margin:auto 0 0;padding-top:8px;align-self:flex-start}
+}
+@media (max-width:760px){#hud{display:contents}}
 #dock .dh2.bump{animation:bump .4s}
 @keyframes bump{30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(.96) rotate(3deg)}}
-body.pon #dock{right:532px}
-@media (max-width:1100px){body.pon #dock{opacity:0;pointer-events:none}}
-@media (max-width:760px){#dock{right:8px;bottom:52px;flex-direction:column;align-items:stretch;padding:6px;gap:6px}#dock .dh,#dock .classic{display:none}#dock .dg{padding:3px 10px 3px 6px}#dock .dg small{display:none}#dock button{min-height:38px}#dock .seg button{flex:1}body:not(.go) #dock,body.pon #dock{opacity:0;pointer-events:none}}
+@media (max-width:760px){#dock{right:8px;bottom:52px;flex-direction:column;align-items:stretch;padding:6px;gap:6px}#dock .dh,#dock .dl,#dock .classic{display:none}#dock .dg{padding:3px 10px 3px 6px}#dock .dg small{display:none}#dock button{min-height:38px}#dock .seg button{flex:1}body:not(.go) #dock,body.pon #dock{opacity:0;pointer-events:none}}
 .classic{font-size:13px;color:var(--mut);margin-left:4px;white-space:nowrap}.classic:hover{color:#ff4fc0}
 body.pon #hint{opacity:0!important}
 body:not(.go) #joy{visibility:hidden}
@@ -223,6 +236,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
   <a class="cv" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
 </header>
 
+<div id="hud">
 <div id="intro">
   <p class="loc"><i></i>Whitehorse, Yukon · Civil and water works</p>
   <h1>Juan Salcedo</h1>
@@ -232,19 +246,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
     <li style="--rc:#ff4fc0">B.Sc. Hydraulic Engineering</li>
   </ul>
   <p class="wel">Welcome to my site yard. Hop on the ATV with my hard-hat beaver: every stop in the yard opens a part of my portfolio.</p>
-  <div class="btns"><button class="btn solid" id="startbtn">Start driving</button><button class="btn ghost" data-go="about">Just show me the portfolio</button></div>
-  <div class="ql"><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://www.linkedin.com/in/jcsalcedo904/" rel="noopener">LinkedIn</a><a href="#" data-go="contact">Contact</a></div>
+  <div class="btns"><button class="btn solid" id="startbtn">Start driving</button><button class="btn ghost" data-go="about">Just show me the portfolio</button><div class="ql"><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://www.linkedin.com/in/jcsalcedo904/" rel="noopener">LinkedIn</a><a href="#" data-go="contact">Contact</a></div></div>
+</div><div id="dock" data-open="0" role="group" aria-label="Site controls">
+  <p class="dh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Site controls</p>
+  <p class="dl">Spillway</p><button id="c-gates" class="dg" aria-pressed="false" title="Open or close the spillway gates (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V6h3v14M16 20V6h3v14M8 9h8"/><path class="gl" d="M9 11h6v5H9z"/></svg><span><small>Spillway gates</small><b>Open gates</b></span><i class="led"></i></button>
+  <p class="dl">Sky</p><div class="seg" role="group" aria-label="Sky"><button data-sky="dusk" aria-pressed="true">Dusk</button><button data-sky="night" aria-pressed="false">Night</button></div>
+  <p class="dl">Beaver</p><button id="c-honk" class="dh2" title="Honk (H)">Honk</button>
+  <a class="classic" href="classic/">Classic site</a>
+</div>
 </div>
 
 <div id="hint"><span class="k keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="k">or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to drive · <kbd>Space</kbd> brake</span><span>Park on a glowing ring to open a section</span></div>
 <div id="joy" aria-hidden="true"><i></i></div>
-<div id="dock" data-open="0" role="group" aria-label="Site controls">
-  <span class="dh">Site controls</span>
-  <button id="c-gates" class="dg" aria-pressed="false" title="Open or close the spillway gates (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V6h3v14M16 20V6h3v14M8 9h8"/><path class="gl" d="M9 11h6v5H9z"/></svg><span><small>Spillway gates</small><b>Open gates</b></span><i class="led"></i></button>
-  <div class="seg" role="group" aria-label="Sky"><button data-sky="dusk" aria-pressed="true">Dusk</button><button data-sky="night" aria-pressed="false">Night</button></div>
-  <button id="c-honk" class="dh2" title="Honk (H)">Honk</button>
-  <a class="classic" href="classic/">Classic site</a>
-</div>
+
 
 <aside id="panel" aria-live="polite">
 <button id="pclose" aria-label="Close section">×</button>
