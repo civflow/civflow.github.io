@@ -51,8 +51,11 @@ header>*{pointer-events:auto}
 /* welcome card */
 #intro{position:fixed;left:20px;top:66px;z-index:7;width:min(410px,calc(100vw - 40px));padding:22px 24px 18px;border-radius:20px;background:linear-gradient(165deg,rgba(14,26,38,.9),rgba(5,11,17,.9));backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(160,200,220,.18);box-shadow:0 30px 70px -24px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.06) inset;transition:opacity .6s,transform .6s,visibility .6s}
 .go #intro{opacity:0;transform:translateY(-14px);visibility:hidden;pointer-events:none}
-body:not(.go) .brand{opacity:0;pointer-events:none}
-.brand{transition:opacity .5s}
+.brand{position:relative}
+.brand b,.brand span:not(.mono){transition:opacity .5s}
+body:not(.go) .brand b,body:not(.go) .brand span:not(.mono){opacity:0}
+.mono{position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--aqua);color:var(--aqua);font:800 15px/1 Archivo,sans-serif;letter-spacing:.02em;background:linear-gradient(160deg,rgba(127,214,232,.16),rgba(232,115,28,.12));box-shadow:0 0 14px -4px rgba(127,214,232,.6);transition:opacity .5s}
+.go .mono{opacity:0}
 #intro .loc{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:#a9bcc6}
 #intro .loc i{width:8px;height:8px;border-radius:50%;background:#4fe3b0;box-shadow:0 0 10px #4fe3b0}
 #intro h1{font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.015em;line-height:1}
@@ -184,7 +187,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 <div class="load" aria-hidden="true">Loading the site yard…</div>
 
 <header>
-  <div class="brand"><b>Juan Salcedo</b><span>Civil Projects Coordinator · Whitehorse, Yukon</span></div>
+  <div class="brand"><span class="mono" aria-hidden="true">JS</span><b>Juan Salcedo</b><span>Civil Projects Coordinator · Whitehorse, Yukon</span></div>
   <nav id="nav" aria-label="Sections">
     <button data-go="about">About</button><button data-go="projects">Projects</button><button data-go="experience">Experience</button><button data-go="systems">Systems</button><button data-go="skills">Skills</button><button data-go="education">Education</button><button data-go="training">Training</button><button data-go="consulting">Consulting</button><button data-go="contact">Contact</button>
   </nav>
