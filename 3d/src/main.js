@@ -1,6 +1,6 @@
 // Juan Salcedo · 3D site yard. Build: see 3d/README.md
 import * as THREE from 'three';
-import { tire, excavator, dumptruck, loader, skidsteer, pickup, atv, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank } from './props.js';
+import { tire, excavator, dumptruck, loader, skidsteer, pickup, atv, tubeBeaver, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank } from './props.js';
 
 const $ = s => document.querySelector(s);
 const MOB = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
@@ -242,6 +242,24 @@ const gates = [];
   const riv = flowMat('.12,.33,.4', false, 1.4); ribbon(rp, 17, riv); riv.uniforms.op.value = .92;
 }
 
+// ---------- beavers tubing down the spillway when the gates open ----------
+const flowY = x => F(x) + (x < 3 ? 2.6 : x < 14 ? lerp(2.6, .8, (x - 3) / 11) : x < 70 ? .8 : x < 91 ? 2.4 : 1.1);
+const tubers = [];
+for (let i = 0; i < 6; i++) { const b = tubeBeaver(); b.scale.setScalar(2.9); b.visible = false; S.add(b); tubers.push({ m: b, x: -7 - i * 8, z: 30 + (i % 3 - 1) * 4.5, sp: Math.random() * 6, on: false }); }
+function tubeStep(dt, open, front) {
+  for (const b of tubers) {
+    if (!b.on) { if (open > .5 && front > .25) { b.on = true; } else { b.m.visible = false; continue; } }
+    const v = b.x < 3 ? 5 : b.x < 70 ? 16 : b.x < 91 ? 4 : 6;
+    b.x += v * dt;
+    if (b.x > 0 && b.x > front * 119 - 7) b.x = Math.min(b.x, front * 119 - 7);
+    if (b.x > 150) { if (open > .5) { b.x = -7; b.z = 30 + (Math.random() - .5) * 10; } else { b.on = false; b.m.visible = false; continue; } }
+    b.m.visible = b.x > -6.5;
+    const y = b.x < 112 ? flowY(b.x) : -.6, zz = b.x < 108 ? b.z : rc(b.x) + (b.z - 30);
+    const slope = b.x > 14 && b.x < 68 ? Math.atan2(19.4, 54) : 0;
+    b.m.position.set(b.x, y + .05 + Math.sin(T * 3 + b.sp) * .12, zz);
+    b.m.rotation.set(0, Math.sin(T * 1.3 + b.sp) * .5 + (b.x > 70 && b.x < 91 ? T * 2 + b.sp : 0), -slope);
+  }
+}
 // ---------- trees ----------
 {
   const N = MOB ? 1400 : 2600, cone1 = new THREE.ConeGeometry(2.3, 5.2, 7), cone2 = new THREE.ConeGeometry(1.6, 4, 7), tr = new THREE.CylinderGeometry(.35, .4, 2, 5);
@@ -482,7 +500,7 @@ function frame() {
   gateO = lerp(gateO, gateT, 1 - Math.exp(-dt * .9));
   gates.forEach((g, i) => g.position.y = 24 + 2.7 + gateO * 7.5 * (1 - i * .02));
   front = cl(front + (gateO > .12 ? dt * .16 : -dt * .35), 0, 1);
-  flow.uniforms.fr.value = front; flow.uniforms.op.value = cl(gateO * 1.6, 0, 1);
+  flow.uniforms.fr.value = front; tubeStep(dt, gateO, front); flow.uniforms.op.value = cl(gateO * 1.6, 0, 1);
   // billboard photos
   pt -= dt; if (pt < 0 && ptex.length) { pt = 4.5; const t = ptex[pi++ % PHOTOS.length]; if (t) { bb.userData.photo.map = t; bb.userData.photo.needsUpdate = true; } }
   const mast = PADS.find(p => p.id === 'contact').mast; mast.userData.blink.visible = Math.sin(T * 3) > 0;

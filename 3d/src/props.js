@@ -302,3 +302,18 @@ export function atv() { // white utility quad with a hard-hat beaver rider, faci
   g.userData.bar = [bcn, bcn]; g.userData.beaver = bv; g.userData.head = head;
   return g;
 }
+export function tubeBeaver() { // hard-hat beaver riding an orange inner tube, facing +x
+  const g = new THREE.Group(), fur = lam(0x7a5233), furL = lam(0xb08560), dk = lam(0x4a3422);
+  const tube = new THREE.Mesh(new THREE.TorusGeometry(.62, .24, 10, 20), PM.orange); tube.rotation.x = Math.PI / 2; tube.position.y = .2; g.add(tube);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(.42, 14, 10), fur); b.scale.set(1, 1.1, .95); b.position.y = .55; g.add(b);
+  const h = new THREE.Mesh(new THREE.SphereGeometry(.3, 14, 10), fur); h.position.set(.12, 1.05, 0); g.add(h);
+  const sn = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), furL); sn.position.set(.36, .98, 0); g.add(sn);
+  const n = new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 6), PM.black); n.position.set(.5, 1.02, 0); g.add(n);
+  bx(.04, .1, .1, PM.white, .46, .86, 0, g);
+  for (const z of [-.13, .13]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), PM.black); e.position.set(.34, 1.14, z); g.add(e); }
+  const hat = new THREE.Mesh(new THREE.SphereGeometry(.32, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), PM.y); hat.position.set(.1, 1.18, 0); hat.scale.set(1.05, .85, 1); g.add(hat);
+  cy(.4, .4, .045, PM.y, .16, 1.19, 0, g, 18).scale.set(1.15, 1, 1);
+  for (const z of [-.38, .38]) { const a = rb(.5, .13, .13, fur, .15, .85, z, g, .06); a.rotation.x = z > 0 ? -.9 : .9; }
+  const t = rb(.7, .07, .38, dk, -.65, .32, 0, g, .03); t.rotation.z = -.3;
+  return g;
+}
