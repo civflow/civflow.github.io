@@ -29,19 +29,27 @@ header>*{pointer-events:auto}
 #nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:70vw}
 #nav::-webkit-scrollbar{display:none}
 #nav button{flex:none;border:1px solid transparent;background:none;padding:8px 11px;border-radius:999px;font-weight:600;font-size:14px;color:#d6e3ea;min-height:40px}
-#nav button:hover{border-color:var(--line);background:rgba(127,214,232,.08)}
-#nav button[aria-current=true]{background:var(--aqua);color:#06212a}
+#nav button{transition:color .2s,background .2s,border-color .2s,transform .2s,box-shadow .2s}
+#nav button:hover{color:#ff4fc0;border-color:rgba(255,79,192,.55);background:rgba(255,79,192,.12);transform:translateY(-1px);box-shadow:0 0 18px -4px rgba(255,79,192,.6)}
+#nav button[aria-current=true]{background:#ff2fae;color:#1a0010;border-color:#ff2fae;box-shadow:0 0 20px -4px rgba(255,47,174,.8)}
 .cv{flex:none;border:1px solid var(--org);color:#fff;background:rgba(232,115,28,.18);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 /* welcome card */
-#intro{position:fixed;left:clamp(16px,5vw,64px);bottom:clamp(90px,14vh,140px);z-index:7;max-width:620px;padding:28px 30px 30px;border-radius:22px;background:rgba(5,11,17,.84);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(160,200,220,.16);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);transition:opacity .6s,transform .6s,visibility .6s}
+#intro{position:fixed;left:20px;bottom:20px;z-index:7;max-width:460px;padding:20px 22px 22px;border-radius:18px;background:rgba(5,11,17,.84);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(160,200,220,.16);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);transition:opacity .6s,transform .6s,visibility .6s}
 .go #intro{opacity:0;transform:translateY(20px);visibility:hidden;pointer-events:none}
-#intro h1{font-size:clamp(40px,5.6vw,72px);font-weight:800;letter-spacing:-.01em;line-height:1}
-#intro .role{margin:10px 0 0;font:700 clamp(16px,1.6vw,19px)/1.35 Archivo,sans-serif;color:var(--aqua)}
-#intro p.wel{color:#d3e0e6;font-size:17px;max-width:46ch;margin:14px 0 0}
-@media (max-width:760px){#intro{left:12px;right:12px;bottom:16px;padding:20px 18px 22px}#intro p.wel{font-size:16px}}
+#intro h1{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.01em;line-height:1}
+#intro .role{margin:8px 0 0;font:700 15px/1.35 Archivo,sans-serif;color:var(--aqua)}
+#intro p.wel{color:#d3e0e6;font-size:15.5px;max-width:46ch;margin:10px 0 0}
+#intro .btns{margin-top:16px}
+#intro .btn{min-height:44px;padding:10px 18px;font-size:15px}
+@media (max-width:760px){#intro{left:12px;right:12px;bottom:12px;padding:18px 16px 18px}#intro p.wel{font-size:16px}}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:16px;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn{transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
 .btn.solid{background:var(--org);color:#1b0e05}
+.btn.solid:hover{box-shadow:0 8px 22px -6px rgba(232,115,28,.8)}
+.btn.ghost:hover{border-color:#ff4fc0;background:rgba(255,79,192,.12)}
+.cv{transition:background .2s,box-shadow .2s}.cv:hover{background:rgba(232,115,28,.4);box-shadow:0 0 18px -4px rgba(232,115,28,.8)}
 .btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink)}
 .btn:focus-visible,#nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* hint */
@@ -65,7 +73,7 @@ body:not(.go) #joy,body:not(.go) .classic{visibility:hidden}
   #nav{order:3;max-width:100%;width:100%}
   .brand b{font-size:18px}
   #panel{top:auto;left:8px;right:8px;width:auto;bottom:8px;max-height:62svh;transform:translateY(calc(100% + 30px));padding:20px 18px 26px}
-  #intro{bottom:170px}
+
 }
 .sec h2{font-size:clamp(30px,3.4vw,40px);font-weight:800;margin-bottom:6px;outline:none}
 .sec .lede{color:#c9d8df;margin:6px 0 18px;font-size:17px}
