@@ -1,6 +1,6 @@
 // Juan Salcedo · 3D site yard. Build: see 3d/README.md
 import * as THREE from 'three';
-import { tire, excavator, dumptruck, loader, skidsteer, pickup, atv, tubeBeaver, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank } from './props.js';
+import { tire, excavator, dumptruck, loader, skidsteer, pickup, atv, tubeBeaver, swimBeaver, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank } from './props.js';
 
 const $ = s => document.querySelector(s);
 const MOB = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
@@ -244,20 +244,22 @@ const gates = [];
 
 // ---------- beavers tubing down the spillway when the gates open ----------
 const flowY = x => F(x) + (x < 3 ? 2.6 : x < 14 ? lerp(2.6, .8, (x - 3) / 11) : x < 70 ? .8 : x < 91 ? 2.4 : 1.1);
-const tubers = [];
-for (let i = 0; i < 6; i++) { const b = tubeBeaver(); b.scale.setScalar(2.9); b.visible = false; S.add(b); tubers.push({ m: b, x: -7 - i * 8, z: 30 + (i % 3 - 1) * 4.5, sp: Math.random() * 6, on: false }); }
+const tubers = [], X0 = 9;
+for (let i = 0; i < 6; i++) { const b = swimBeaver(); b.scale.setScalar(2.9); b.visible = false; S.add(b); tubers.push({ m: b, x: X0 - i * 10, z: 30 + (i % 3 - 1) * 4.5, sp: Math.random() * 6, on: false }); }
 function tubeStep(dt, open, front) {
   for (const b of tubers) {
-    if (!b.on) { if (open > .5 && front > .25) { b.on = true; } else { b.m.visible = false; continue; } }
-    const v = b.x < 3 ? 5 : b.x < 70 ? 16 : b.x < 91 ? 4 : 6;
+    if (!b.on) { if (open > .5 && front > .25) b.on = true; else { b.m.visible = false; continue; } }
+    const v = b.x < 14 ? 4 : b.x < 70 ? 14 : b.x < 91 ? 3.5 : 5.5;
     b.x += v * dt;
-    if (b.x > 0 && b.x > front * 119 - 7) b.x = Math.min(b.x, front * 119 - 7);
-    if (b.x > 150) { if (open > .5) { b.x = -7; b.z = 30 + (Math.random() - .5) * 10; } else { b.on = false; b.m.visible = false; continue; } }
-    b.m.visible = b.x > -6.5;
+    if (b.x > front * 119 - 7) b.x = Math.min(b.x, front * 119 - 7);
+    if (b.x > 150) { if (open > .5) { b.x = X0; b.z = 30 + (Math.random() - .5) * 10; } else { b.on = false; b.m.visible = false; continue; } }
+    b.m.visible = b.x >= X0;
+    const em = cl((b.x - X0) / 4, 0, 1);          // surfaces just below the bridge, never passes the gates
     const y = b.x < 112 ? flowY(b.x) : -.6, zz = b.x < 108 ? b.z : rc(b.x) + (b.z - 30);
     const slope = b.x > 14 && b.x < 68 ? Math.atan2(19.4, 54) : 0;
-    b.m.position.set(b.x, y + .05 + Math.sin(T * 3 + b.sp) * .12, zz);
-    b.m.rotation.set(0, Math.sin(T * 1.3 + b.sp) * .5 + (b.x > 70 && b.x < 91 ? T * 2 + b.sp : 0), -slope);
+    b.m.position.set(b.x, y - .35 - (1 - em) * 2.2 + Math.sin(T * 3 + b.sp) * .1, zz);
+    b.m.rotation.set(Math.sin(T * 2 + b.sp) * .08, Math.sin(T * 1.1 + b.sp) * .25 + (b.x > 72 && b.x < 90 ? Math.sin(T * 1.5 + b.sp) * .9 : 0), -slope * .9);
+    b.m.userData.anim(T, b.sp);
   }
 }
 // ---------- trees ----------

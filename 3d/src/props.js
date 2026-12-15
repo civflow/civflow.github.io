@@ -317,3 +317,18 @@ export function tubeBeaver() { // hard-hat beaver riding an orange inner tube, f
   const t = rb(.7, .07, .38, dk, -.65, .32, 0, g, .03); t.rotation.z = -.3;
   return g;
 }
+export function swimBeaver() { // swimming hard-hat beaver: low body, head up, paddling tail and paws; facing +x
+  const g = new THREE.Group(), fur = lam(0x7a5233), furL = lam(0xb08560), dk = lam(0x4a3422);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(.45, 14, 10), fur); b.scale.set(1.6, .6, .9); g.add(b);
+  const h = new THREE.Group(); h.position.set(.72, .2, 0); g.add(h);
+  const hd = new THREE.Mesh(new THREE.SphereGeometry(.3, 14, 10), fur); h.add(hd);
+  const sn = new THREE.Mesh(new THREE.SphereGeometry(.15, 10, 8), furL); sn.position.set(.25, -.06, 0); h.add(sn);
+  const n = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 6), PM.black); n.position.set(.39, -.02, 0); h.add(n);
+  for (const z of [-.13, .13]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), PM.black); e.position.set(.2, .1, z); h.add(e); const ear = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), fur); ear.position.set(-.05, .24, z * 1.8); h.add(ear); }
+  const hat = new THREE.Mesh(new THREE.SphereGeometry(.32, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), PM.y); hat.position.set(0, .12, 0); hat.scale.set(1.05, .85, 1); h.add(hat);
+  cy(.4, .4, .045, PM.y, .06, .13, 0, h, 18).scale.set(1.15, 1, 1);
+  const tl = new THREE.Group(); tl.position.set(-.7, 0, 0); g.add(tl); rb(.75, .07, .4, dk, -.37, 0, 0, tl, .03);
+  const paws = []; for (const z of [-.38, .38]) { const p = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), dk); p.position.set(.45, -.1, z); g.add(p); paws.push(p); }
+  g.userData.anim = (t, k) => { tl.rotation.z = Math.sin(t * 7 + k) * .35; paws[0].position.x = .45 + Math.sin(t * 8 + k) * .15; paws[1].position.x = .45 - Math.sin(t * 8 + k) * .15; h.rotation.z = Math.sin(t * 3 + k) * .08; };
+  return g;
+}
