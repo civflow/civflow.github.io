@@ -490,8 +490,8 @@ function fitCard() {
     for (const p of pts) { const v = p.clone().project(pcam); if (v.z > 1) continue; sp.push([(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]); }
   }
   const hud = $('#hud'), left = hud.offsetLeft, top = hud.offsetTop, dw = $('#dock').offsetWidth;
-  let best = 450;
-  for (let w = 580; w >= 450; w -= 10) {
+  let best = 460;
+  for (let w = 460; w >= 460; w -= 10) {
     el.style.width = w + 'px'; const bot = top + hud.offsetHeight + 18; let minX = innerWidth;
     for (const [sx, sy] of sp) if (sy > top - 10 && sy < bot && sx > 0) minX = Math.min(minX, sx);
     if (left + w + dw + 28 <= minX) { best = w; break; }
