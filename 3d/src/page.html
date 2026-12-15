@@ -110,12 +110,18 @@ body:not(.go) #joy,body:not(.go) .classic{visibility:hidden}
 .back{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px}
 /* experience */
 .jobs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
-.jobs li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(242,181,29,.08),rgba(255,255,255,.01))}
-.jobs li>*:not(.mach){grid-column:2}
-.mach{grid-row:1/span 5;display:grid;justify-items:center;gap:2px;padding:8px 4px 6px;border-radius:12px;background:radial-gradient(circle at 50% 45%,rgba(242,181,29,.22),rgba(242,181,29,.04) 70%)}
+.jobs>li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(242,181,29,.08),rgba(255,255,255,.01))}
+.jobs>li>*:not(.mach){grid-column:2}
+.jobs>li>details[open]{grid-column:1/-1}
+.jobs>li>details[open] summary{margin-left:118px}
+.jobs details ul{list-style:none;margin:10px 0 0;padding:12px 14px;display:grid;gap:8px;border-top:1px solid var(--line);background:rgba(0,0,0,.18);border-radius:10px}
+.jobs details li{position:relative;padding-left:16px;font-size:15px;line-height:1.45}
+.jobs details li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--y)}
+@media (max-width:420px){.jobs>li>details[open] summary{margin-left:90px}}
+.mach{grid-row:1/span 4;display:grid;justify-items:center;gap:2px;padding:8px 4px 6px;border-radius:12px;background:radial-gradient(circle at 50% 45%,rgba(242,181,29,.22),rgba(242,181,29,.04) 70%)}
 .mcv{width:96px;height:auto}
 .mach small{font-size:12px;color:#b8c7cf;font-weight:600}
-@media (max-width:420px){.jobs li{grid-template-columns:76px minmax(0,1fr)}.mcv{width:72px}}
+@media (max-width:420px){.jobs>li{grid-template-columns:76px minmax(0,1fr)}.mcv{width:72px}}
 .jobs .when{font-size:14px;color:var(--y);font-weight:700}
 .jobs .org{color:var(--mut);margin:2px 0 4px}
 .jobs .mc{font-size:13px;color:#8fa5b0}
