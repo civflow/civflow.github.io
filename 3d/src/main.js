@@ -1,5 +1,6 @@
 // Juan Salcedo · 3D site yard. Build: see 3d/README.md
 import * as THREE from 'three';
+import { tire, excavator, dumptruck, loader, skidsteer, pickup, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank } from './props.js';
 
 const $ = s => document.querySelector(s);
 const MOB = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
@@ -23,7 +24,7 @@ const WL = 28;                 // reservoir level
 const CREST = 33;              // dam crest
 const SZ0 = 19, SZ1 = 41;      // spillway walls (outer faces)
 const rc = x => x < 100 ? 30 : 30 + (x - 100) ** 2 / 85;            // river centre downstream
-const YARD = { x: 178, z: -62, rx: 96, rz: 64 };                    // drivable yard (ellipse)
+const YARD = { x: 178, z: -62, rx: 108, rz: 76 };                    // drivable yard (ellipse)
 const FP = [[-30, 22], [-8, 22], [-5.5, 24], [3, 24], [8, 22.6], [14, 20.4], [68, 1], [71, -1.8], [90, -1.8], [91.5, .4], [93, -.3], [112, -.7]];
 function F(x) { // spillway floor
   if (x <= FP[0][0]) return FP[0][1];
@@ -276,110 +277,28 @@ const FX = new THREE.Vector2(OFF.x, OFF.z).normalize(), RX = new THREE.Vector2(F
 const at = (x, z, f, r) => [x + FX.x * f + RX.x * r, z + FX.y * f + RX.y * r];
 
 // ---------- props ----------
-const colliders = [];
+const colliders = [], anims = [];
 const col = (x, z, r) => colliders.push({ x, z, r });
 function place(gr, x, z, rot = 0) { gr.position.set(x, 0, z); gr.rotation.y = PHI + rot; S.add(gr); return gr; }
-function trailer() {
-  const g = new THREE.Group();
-  box(14, 4.2, 4.6, M.white, 0, 2.6, 0, g); box(14.3, .35, 4.9, M.concD, 0, 4.8, 0, g);
-  for (const x of [-5, -2, 3.5, 5.5]) box(1.6, 1.1, .1, M.warm, x, 3, 2.32, g);
-  box(1.1, 2.4, .1, M.steel, 1, 1.9, 2.33, g); box(2, .3, 1.6, M.concD, 1, .7, 3.2, g); box(2, .3, .8, M.concD, 1, .35, 4.1, g);
-  box(4.4, .9, .12, M.dark, -3.5, 4.1, 2.38, g);
-  return g;
-}
-function billboard() {
-  const g = new THREE.Group();
-  for (const x of [-5.5, 5.5]) box(.4, 9, .4, M.steel, x, 4.5, 0, g);
-  const scr = box(13, 7.3, .3, M.dark, 0, 7.4, 0, g);
-  const pm = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }); const p = box(12.3, 6.7, .1, pm, 0, 7.4, .2, g);
-  g.userData.photo = pm; return g;
-}
-function wheel(r, w, x, y, z, p) { const o = cyl(r, r, w, M.dark, x, y, z, p, 14); o.rotation.x = Math.PI / 2; return o; }
-function excavator() {
-  const g = new THREE.Group();
-  for (const z of [-1.4, 1.4]) box(6, 1.1, 1, M.dark, 0, .6, z, g);
-  const t = new THREE.Group(); t.position.y = 1.2; g.add(t);
-  box(4.6, 1.8, 3.4, M.yellow, -.6, 1, 0, t); box(1.8, 1.9, 1.4, M.yellow, .9, 2.8, -.9, t); box(1.5, 1.2, .05, M.glass, 1, 2.9, -.18, t); box(.05, 1.2, 1.2, M.glass, 1.82, 2.9, -.9, t);
-  const b1 = box(5, .7, .7, M.yellow, 3.6, 3.4, .5, t); b1.rotation.z = .55;
-  const b2 = box(3.8, .6, .6, M.yellow, 6.8, 3.3, .5, t); b2.rotation.z = -.9;
-  box(1.2, 1, 1.4, M.dark, 8, 1.4, .5, t);
-  return g;
-}
-function dumptruck() {
-  const g = new THREE.Group();
-  box(9, .6, 2.2, M.dark, 0, 1.4, 0, g); box(2.4, 2.4, 2.6, M.yellow, 3.6, 2.9, 0, g); box(.05, 1, 2, M.glass, 4.82, 3.4, 0, g);
-  const bd = box(6, 2.4, 3, M.yellow, -1.2, 3, 0, g); bd.rotation.z = .07; box(5.6, .1, 2.6, M.dark, -1.2, 4.2, 0, g);
-  for (const x of [3.4, -1.4, -3.2]) for (const z of [-1.25, 1.25]) wheel(.9, .7, x, .9, z, g);
-  return g;
-}
-function loader() {
-  const g = new THREE.Group();
-  box(5.6, 1.6, 2.4, M.yellow, -.4, 1.9, 0, g); box(1.9, 2, 1.9, M.yellow, -.2, 3.6, 0, g); box(.05, 1.2, 1.6, M.glass, .78, 3.8, 0, g);
-  for (const x of [1.6, -2]) for (const z of [-1.4, 1.4]) wheel(1.1, .8, x, 1.1, z, g);
-  for (const z of [-.9, .9]) { const a = box(3.2, .35, .3, M.yellow, 3, 2, z, g); a.rotation.z = -.35; }
-  box(1.2, 1.2, 3, M.dark, 4.6, .9, 0, g);
-  return g;
-}
-function skidsteer() {
-  const g = new THREE.Group();
-  box(3, 1.2, 1.8, M.yellow, 0, 1.2, 0, g); box(1.6, 1.4, 1.5, M.dark, .2, 2.5, 0, g); box(.05, 1, 1.3, M.glass, 1.02, 2.5, 0, g);
-  for (const x of [.9, -.9]) for (const z of [-1, 1]) wheel(.55, .4, x, .55, z, g);
-  box(.9, .8, 2.2, M.dark, 2.2, .5, 0, g);
-  return g;
-}
-function container() {
-  const g = new THREE.Group(); const cm = lam(0x2b6a8f);
-  box(12, 5.2, 4.8, cm, 0, 2.6, 0, g); for (let x = -5.6; x <= 5.6; x += .8) box(.12, 5, .1, M.steel, x, 2.6, 2.42, g);
-  box(1.8, 1, 1, M.red, 7.5, .5, 1.5, g); box(1.8, .2, 1, M.dark, 7.5, 1.05, 1.5, g);
-  return g;
-}
-function survey() {
-  const g = new THREE.Group();
-  for (let i = 0; i < 3; i++) { const l = cyl(.08, .08, 3.4, M.wood, 0, 1.6, 0, g, 5); const a = i * 2.1; l.position.set(Math.cos(a) * .55, 1.6, Math.sin(a) * .55); l.rotation.set(Math.sin(a) * .32, 0, -Math.cos(a) * .32); }
-  box(.6, .7, .5, M.yellow, 0, 3.5, 0, g); cyl(.2, .2, .5, M.dark, .35, 3.6, 0, g).rotation.z = Math.PI / 2;
-  box(3, .15, 2, M.white, -3, 1.4, 1.2, g); for (const [x, z] of [[-4.3, .4], [-1.7, .4], [-4.3, 2], [-1.7, 2]]) box(.12, 1.4, .12, M.steel, x, .7, z, g);
-  const st = cyl(.06, .06, 5, M.red, 3, 2.5, -1, g, 5); const fl = box(.05, .7, 1, M.pink, 3, 4.5, -.5, g);
-  return g;
-}
-function easel() {
-  const g = new THREE.Group();
-  box(5, 3.4, .15, M.white, 0, 3.4, 0, g); for (const x of [-2, 2]) box(.15, 5, .15, M.steel, x, 2.5, -.1, g);
-  box(3.2, .12, .02, M.blue, -.2, 4.2, .09, g); box(2.4, .12, .02, M.orange, -.6, 3.6, .09, g); box(2.8, .12, .02, M.green, -.4, 3, .09, g);
-  return g;
-}
-function pipes() {
-  const g = new THREE.Group();
-  const rows = [[M.blue, 0], [lam(0x3fa35b), 3.3]];
-  for (const [m, z0] of rows) for (let r = 0; r < 3; r++) for (let i = 0; i < 3 - r; i++) { const p = cyl(.55, .55, 9, m, 0, .6 + r * 1.0, z0 + i * 1.15 + r * .57 - 1.1, g, 14); p.rotation.z = Math.PI / 2; }
-  box(2.4, 2.6, 2.4, M.concD, 6.5, 1.3, 1.5, g); cyl(1.2, 1.2, .3, M.dark, 6.5, 2.75, 1.5, g, 16);
-  return g;
-}
-function mast() {
-  const g = new THREE.Group();
-  cyl(.25, .4, 22, M.steel, 0, 11, 0, g, 6); for (let y = 4; y < 22; y += 3.5) { const c = box(2.2, .1, .1, M.steel, 0, y, 0, g); c.rotation.y = y; }
-  const b = box(.6, .6, .6, new THREE.MeshBasicMaterial({ color: 0xff3a2a }), 0, 22.3, 0, g); g.userData.blink = b;
-  box(1, 1.4, .8, M.red, 2.5, .7, 1.2, g); box(.1, .5, .6, M.white, 3.01, 1, 1.2, g);
-  return g;
-}
 function lightTower(x, z) {
-  const g = new THREE.Group(); cyl(.2, .3, 13, M.steel, 0, 6.5, 0, g, 6); box(2.6, 1.2, .4, M.dark, 0, 13, 0, g);
-  box(2.4, 1, .05, M.warm, 0, 13, .22, g); box(3, 1.6, 2, M.yellow, 0, .8, 0, g);
-  place(g, x, z, Math.PI); const L = new THREE.PointLight(0xffd29a, 1400, 85, 1.5); L.position.set(x, 13, z); S.add(L);
-  glow(x, 13.2, z, 9); col(x, z, 2);
+  const g = place(lightTowerG(), x, z, 0);
+  const L = new THREE.PointLight(0xffd29a, 1500, 90, 1.5); L.position.set(x, 13.4, z); S.add(L);
+  const [gx, gz] = at(x, z, .6, 0); glow(gx, 13.4, gz, 10); col(x, z, 2.2);
 }
 
 // ---------- pads (one per section) ----------
 const PADS = [
-  { id: 'about', name: 'About', sub: 'Site office', x: 118, z: -36, c: '#7fd6e8' },
-  { id: 'projects', name: 'Projects', sub: 'Photo board', x: 160, z: -14, c: '#ffb24a' },
-  { id: 'experience', name: 'Experience', sub: 'The fleet', x: 222, z: -22, c: '#f2b51d' },
-  { id: 'systems', name: 'Systems', sub: 'Pipe yard · gates', x: 92, z: -86, c: '#4fb6ff' },
-  { id: 'skills', name: 'Skills', sub: 'Tool container', x: 172, z: -70, c: '#b48cff' },
-  { id: 'education', name: 'Education', sub: 'Survey station', x: 250, z: -72, c: '#ffd36b' },
-  { id: 'training', name: 'Training', sub: 'Crew tailgate talk', x: 134, z: -112, c: '#ff8a4a' },
-  { id: 'consulting', name: 'Consulting', sub: 'Site rep services', x: 208, z: -122, c: '#4fe3b0' },
-  { id: 'contact', name: 'Contact', sub: 'Radio mast', x: 282, z: -38, c: '#ff5fa8' },
-].map(p => ({ ...p, x: 178 + (p.x - 178) * .74, z: -62 + (p.z + 62) * .74 }));
+  { id: 'about', name: 'About', sub: 'Site office', f: -38, r: -22, c: '#7fd6e8' },
+  { id: 'projects', name: 'Projects', sub: 'Photo board', f: -38, r: 16, c: '#ffb24a' },
+  { id: 'experience', name: 'Experience', sub: 'The fleet', f: -2, r: 4, c: '#f2b51d' },
+  { id: 'systems', name: 'Systems', sub: 'Pipe yard · opens the gates', f: -38, r: -60, c: '#4fb6ff' },
+  { id: 'skills', name: 'Skills', sub: 'Tool container', f: -2, r: -40, c: '#b48cff' },
+  { id: 'education', name: 'Education', sub: 'Survey station', f: -2, r: 48, c: '#ffd36b' },
+  { id: 'training', name: 'Training', sub: 'Crew tailgate talk', f: 32, r: -34, c: '#ff8a4a' },
+  { id: 'consulting', name: 'Consulting', sub: 'Site rep services', f: 32, r: 12, c: '#4fe3b0' },
+  { id: 'contact', name: 'Contact', sub: 'Radio mast', f: -38, r: 54, c: '#ff5fa8' },
+];
+for (const p of PADS) [p.x, p.z] = at(YARD.x, YARD.z, p.f, p.r);
 const ringTex = glowTex('rgba(255,255,255,1)');
 let cones = [];
 for (const p of PADS) {
@@ -393,22 +312,22 @@ for (const p of PADS) {
   const [bx, bz] = at(p.x, p.z, -13, 0);
   let g;
   switch (p.id) {
-    case 'about': g = place(trailer(), bx, bz); col(bx, bz, 7.5); break;
+    case 'about': g = place(trailer(), bx, bz); col(bx, bz, 7.5); { const [fx, fz] = at(bx, bz, 1, 8.6); col(fx, fz, 1.3); const [tx, tz] = at(bx, bz, -2, -12); place(fuelTank(), tx, tz, .3); col(tx, tz, 2.4); } break;
     case 'projects': g = place(billboard(), bx, bz); col(bx, bz, 6); p.bb = g; break;
     case 'experience': {
       const ms = [excavator, dumptruck, loader, skidsteer];
-      ms.forEach((fn, i) => { const [mx, mz] = at(p.x, p.z, -12 - (i % 2) * 2, (i - 1.5) * 9.5); const m = place(fn(), mx, mz, .35 + i * .12); col(mx, mz, 4.5); });
+      ms.forEach((fn, i) => { const [mx, mz] = at(p.x, p.z, -11 - (i % 2) * 1.5, (i - 1.5) * 8.6); const m = place(fn(), mx, mz, .35 + i * .12); col(mx, mz, 4.5); if (m.userData.anim) anims.push(m.userData.anim); });
       break;
     }
     case 'systems': g = place(pipes(), bx, bz); col(bx, bz, 6); break;
-    case 'skills': g = place(container(), bx, bz); col(bx, bz, 7); break;
+    case 'skills': g = place(container(), bx, bz); col(bx, bz, 7); { const [fx, fz] = at(bx, bz, -1, 12); col(fx, fz, 2); } break;
     case 'education': g = place(survey(), bx, bz); col(bx, bz, 3.5); break;
     case 'training': g = place(easel(), bx, bz); col(bx, bz, 3);
       for (let i = 0; i < 7; i++) { const [cx, cz] = at(p.x, p.z, -5 + (i % 2) * 1.4, -12 + i * 4); cones.push({ x: cx, z: cz, vx: 0, vz: 0, tip: 0, ax: new THREE.Vector3(1, 0, 0), m: null }); }
       break;
     case 'consulting': {
       for (let i = 0; i < 9; i++) { const [sx, sz] = at(p.x, p.z, -9 - (i / 3 | 0) * 3, (i % 3 - 1) * 4); cyl(.07, .07, 1.4, M.wood, sx, .7, sz); box(.05, .35, .5, M.pink, sx, 1.25, sz + .26); }
-      const [hx, hz] = at(p.x, p.z, -14, 6); const hh = new THREE.Mesh(new THREE.SphereGeometry(2.2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.white); hh.position.set(hx, 0, hz); S.add(hh); box(5.4, .25, 5.4, M.white, hx, .1, hz); col(hx, hz, 3);
+      const [hx, hz] = at(p.x, p.z, -14, 6); place(hardhat(), hx, hz, 0); col(hx, hz, 3);
       break;
     }
     case 'contact': g = place(mast(), bx, bz); col(bx, bz, 2.5); p.mast = g; break;
@@ -421,29 +340,22 @@ for (const p of PADS) {
   const bg = new THREE.CylinderGeometry(.25, .29, .16, 10); bg.translate(0, .78, 0); const sq = new THREE.BoxGeometry(1.1, .1, 1.1); sq.translate(0, .05, 0);
   for (const c of cones) { c.m = new THREE.Mesh(cg, cm); c.m.position.set(c.x, 0, c.z); S.add(c.m); c.m.add(new THREE.Mesh(bg, M.white)); c.m.add(new THREE.Mesh(sq, cm)); }
 }
-lightTower(...at(150, -60, -40, -20)); lightTower(...at(215, -90, 18, 35));
+lightTower(...at(YARD.x, YARD.z, -22, -42)); lightTower(...at(YARD.x, YARD.z, 14, 34)); lightTower(...at(YARD.x, YARD.z, -24, 36));
 // yard edge: concrete jersey barriers along the river side
-for (let a = -1; a <= 1; a += .08) { const x = YARD.x + Math.sin(a) * (YARD.rx + 4) * -1, z = YARD.z + Math.cos(a) * (YARD.rz + 3); if (z > -10) { const b = box(3.4, 1.1, .7, M.conc, x, .55, z); b.rotation.y = -a; } }
+for (let a = -1; a <= 1; a += .075) { const x = YARD.x - Math.sin(a) * (YARD.rx + 4), z = YARD.z + Math.cos(a) * (YARD.rz + 3); if (z > -10) jersey(S, x, z, -a + Math.PI / 2 * 0); }
 
 { const pm = lam(0x7a7264, { flatShading: true });
-  for (const [f, r, sc] of [[-70, -40, 1.2], [-66, -30, .8], [40, 52, 1], [-20, 70, 1.3], [30, -62, .9]]) { const [x, z] = at(YARD.x, YARD.z, f, r); const m = new THREE.Mesh(new THREE.ConeGeometry(6 * sc, 4.5 * sc, 9), pm); m.position.set(x, 2.2 * sc, z); m.rotation.y = x; S.add(m); col(x, z, 5.5 * sc); }
+  for (const [f, r, sc] of [[-62, -88, 1.2], [-58, -78, .8], [48, 52, 1.1], [16, 84, 1.3], [52, -70, .9], [-64, 86, 1]]) { const [x, z] = at(YARD.x, YARD.z, f, r); const m = new THREE.Mesh(new THREE.ConeGeometry(6 * sc, 4.5 * sc, 9), pm); m.position.set(x, 2.2 * sc, z); m.rotation.y = x; S.add(m); col(x, z, 5.5 * sc); }
 }
 // ---------- the truck ----------
-const car = { x: 196, z: -50, a: 2.75, v: 0, st: 0, pitch: 0, roll: 0 };
+const [sx0, sz0] = at(YARD.x, YARD.z, 18, -10); const car = { x: sx0, z: sz0, a: 2.4, v: 0, st: 0, pitch: 0, roll: 0 };
 const truck = new THREE.Group(); S.add(truck);
 const body = new THREE.Group(); truck.add(body);
-box(5, 1.1, 2.3, M.white, 0, 1.25, 0, body); box(2.3, 1.05, 2.1, M.white, .35, 2.3, 0, body);
-box(.05, .8, 1.8, M.glass, 1.52, 2.35, 0, body); box(2.1, .8, .05, M.glass, .35, 2.35, 1.06, body); box(2.1, .8, .05, M.glass, .35, 2.35, -1.06, body);
-box(2.2, .3, 2.3, M.white, -1.4, 1.95, 0, body);
-box(.4, .25, 2.1, M.dark, 2.52, 1.05, 0, body);
-const beacon = [box(.35, .25, .6, new THREE.MeshBasicMaterial({ color: 0xffa21a }), .35, 2.95, -.55, body), box(.35, .25, .6, new THREE.MeshBasicMaterial({ color: 0xffa21a }), .35, 2.95, .55, body)];
-box(.3, .18, .9, M.dark, .35, 2.95, 0, body);
-for (const z of [-.75, .75]) box(.06, .22, .45, M.warm, 2.53, 1.45, z, body);
-box(5.02, .12, 2.32, M.orange, 0, 1.05, 0, body);
-const wheels = []; for (const x of [1.6, -1.55]) for (const z of [-1.15, 1.15]) { const w = new THREE.Group(); w.position.set(x, .55, z); truck.add(w); const t = cyl(.55, .55, .4, M.dark, 0, 0, 0, w, 12); t.rotation.x = Math.PI / 2; box(.5, .5, .42, M.concD, 0, 0, 0, w); wheels.push(w); }
+const pk = pickup(); body.add(pk); const beacon = pk.userData.bar;
+const wheels = []; for (const x of [1.55, -1.55]) for (const z of [-1.05, 1.05]) { const w = new THREE.Group(); w.position.set(x, .55, z); truck.add(w); const sp = tire(.55, .42, 0, 0, 0, w); wheels.push(w); }
 const shadow = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 3.4), new THREE.MeshBasicMaterial({ map: glowTex('rgba(0,0,0,.85)'), transparent: true, depthWrite: false }));
 shadow.rotation.x = -Math.PI / 2; shadow.position.y = .08; truck.add(shadow);
-const head = new THREE.SpotLight(0xfff0d0, 900, 70, .5, .55, 1.4); head.position.set(2.4, 1.4, 0); truck.add(head); head.target.position.set(14, 0, 0); truck.add(head.target);
+const head = new THREE.SpotLight(0xfff0d0, 900, 70, .5, .55, 1.4); head.position.set(2.6, 1.35, 0); truck.add(head); head.target.position.set(14, 0, 0); truck.add(head.target);
 const bl = new THREE.PointLight(0xffa21a, 0, 14, 2); bl.position.set(.35, 3.4, 0); truck.add(bl);
 // dust
 const DN = 70, dpos = new Float32Array(DN * 3), dust = []; for (let i = 0; i < DN; i++) dust.push({ x: 0, y: -9, z: 0, vx: 0, vy: 0, vz: 0, l: 0 });
@@ -515,29 +427,27 @@ let first = true, T = 0;
 function inYard(x, z) { return ((x - YARD.x) / YARD.rx) ** 2 + ((z - YARD.z) / YARD.rz) ** 2; }
 function frame() {
   const now = performance.now(), dt = Math.min((now - last) / 1000, 1 / 20); last = now; T += dt; U.t.value = RM ? 20 : T;
-  // input
-  let f = 0, s = 0;
-  if (keys.arrowup || keys.w || keys.z) f += 1; if (keys.arrowdown || keys.s) f -= 1;
-  if (keys.arrowleft || keys.a || keys.q) s += 1; if (keys.arrowright || keys.d) s -= 1;
-  if (joy) { // screen-relative: steer toward the stick direction
-    const m = Math.hypot(joy.x, joy.y);
-    if (m > .18) {
-      const wx = -FX.x * -joy.y + RX.x * joy.x, wz = -FX.y * -joy.y + RX.y * joy.x; // stick up = away from camera
-      const want = Math.atan2(-wz, wx); let da = want - car.a; da = Math.atan2(Math.sin(da), Math.cos(da));
-      if (Math.abs(da) > 2.2 && car.v < 2) { f = -m; s = -Math.sign(da); } else { f = m * (Math.abs(da) > 1.4 ? .4 : 1); s = cl(da * 2, -1, 1); }
-    }
+  // input: screen-relative (up = drive away from the camera, left = screen left)
+  let ix = 0, iy = 0;
+  if (keys.arrowup || keys.w || keys.z) iy += 1; if (keys.arrowdown || keys.s) iy -= 1;
+  if (keys.arrowleft || keys.a || keys.q) ix -= 1; if (keys.arrowright || keys.d) ix += 1;
+  if (joy && Math.hypot(joy.x, joy.y) > .15) { ix = joy.x; iy = -joy.y; }
+  const mag = Math.min(1, Math.hypot(ix, iy));
+  let turn = 0, want = 0, da = 0;
+  if (mag > .1) {
+    const wx = -FX.x * iy + RX.x * ix, wz = -FX.y * iy + RX.y * ix;
+    want = Math.atan2(-wz, wx); da = Math.atan2(Math.sin(want - car.a), Math.cos(want - car.a));
+    turn = cl(da * 2.2, -1, 1) * 2.9 * (.5 + .5 * Math.min(1, Math.abs(car.v) / 8));
+    car.a += turn * dt;
   }
   const brake = keys[' '];
-  // physics
-  const acc = f > 0 ? (car.v < 0 ? 40 : 24) * f : f < 0 ? (car.v > 0 ? 40 : 14) * f : 0;
-  car.v += acc * dt; car.v -= car.v * (f ? .55 : 1.6) * dt; if (brake) car.v -= car.v * 5 * dt;
-  car.v = cl(car.v, -10, 30);
-  car.st = lerp(car.st, s * lerp(.5, .17, Math.min(1, Math.abs(car.v) / 28)), 1 - Math.exp(-dt * 8));
-  car.a += car.v / 4.2 * Math.tan(car.st) * dt;
-  const ox = car.x, oz = car.z;
+  const vt = mag > .1 ? 21 * mag * (Math.abs(da) > 1.5 ? .3 : .4 + .6 * Math.cos(da)) : 0;
+  const acc = cl((vt - car.v) * 2.2, -30, 16);
+  car.v += acc * dt; if (brake) car.v -= car.v * 6 * dt;
+  car.st = lerp(car.st, cl(da * .9, -.5, .5) * (mag > .1 ? 1 : 0), 1 - Math.exp(-dt * 10));
   car.x += Math.cos(car.a) * car.v * dt; car.z -= Math.sin(car.a) * car.v * dt;
-  for (const c of colliders) { const dx = car.x - c.x, dz = car.z - c.z, d = Math.hypot(dx, dz), r = c.r + 1.6; if (d < r) { car.x = c.x + dx / d * r; car.z = c.z + dz / d * r; car.v *= .4; } }
-  const e = inYard(car.x, car.z); if (e > 1) { const k = 1 / Math.sqrt(e); car.x = YARD.x + (car.x - YARD.x) * k; car.z = YARD.z + (car.z - YARD.z) * k; car.v *= .6; }
+  for (const c of colliders) { const dx = car.x - c.x, dz = car.z - c.z, d = Math.hypot(dx, dz), r = c.r + 1.6; if (d < r) { car.x = c.x + dx / d * r; car.z = c.z + dz / d * r; car.v *= .92; } }
+  const e = inYard(car.x, car.z); if (e > 1) { const k = 1 / Math.sqrt(e); car.x = YARD.x + (car.x - YARD.x) * k; car.z = YARD.z + (car.z - YARD.z) * k; car.v *= .95; }
   // cones
   for (const c of cones) {
     const dx = c.x - car.x, dz = c.z - car.z, d = Math.hypot(dx, dz);
@@ -547,10 +457,11 @@ function frame() {
     c.m.position.set(c.x, c.tip ? .45 * Math.sin(c.tip) : 0, c.z); if (c.tip) c.m.quaternion.setFromAxisAngle(c.ax, -c.tip);
   }
   // truck visual
-  const yawRate = car.v / 4.2 * Math.tan(car.st);
-  car.pitch = lerp(car.pitch, -acc * .0035, 1 - Math.exp(-dt * 6)); car.roll = lerp(car.roll, cl(yawRate * car.v * .006, -.12, .12), 1 - Math.exp(-dt * 6));
+  const yawRate = turn;
+  car.pitch = lerp(car.pitch, -acc * .0035, 1 - Math.exp(-dt * 6)); car.roll = lerp(car.roll, cl(yawRate * car.v * .004, -.1, .1), 1 - Math.exp(-dt * 6));
   truck.position.set(car.x, 0, car.z); truck.rotation.set(0, car.a, 0); body.rotation.set(car.roll, 0, car.pitch);
-  for (const w of wheels) w.children[0].rotation.y += car.v * dt / .55;
+  for (const w of wheels) w.children[0].rotation.z -= car.v * dt / .55;
+  for (const a of anims) a(RM ? 0 : T);
   wheels[0].rotation.y = wheels[1].rotation.y = car.st;
   const bk = Math.sin(T * 9) > 0; beacon[0].visible = bk; beacon[1].visible = !bk; bl.intensity = Math.abs(car.v) > .5 || active ? 40 : 0; bl.position.z = bk ? -.55 : .55;
   // dust

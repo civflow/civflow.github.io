@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 NM=${NM:-/tmp/three/node_modules}
-$NM/.bin/esbuild src/main.js --bundle --minify --format=esm --target=es2020 --alias:three=$NM/three/build/three.module.js --outfile=app.js --log-level=warning
+$NM/.bin/esbuild src/main.js --bundle --minify --format=esm --target=es2020 --alias:three=$NM/three/build/three.module.js --alias:three-addons=$NM/three/examples/jsm --outfile=app.js --log-level=warning
 python3 - <<'PY'
 import json
 s=open('src/page.html').read()
