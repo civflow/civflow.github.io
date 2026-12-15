@@ -263,21 +263,27 @@ export function fuelTank() {
   for (const x of [-1.4, 1.4]) bx(.3, .7, 2, PM.dark, x, .35, 0, g); bx(1.2, .5, .05, PM.red, 0, 1.9, 1.21, g);
   return g;
 }
-export function atv() { // quad bike with a hard-hat beaver rider, facing +x (wheels added by caller)
-  const g = new THREE.Group(), red = lam(0xd8461b, { emissive: 0x1a0600 }), fur = lam(0x7a5233), furL = lam(0xb08560), tail = lam(0x4a3422);
-  rb(2.5, .35, 1.0, PM.dark, 0, .75, 0, g, .1);
-  for (const x of [1.0, -1.0]) rb(1.15, .28, 2.0, red, x, 1.18, 0, g, .12);
-  rb(1.2, .5, 1.0, red, .55, 1.15, 0, g, .2);
-  rb(1.0, .5, 1.05, red, -.55, 1.1, 0, g, .2);
-  rb(1.1, .22, .6, PM.black, -.35, 1.45, 0, g, .1);
-  for (const [x, w] of [[1.25, .9], [-1.25, .9]]) { for (const z of [-.42, .42]) bx(w, .07, .07, PM.steel, x, 1.42, z, g); for (let k = -1; k <= 1; k++) bx(.07, .07, .9, PM.steel, x + k * .3, 1.42, 0, g); }
-  cy(.05, .05, .55, PM.steel, .95, 1.55, 0, g, 6).rotation.z = -.3;
-  const hb = bx(.08, .08, 1.15, PM.dark, 1.05, 1.82, 0, g); for (const z of [-.55, .55]) cy(.06, .06, .2, PM.black, 1.05, 1.82, z, g, 6).rotation.x = Math.PI / 2;
-  for (const z of [-.28, .28]) bx(.06, .14, .22, PM.warm, 1.6, 1.15, z, g);
-  bx(.06, .12, .3, PM.redL, -1.56, 1.15, 0, g);
-  cy(.03, .03, 1.1, PM.steel, -1.4, 1.95, -.38, g, 5); const bcn = cy(.1, .1, .16, PM.amber, -1.4, 2.55, -.38, g, 10);
+export function atv() { // white utility quad with a hard-hat beaver rider, facing +x (wheels added by caller)
+  const g = new THREE.Group(), wh = lam(0xf1f4f6), whD = lam(0xcfd6dc), fur = lam(0x7a5233), furL = lam(0xb08560), tail = lam(0x4a3422), org = lam(0xf26a12, { emissive: 0x2a0d00 });
+  rb(2.0, .22, .62, PM.dark, 0, .55, 0, g, .08); rb(1.6, .08, .66, PM.steel, 0, .42, 0, g, .03);
+  for (const x of [.95, -.95]) for (const z of [-.56, .56]) { const f = rb(.92, .16, .5, wh, x, .98, z, g, .07); f.rotation.z = x > 0 ? .1 : -.08; bx(.86, .04, .05, org, x, .93, z + Math.sign(z) * .24, g); }
+  rb(.75, .34, .72, wh, .78, .92, 0, g, .14); bx(.06, .18, .42, PM.black, 1.16, .86, 0, g);
+  for (const z of [-.24, .24]) { bx(.05, .1, .16, PM.warm, 1.15, 1.0, z, g); }
+  rb(.5, .3, .56, wh, .22, 1.12, 0, g, .12); cy(.06, .06, .04, PM.dark, .22, 1.28, 0, g, 10);
+  rb(.95, .16, .5, PM.black, -.38, 1.18, 0, g, .07);
+  rb(.75, .3, .74, wh, -.88, .95, 0, g, .14);
+  for (const z of [-.37, .37]) { rb(1.15, .3, .07, PM.dark, -.1, .76, z, g, .03); bx(.9, .03, .075, org, -.1, .86, z, g); }
+  for (const z of [-.2, .2]) rb(.55, .06, .14, PM.steel, -.15, .5, z * 2.6, g, .02);
+  for (const [x, y, w] of [[1.07, 1.12, .62], [-1.12, 1.12, .62]]) { for (const z of [-.3, .3]) bx(w, .04, .04, PM.dark, x, y, z, g); for (let k = -1; k <= 1; k++) bx(.04, .04, .62, PM.dark, x + k * .2, y, 0, g); }
+  bx(.05, .42, .05, PM.dark, 1.34, .78, -.3, g); bx(.05, .42, .05, PM.dark, 1.34, .78, .3, g); bx(.05, .05, .64, PM.dark, 1.34, .98, 0, g); bx(.05, .05, .64, PM.dark, 1.34, .6, 0, g);
+  for (const x of [.95, -.95]) for (const z of [-.4, .4]) { const a = bx(.42, .04, .05, PM.dark, x - Math.sign(x) * .1, .5, z, g); a.rotation.y = Math.sign(z) * Math.sign(x) * .5; const sh = cy(.045, .045, .42, PM.red, x - Math.sign(x) * .16, .72, z * .9, g, 6); sh.rotation.z = Math.sign(x) * .35; }
+  cy(.05, .05, .5, PM.dark, .48, 1.28, 0, g, 6).rotation.z = -.35;
+  bx(.06, .06, .9, PM.dark, .56, 1.5, 0, g); for (const z of [-.47, .47]) { cy(.045, .045, .16, PM.black, .56, 1.5, z, g, 6).rotation.x = Math.PI / 2; rb(.18, .12, .12, wh, .66, 1.5, z * 1.08, g, .04); }
+  const ex = cy(.06, .07, .5, PM.chrome, -1.05, .78, .3, g, 8); ex.rotation.z = Math.PI / 2;
+  bx(.04, .07, .16, PM.redL, -1.26, .96, 0, g);
+  cy(.025, .025, .75, PM.steel, -1.2, 1.5, -.25, g, 5); const bcn = cy(.08, .08, .13, PM.amber, -1.2, 1.92, -.25, g, 10);
   // beaver
-  const bv = new THREE.Group(); bv.position.set(-.25, 1.55, 0); g.add(bv);
+  const bv = new THREE.Group(); bv.position.set(-.42, 1.2, 0); bv.scale.setScalar(.78); g.add(bv);
   const body = new THREE.Mesh(new THREE.SphereGeometry(.5, 16, 12), fur); body.scale.set(1, 1.2, .95); body.position.y = .45; bv.add(body);
   const vest = new THREE.Mesh(new THREE.SphereGeometry(.52, 16, 12, 0, Math.PI * 2, Math.PI * .28, Math.PI * .45), lam(0xff7a1a, { emissive: 0x2a1000 })); vest.scale.set(1, 1.2, .95); vest.position.y = .45; bv.add(vest);
   cy(.535, .535, .07, lam(0xf6e04a, { emissive: 0x302800 }), 0, .45, 0, bv, 18).scale.set(1, 1, .95);
@@ -290,7 +296,7 @@ export function atv() { // quad bike with a hard-hat beaver rider, facing +x (wh
   const hat = new THREE.Mesh(new THREE.SphereGeometry(.38, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), PM.y); hat.position.set(0, .15, 0); hat.scale.set(1.05, .85, 1); head.add(hat);
   cy(.46, .46, .05, PM.y, .06, .16, 0, head, 20).scale.set(1.15, 1, 1);
   bx(.36, .06, .06, PM.yD, 0, .45, 0, head);
-  for (const z of [-.42, .42]) { const a = rb(.75, .16, .16, fur, .55, .62, z * .9, bv, .07); a.rotation.z = -.35; const pw = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), tail); pw.position.set(1.0, .34, z * 1.15); bv.add(pw); }
+  for (const z of [-.42, .42]) { const a = rb(.95, .16, .16, fur, .6, .55, z * .9, bv, .07); a.rotation.z = -.12; const pw = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), tail); pw.position.set(1.18, .4, z * 1.1); bv.add(pw); }
   for (const z of [-.25, .25]) { const l = rb(.5, .18, .18, fur, .3, -.02, z * 1.4, bv, .08); }
   const tl = rb(.85, .08, .45, tail, -.95, .05, 0, bv, .04); tl.rotation.z = .25;
   g.userData.bar = [bcn, bcn]; g.userData.beaver = bv; g.userData.head = head;

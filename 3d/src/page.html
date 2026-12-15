@@ -48,12 +48,24 @@ header>*{pointer-events:auto}
 #nav button[aria-current=true]{background:#ff2fae;color:#1a0010;border-color:#ff2fae;box-shadow:0 0 20px -4px rgba(255,47,174,.8)}
 .cv{flex:none;border:1px solid var(--org);color:#fff;background:rgba(232,115,28,.18);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 /* welcome card */
-#intro{position:fixed;left:20px;bottom:20px;z-index:7;max-width:460px;padding:20px 22px 22px;border-radius:18px;background:rgba(5,11,17,.84);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(160,200,220,.16);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);transition:opacity .6s,transform .6s,visibility .6s}
-.go #intro{opacity:0;transform:translateY(20px);visibility:hidden;pointer-events:none}
-#intro h1{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.01em;line-height:1}
-#intro .role{margin:8px 0 0;font:700 15px/1.35 Archivo,sans-serif;color:var(--aqua)}
-#intro p.wel{color:#d3e0e6;font-size:15.5px;max-width:46ch;margin:10px 0 0}
-#intro .btns{margin-top:16px}
+#intro{position:fixed;left:20px;top:84px;z-index:7;width:min(410px,calc(100vw - 40px));padding:22px 24px 18px;border-radius:20px;background:linear-gradient(165deg,rgba(14,26,38,.9),rgba(5,11,17,.9));backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(160,200,220,.18);box-shadow:0 30px 70px -24px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.06) inset;transition:opacity .6s,transform .6s,visibility .6s}
+.go #intro{opacity:0;transform:translateY(-14px);visibility:hidden;pointer-events:none}
+body:not(.go) .brand{opacity:0;pointer-events:none}
+.brand{transition:opacity .5s}
+#intro .loc{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:#a9bcc6}
+#intro .loc i{width:8px;height:8px;border-radius:50%;background:#4fe3b0;box-shadow:0 0 10px #4fe3b0}
+#intro h1{font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.015em;line-height:1}
+#intro .roles{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px}
+#intro .roles li{display:flex;align-items:center;gap:10px;font:700 15px/1.25 Archivo,sans-serif;color:#e6eef2}
+#intro .roles li::before{content:"";flex:none;width:18px;height:3px;border-radius:2px;background:var(--rc)}
+#intro p.wel{color:#c3d3da;font-size:15px;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(160,200,220,.14)}
+#intro .btns{margin-top:14px;gap:8px}
+#intro .btn{min-height:44px;padding:10px 18px;font-size:15px}
+#intro .ql{display:flex;gap:16px;margin-top:14px;font-size:14px}
+#intro .ql a{color:#a9bcc6;text-decoration:none;border-bottom:1px solid rgba(169,188,198,.35)}
+#intro .ql a:hover{color:#ff4fc0;border-color:#ff4fc0}
+@media (max-width:760px){#intro{top:auto;left:12px;right:12px;bottom:12px;width:auto;padding:18px 18px 14px}#intro h1{font-size:34px}}
+.btns{margin-top:16px}
 #intro .btn{min-height:44px;padding:10px 18px;font-size:15px}
 @media (max-width:760px){#intro{left:12px;right:12px;bottom:12px;padding:18px 16px 18px}#intro p.wel{font-size:16px}}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -178,10 +190,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 </header>
 
 <div id="intro">
+  <p class="loc"><i></i>Whitehorse, Yukon · Civil construction and water infrastructure</p>
   <h1>Juan Salcedo</h1>
-  <p class="role">Civil Projects Coordinator | Civil Engineering Technologist | B.Sc. Hydraulic Engineering</p>
+  <ul class="roles">
+    <li style="--rc:#7fd6e8">Civil Projects Coordinator</li>
+    <li style="--rc:#f2b51d">Civil Engineering Technologist</li>
+    <li style="--rc:#ff4fc0">B.Sc. Hydraulic Engineering</li>
+  </ul>
   <p class="wel">Welcome to my site yard. Hop on the ATV with my hard-hat beaver: every stop in the yard opens a part of my portfolio.</p>
   <div class="btns"><button class="btn solid" id="startbtn">Start driving</button><button class="btn ghost" data-go="about">Just show me the portfolio</button></div>
+  <div class="ql"><a href="../resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://www.linkedin.com/in/jcsalcedo904/" rel="noopener">LinkedIn</a><a href="#" data-go="contact">Contact</a></div>
 </div>
 
 <div id="hint"><span class="k keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="k">or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to drive · <kbd>Space</kbd> brake</span><span>Park on a glowing ring to open a section</span></div>
