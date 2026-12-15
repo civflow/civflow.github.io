@@ -32,17 +32,13 @@ header>*{pointer-events:auto}
 #nav button:hover{border-color:var(--line);background:rgba(127,214,232,.08)}
 #nav button[aria-current=true]{background:var(--aqua);color:#06212a}
 .cv{flex:none;border:1px solid var(--org);color:#fff;background:rgba(232,115,28,.18);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-/* welcome screen */
-#intro{position:fixed;inset:0;min-height:100vh;min-height:100lvh;z-index:7;display:flex;align-items:center;padding:96px clamp(20px,6vw,90px) 40px;background:linear-gradient(90deg,rgba(4,9,14,.94) 0%,rgba(4,9,14,.86) 38%,rgba(4,9,14,.45) 75%,rgba(4,9,14,.25) 100%);transition:opacity .7s,visibility .7s}
-.go #intro{opacity:0;visibility:hidden;pointer-events:none}
-#intro .in{max-width:620px}
-#intro h1{font-size:clamp(44px,6.6vw,84px);font-weight:800;letter-spacing:-.015em;line-height:.98}
-#intro .role{margin:14px 0 0;font:700 clamp(16px,1.6vw,20px)/1.35 Archivo,sans-serif;color:var(--aqua)}
-#intro p.wel{color:#d3e0e6;font-size:18px;max-width:46ch;margin:18px 0 0}
-.how{display:flex;flex-wrap:wrap;gap:14px 22px;margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(127,214,232,.05);max-width:580px}
-.how div{display:flex;align-items:center;gap:10px;color:#c9d8df;font-size:15px;flex:1 1 220px}
-.how svg{flex:none}
-@media (max-width:760px){#intro{align-items:flex-end;background:linear-gradient(0deg,rgba(4,9,14,.97) 0%,rgba(4,9,14,.9) 60%,rgba(4,9,14,.6) 100%);padding-bottom:28px}#intro p.wel{font-size:16px}}
+/* welcome card */
+#intro{position:fixed;left:clamp(16px,5vw,64px);bottom:clamp(90px,14vh,140px);z-index:7;max-width:620px;padding:28px 30px 30px;border-radius:22px;background:rgba(5,11,17,.84);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(160,200,220,.16);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);transition:opacity .6s,transform .6s,visibility .6s}
+.go #intro{opacity:0;transform:translateY(20px);visibility:hidden;pointer-events:none}
+#intro h1{font-size:clamp(40px,5.6vw,72px);font-weight:800;letter-spacing:-.01em;line-height:1}
+#intro .role{margin:10px 0 0;font:700 clamp(16px,1.6vw,19px)/1.35 Archivo,sans-serif;color:var(--aqua)}
+#intro p.wel{color:#d3e0e6;font-size:17px;max-width:46ch;margin:14px 0 0}
+@media (max-width:760px){#intro{left:12px;right:12px;bottom:16px;padding:20px 18px 22px}#intro p.wel{font-size:16px}}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:16px;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn.solid{background:var(--org);color:#1b0e05}
@@ -153,16 +149,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
   <a class="cv" href="../resume.pdf" target="_blank" rel="noopener">Résumé</a>
 </header>
 
-<div id="intro"><div class="in">
+<div id="intro">
   <h1>Juan Salcedo</h1>
   <p class="role">Civil Projects Coordinator | Civil Engineering Technologist | B.Sc. Hydraulic Engineering</p>
-  <p class="wel">Welcome to my site yard, below a dam in the Yukon night. Take the site truck for a spin: every stop in the yard opens a part of my portfolio.</p>
-  <div class="how">
-    <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g fill="#14222d" stroke="#5c7380" stroke-width="1.5"><rect x="14" y="2" width="12" height="12" rx="3"/><rect x="1" y="16" width="12" height="12" rx="3"/><rect x="14" y="16" width="12" height="12" rx="3"/><rect x="27" y="16" width="12" height="12" rx="3"/></g><path d="M20 5v6M17 8l3-3 3 3" stroke="#f2b51d" stroke-width="1.8" fill="none"/></svg><span>Arrow keys, WASD or the on-screen stick. The truck goes the way you point.</span></div>
-    <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="26" rx="17" ry="9" fill="rgba(127,214,232,.15)" stroke="#7fd6e8" stroke-width="2.5"/><rect x="12" y="15" width="16" height="7" rx="2" fill="#eef1f3"/><rect x="15" y="11" width="7" height="5" rx="1" fill="#eef1f3"/><rect x="17" y="9" width="3" height="2" fill="#ffa21a"/></svg><span>Park on a glowing ring to open that section.</span></div>
-  </div>
-  <div class="btns"><button class="btn solid" id="startbtn">Enter the site yard</button><button class="btn ghost" data-go="about">Just show me the portfolio</button></div>
-</div></div>
+  <p class="wel">Welcome to my site yard. Take the truck for a spin: every stop in the yard opens a part of my portfolio.</p>
+  <div class="btns"><button class="btn solid" id="startbtn">Start driving</button><button class="btn ghost" data-go="about">Just show me the portfolio</button></div>
+</div>
 
 <div id="hint"><span class="k keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="k">or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to drive · <kbd>Space</kbd> brake</span><span>Park on a glowing ring to open a section</span></div>
 <div id="joy" aria-hidden="true"><i></i></div>
