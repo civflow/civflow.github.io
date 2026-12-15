@@ -108,12 +108,16 @@ const U = { t: { value: 0 } };
         vec3 col=mix(vec3(.055,.1,.15),vec3(.008,.016,.035),smoothstep(-.02,.55,e));
         // aurora over the reservoir (towards -x)
         float m=smoothstep(1.7,.2,abs(a));
-        float e0=.16+.05*sin(a*3.+t*.07)+.03*sin(a*7.3-t*.11);
-        float rays=.55+.45*n1(a*55.+t*.25)*n1(a*17.-t*.13);
-        float band=smoothstep(e0-.015,e0+.02,e)*exp(-(e-e0)*7.)*rays*m;
-        float band2=smoothstep(e0+.08,e0+.11,e)*exp(-(e-e0-.1)*9.)*m*.5*n1(a*31.+t*.3);
-        vec3 ac=mix(vec3(.15,1.,.55),vec3(.55,.3,1.),smoothstep(e0,e0+.22,e));
-        col+=ac*(band*.55+band2*.35);
+        float e0=.085+.045*sin(a*3.+t*.16)+.025*sin(a*7.3-t*.23)+.012*sin(a*17.+t*.5);
+        float rays=.45+.55*n1(a*55.+t*.9)*n1(a*17.-t*.42);
+        float pulse=.75+.25*sin(t*.6+a*2.)*sin(t*.37-a*3.);
+        float band=smoothstep(e0-.012,e0+.018,e)*exp(-(e-e0)*5.5)*rays*m*pulse;
+        float e1=e0+.07+.02*sin(a*5.-t*.3);
+        float band2=smoothstep(e1-.01,e1+.03,e)*exp(-(e-e1)*7.)*m*.7*n1(a*31.+t*.8);
+        float wave=smoothstep(e0,e0+.02,e)*exp(-(e-e0)*3.)*m*.18*(.5+.5*sin(a*40.+t*2.));
+        vec3 ac=mix(vec3(.1,1.,.5),vec3(.6,.25,1.),smoothstep(e0+.02,e0+.25,e));
+        ac=mix(ac,vec3(1.,.3,.7),smoothstep(e0+.2,e0+.38,e)*.6);
+        col+=ac*(band*.95+band2*.55+wave);
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
       }`,

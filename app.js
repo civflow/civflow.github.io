@@ -4228,12 +4228,16 @@ void main() {
         vec3 col=mix(vec3(.055,.1,.15),vec3(.008,.016,.035),smoothstep(-.02,.55,e));
         // aurora over the reservoir (towards -x)
         float m=smoothstep(1.7,.2,abs(a));
-        float e0=.16+.05*sin(a*3.+t*.07)+.03*sin(a*7.3-t*.11);
-        float rays=.55+.45*n1(a*55.+t*.25)*n1(a*17.-t*.13);
-        float band=smoothstep(e0-.015,e0+.02,e)*exp(-(e-e0)*7.)*rays*m;
-        float band2=smoothstep(e0+.08,e0+.11,e)*exp(-(e-e0-.1)*9.)*m*.5*n1(a*31.+t*.3);
-        vec3 ac=mix(vec3(.15,1.,.55),vec3(.55,.3,1.),smoothstep(e0,e0+.22,e));
-        col+=ac*(band*.55+band2*.35);
+        float e0=.085+.045*sin(a*3.+t*.16)+.025*sin(a*7.3-t*.23)+.012*sin(a*17.+t*.5);
+        float rays=.45+.55*n1(a*55.+t*.9)*n1(a*17.-t*.42);
+        float pulse=.75+.25*sin(t*.6+a*2.)*sin(t*.37-a*3.);
+        float band=smoothstep(e0-.012,e0+.018,e)*exp(-(e-e0)*5.5)*rays*m*pulse;
+        float e1=e0+.07+.02*sin(a*5.-t*.3);
+        float band2=smoothstep(e1-.01,e1+.03,e)*exp(-(e-e1)*7.)*m*.7*n1(a*31.+t*.8);
+        float wave=smoothstep(e0,e0+.02,e)*exp(-(e-e0)*3.)*m*.18*(.5+.5*sin(a*40.+t*2.));
+        vec3 ac=mix(vec3(.1,1.,.5),vec3(.6,.25,1.),smoothstep(e0+.02,e0+.25,e));
+        ac=mix(ac,vec3(1.,.3,.7),smoothstep(e0+.2,e0+.38,e)*.6);
+        col+=ac*(band*.95+band2*.55+wave);
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
       }`});de.add(new Wt(i,t));let e=1800,n=new Float32Array(e*3);for(let l=0;l<e;l++){let h=Math.random()*2*Math.PI,u=Math.acos(1-Math.random()*.95);n.set([Math.cos(h)*Math.sin(u)*2e3,Math.cos(u)*2e3+60,Math.sin(h)*Math.sin(u)*2e3],l*3)}let s=new Pe;s.setAttribute("position",new Ge(n,3)),de.add(new Ls(s,new Wi({color:13623551,size:ss?1.6:1.4,sizeAttenuation:!1,fog:!1,transparent:!0,opacity:.85})));let r=document.createElement("canvas");r.width=r.height=128;let a=r.getContext("2d"),o=a.createRadialGradient(64,64,0,64,64,64);o.addColorStop(0,"#fff"),o.addColorStop(.28,"#f3f6ff"),o.addColorStop(.32,"rgba(200,220,255,.35)"),o.addColorStop(1,"rgba(160,190,255,0)"),a.fillStyle=o,a.fillRect(0,0,128,128);let c=new Ps(new Gi({map:new ii(r),fog:!1,depthWrite:!1}));c.position.set(-1500,420,-300),c.scale.set(240,240,1),de.add(c)}function wh(i){let t=document.createElement("canvas");t.width=t.height=64;let e=t.getContext("2d"),n=e.createRadialGradient(32,32,0,32,32,32);return n.addColorStop(0,i),n.addColorStop(.25,i),n.addColorStop(1,"rgba(0,0,0,0)"),e.fillStyle=n,e.fillRect(0,0,64,64),new ii(t)}var Yx=wh("rgba(255,200,130,1)");function Rl(i,t,e,n=4,s=Yx,r=de){let a=new Ps(new Gi({map:s,blending:Jr,depthWrite:!1,transparent:!0}));return a.position.set(i,t,e),a.scale.set(n,n,1),r.add(a),a}var Tf={fc:{value:Th},fd:{value:de.fog.density}},wf="varying vec2 vU; varying vec3 vW; varying float vF; void main(){ vU=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vec4 mv=viewMatrix*w; vF=length(mv.xyz); gl_Position=projectionMatrix*mv; }",Af="float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float vn(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),u.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),u.x),u.y);}",Rf="float ff=1.-exp(-fd*fd*vF*vF); c=mix(c,fc,clamp(ff,0.,1.));",Cf=new an({uniforms:{...Ll,...Tf,cp:{value:new L}},transparent:!0,vertexShader:wf,fragmentShader:`uniform float t,fd; uniform vec3 fc,cp; varying vec2 vU; varying vec3 vW; varying float vF; ${Af}
