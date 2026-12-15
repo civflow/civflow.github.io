@@ -263,3 +263,36 @@ export function fuelTank() {
   for (const x of [-1.4, 1.4]) bx(.3, .7, 2, PM.dark, x, .35, 0, g); bx(1.2, .5, .05, PM.red, 0, 1.9, 1.21, g);
   return g;
 }
+export function atv() { // quad bike with a hard-hat beaver rider, facing +x (wheels added by caller)
+  const g = new THREE.Group(), red = lam(0xd8461b, { emissive: 0x1a0600 }), fur = lam(0x7a5233), furL = lam(0xb08560), tail = lam(0x4a3422);
+  rb(2.5, .35, 1.0, PM.dark, 0, .75, 0, g, .1);
+  for (const x of [1.0, -1.0]) rb(1.15, .28, 2.0, red, x, 1.18, 0, g, .12);
+  rb(1.2, .5, 1.0, red, .55, 1.15, 0, g, .2);
+  rb(1.0, .5, 1.05, red, -.55, 1.1, 0, g, .2);
+  rb(1.1, .22, .6, PM.black, -.35, 1.45, 0, g, .1);
+  for (const [x, w] of [[1.25, .9], [-1.25, .9]]) { for (const z of [-.42, .42]) bx(w, .07, .07, PM.steel, x, 1.42, z, g); for (let k = -1; k <= 1; k++) bx(.07, .07, .9, PM.steel, x + k * .3, 1.42, 0, g); }
+  cy(.05, .05, .55, PM.steel, .95, 1.55, 0, g, 6).rotation.z = -.3;
+  const hb = bx(.08, .08, 1.15, PM.dark, 1.05, 1.82, 0, g); for (const z of [-.55, .55]) cy(.06, .06, .2, PM.black, 1.05, 1.82, z, g, 6).rotation.x = Math.PI / 2;
+  for (const z of [-.28, .28]) bx(.06, .14, .22, PM.warm, 1.6, 1.15, z, g);
+  bx(.06, .12, .3, PM.redL, -1.56, 1.15, 0, g);
+  cy(.03, .03, 1.1, PM.steel, -1.4, 1.95, -.38, g, 5); const bcn = cy(.1, .1, .16, PM.amber, -1.4, 2.55, -.38, g, 10);
+  // beaver
+  const bv = new THREE.Group(); bv.position.set(-.25, 1.55, 0); g.add(bv);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(.5, 16, 12), fur); body.scale.set(1, 1.2, .95); body.position.y = .45; bv.add(body);
+  const vest = new THREE.Mesh(new THREE.SphereGeometry(.52, 16, 12, 0, Math.PI * 2, Math.PI * .28, Math.PI * .45), lam(0xff7a1a, { emissive: 0x2a1000 })); vest.scale.set(1, 1.2, .95); vest.position.y = .45; bv.add(vest);
+  cy(.535, .535, .07, lam(0xf6e04a, { emissive: 0x302800 }), 0, .45, 0, bv, 18).scale.set(1, 1, .95);
+  const head = new THREE.Group(); head.position.set(.12, 1.12, 0); bv.add(head);
+  const hd = new THREE.Mesh(new THREE.SphereGeometry(.36, 16, 12), fur); hd.scale.set(1.05, .95, 1); head.add(hd);
+  const sn = new THREE.Mesh(new THREE.SphereGeometry(.2, 12, 10), furL); sn.position.set(.3, -.08, 0); sn.scale.set(1, .8, 1.1); head.add(sn);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), PM.black); nose.position.set(.48, -.02, 0); head.add(nose);
+  bx(.04, .12, .12, PM.white, .44, -.22, 0, head);
+  for (const z of [-.15, .15]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6), PM.black); e.position.set(.3, .1, z); head.add(e); const ear = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), fur); ear.position.set(-.05, .3, z * 1.9); head.add(ear); }
+  const hat = new THREE.Mesh(new THREE.SphereGeometry(.38, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), PM.y); hat.position.set(0, .15, 0); hat.scale.set(1.05, .85, 1); head.add(hat);
+  cy(.46, .46, .05, PM.y, .06, .16, 0, head, 20).scale.set(1.15, 1, 1);
+  bx(.36, .06, .06, PM.yD, 0, .45, 0, head);
+  for (const z of [-.42, .42]) { const a = rb(.75, .16, .16, fur, .55, .62, z * .9, bv, .07); a.rotation.z = -.35; const pw = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), tail); pw.position.set(1.0, .34, z * 1.15); bv.add(pw); }
+  for (const z of [-.25, .25]) { const l = rb(.5, .18, .18, fur, .3, -.02, z * 1.4, bv, .08); }
+  const tl = rb(.85, .08, .45, tail, -.95, .05, 0, bv, .04); tl.rotation.z = .25;
+  g.userData.bar = [bcn, bcn]; g.userData.beaver = bv; g.userData.head = head;
+  return g;
+}

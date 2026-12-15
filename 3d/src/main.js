@@ -1,6 +1,6 @@
 // Juan Salcedo · 3D site yard. Build: see 3d/README.md
 import * as THREE from 'three';
-import { tire, excavator, dumptruck, loader, skidsteer, pickup, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank } from './props.js';
+import { tire, excavator, dumptruck, loader, skidsteer, pickup, atv, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank } from './props.js';
 
 const $ = s => document.querySelector(s);
 const MOB = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
@@ -351,12 +351,12 @@ for (let a = -1; a <= 1; a += .075) { const x = YARD.x - Math.sin(a) * (YARD.rx 
 const [sx0, sz0] = at(YARD.x, YARD.z, 18, -10); const car = { x: sx0, z: sz0, a: 2.4, v: 0, st: 0, pitch: 0, roll: 0 };
 const truck = new THREE.Group(); S.add(truck);
 const body = new THREE.Group(); truck.add(body);
-const pk = pickup(); body.add(pk); const beacon = pk.userData.bar;
-const wheels = []; for (const x of [1.55, -1.55]) for (const z of [-1.05, 1.05]) { const w = new THREE.Group(); w.position.set(x, .55, z); truck.add(w); const sp = tire(.55, .42, 0, 0, 0, w); wheels.push(w); }
-const shadow = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 3.4), new THREE.MeshBasicMaterial({ map: glowTex('rgba(0,0,0,.85)'), transparent: true, depthWrite: false }));
+const pk = atv(); pk.scale.setScalar(1.35); body.add(pk); const beacon = pk.userData.bar;
+const wheels = []; for (const x of [1.42, -1.42]) for (const z of [-1.05, 1.05]) { const w = new THREE.Group(); w.position.set(x, .6, z); truck.add(w); const sp = tire(.6, .55, 0, 0, 0, w, M.concD); wheels.push(w); }
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.2), new THREE.MeshBasicMaterial({ map: glowTex('rgba(0,0,0,.85)'), transparent: true, depthWrite: false }));
 shadow.rotation.x = -Math.PI / 2; shadow.position.y = .08; truck.add(shadow);
-const head = new THREE.SpotLight(0xfff0d0, 900, 70, .5, .55, 1.4); head.position.set(2.6, 1.35, 0); truck.add(head); head.target.position.set(14, 0, 0); truck.add(head.target);
-const bl = new THREE.PointLight(0xffa21a, 0, 14, 2); bl.position.set(.35, 3.4, 0); truck.add(bl);
+const head = new THREE.SpotLight(0xfff0d0, 900, 70, .5, .55, 1.4); head.position.set(2.2, 1.55, 0); truck.add(head); head.target.position.set(14, 0, 0); truck.add(head.target);
+const bl = new THREE.PointLight(0xffa21a, 0, 14, 2); bl.position.set(-1.9, 3.8, -.5); truck.add(bl);
 // dust
 const DN = 70, dpos = new Float32Array(DN * 3), dust = []; for (let i = 0; i < DN; i++) dust.push({ x: 0, y: -9, z: 0, vx: 0, vy: 0, vz: 0, l: 0 });
 const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
@@ -463,7 +463,7 @@ function frame() {
   for (const w of wheels) w.children[0].rotation.z -= car.v * dt / .55;
   for (const a of anims) a(RM ? 0 : T);
   wheels[0].rotation.y = wheels[1].rotation.y = car.st;
-  const bk = Math.sin(T * 9) > 0; beacon[0].visible = bk; beacon[1].visible = !bk; bl.intensity = Math.abs(car.v) > .5 || active ? 40 : 0; bl.position.z = bk ? -.55 : .55;
+  const bk = Math.sin(T * 9) > 0; beacon[0].visible = bk; bl.intensity = Math.abs(car.v) > .5 || active ? 40 : 0; pk.userData.head.rotation.z = Math.sin(T * 2.2) * .06; pk.userData.beaver.position.y = 1.55 + Math.abs(Math.sin(T * 9)) * Math.min(.06, Math.abs(car.v) * .004);
   // dust
   if (Math.abs(car.v) > 6 && Math.random() < Math.abs(car.v) / 25) { const d = dust[di++ % DN]; d.x = car.x - Math.cos(car.a) * 2.4 + (Math.random() - .5) * 2; d.z = car.z + Math.sin(car.a) * 2.4 + (Math.random() - .5) * 2; d.y = .4; d.vx = (Math.random() - .5); d.vz = (Math.random() - .5); d.vy = 1 + Math.random(); d.l = 1.6; }
   dust.forEach((d, i) => { if (d.l > 0) { d.l -= dt; d.x += d.vx * dt; d.y += d.vy * dt; d.z += d.vz * dt; d.vy *= .97; } else d.y = -9; dpos.set([d.x, d.y, d.z], i * 3); });
