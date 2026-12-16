@@ -1,15 +1,15 @@
 [
  {
-  "t": "Wareham Spillway Reconstruction",
+  "t": "Spillway Reconstruction",
   "tg": [
    "Geotech",
    "Concrete",
    "Dam engineering"
   ],
   "g": "field",
-  "img": "wareham-spillway.jpg",
-  "img2": "wareham-spillway-720.jpg",
-  "alt": "Winter drone view of the Wareham spillway reconstruction: the gated intake beside the frozen reservoir, the old spillway chute, and the new excavation under heated hoarding",
+  "img": "spillway-reconstruction.jpg",
+  "img2": "spillway-reconstruction-720.jpg",
+  "alt": "Winter drone view of the spillway reconstruction: the gated intake beside the frozen reservoir, the old spillway chute, and the new excavation under heated hoarding",
   "role": "Civil Projects Coordinator",
   "res": "Coordinating Yukon Energy, contractors, consultants, operations and survey on a full spillway rebuild.",
   "fx": [
@@ -25,7 +25,7 @@
    "Cost control"
   ],
   "cs": {
-   "s": "Reconstruction of the spillway at Yukon Energy's Wareham Dam: heavy civil and hydraulic works including excavation, drill and blast, rock foundation preparation, grout curtain construction, concrete works, and access and haul roads.",
+   "s": "Reconstruction of the spillway at a Yukon Energy hydroelectric dam: heavy civil and hydraulic works including excavation, drill and blast, rock foundation preparation, grout curtain construction, concrete works, and access and haul roads.",
    "r": "Civil Projects Coordinator: coordinate construction between Yukon Energy, contractors, engineering consultants, operations and survey; monitor field work; keep Daily Construction Reports; review equipment records, timecards and invoices against field observations; track look-aheads, RFIs, submittals and field changes.",
    "c": "",
    "o": ""
@@ -323,23 +323,60 @@
    "Dam foundations",
    "2026"
   ],
-  "d": "An animated side-by-side model of how reservoir water seeps through fractured rock under a temporary rock plug and a spillway control structure, without and with a grout curtain.",
+  "d": "An animated side-by-side model of how reservoir water seeps through fractured rock under a temporary rock plug and a spillway control structure, without and with a grout curtain, with a flow net view and a Darcy's law explainer.",
   "role": "Concept and build",
   "res": "Shows in one glance why a grout curtain matters: less seepage and lower uplift under the slab.",
   "k": [
    "Seepage",
    "Grout curtain",
+   "Flow net",
    "Uplift",
    "Dam safety",
    "Interactive models"
   ],
   "cs": {
-   "s": "A 2D steady-state seepage model along a spillway centreline, simplified from a real project geometry. Two cases: the temporary rock plug that keeps the reservoir out of the excavation, and the finished control structure.",
-   "r": "Set up the geometry, rock and curtain permeabilities, and turned the results into an animation: moving dots for water, a colour ramp for pressure, and readouts of seepage compared with no curtain.",
+   "s": "A 2D steady-state seepage model along a spillway centreline, with representative, simplified geometry. Two cases: a temporary rock plug that keeps the reservoir out of the excavation, and the finished control structure.",
+   "r": "Set up the geometry, rock and curtain permeabilities, and turned the results into an animation: moving dots for water, a flow net (flow lines and pressure contours), a colour ramp for pressure, and readouts of seepage, flow channels and exit gradient compared with no curtain.",
    "c": "Keeping it honest (illustrative, not a design calculation) while making it clear enough for people outside engineering.",
    "o": "A shareable teaching page for crews, clients and anyone curious about dam foundations."
   },
   "url": "/models/grout-curtain/",
+  "btn": "Open the model"
+ },
+ {
+  "t": "Tied-back tangent pile wall model",
+  "ct": "Tangent pile wall model",
+  "g": "digital",
+  "img": "tangent-pile-wall.jpg",
+  "img2": "tangent-pile-wall-720.jpg",
+  "alt": "Tangent pile wall model: steel pipe piles socketed in rock, with two rows of tiebacks reaching back into the bedrock and the ground pushing on the wall",
+  "tg": [
+   "Live models",
+   "Shoring"
+  ],
+  "fx": [
+   "Interactive model",
+   "Support of excavation",
+   "2026"
+  ],
+  "d": "An animated model of a tied-back tangent pile wall in rock: dig the excavation and watch earth pressure, rock reactions, tieback forces, wall movement and bending, without and with tiebacks.",
+  "role": "Concept and build",
+  "res": "Shows why tiebacks matter, how one is built and proof tested, and how a lower waler row fixes damaged piles.",
+  "k": [
+   "Shoring",
+   "Tiebacks",
+   "Tangent piles",
+   "Inclinometers",
+   "Proof testing",
+   "Interactive models"
+  ],
+  "cs": {
+   "s": "A simple beam-on-springs model per metre of wall, with representative geometry and loads: steel pipe piles socketed into rock, walers and hollow-bar tiebacks. Five views: the whole wall drawn to scale as it is dug, two rows vs no tiebacks, one row, damaged piles with a repair waler, and one tieback built and proof tested step by step.",
+   "r": "Set up the wall, ground and tieback assumptions, ran the excavation stages, and turned the results into an animation with force arrows, an inclinometer chart against the 10 mm stop-work limit, and a bending check against pile yield.",
+   "c": "Showing the field rules (dig no more than 1 m below a waler until it is tested, stop at 10 mm) in a way crews can see, while staying honest that it is illustrative, not a design.",
+   "o": "A shareable teaching page for crews, inspectors and anyone curious about shoring."
+  },
+  "url": "/models/tangent-pile-wall/",
   "btn": "Open the model"
  },
  {
