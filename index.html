@@ -33,7 +33,11 @@ a{color:var(--aqua)}
 button{font:inherit;color:inherit;cursor:pointer}
 #gl{cursor:grab;position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
 .nogl #gl{display:none}
-#gl.drag{cursor:grabbing}
+#gl.drag{cursor:grabbing}#gl.pt:not(.drag){cursor:pointer}
+#homeview{position:fixed;left:50%;bottom:64px;z-index:6;transform:translate(-50%,14px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,79,192,.6);background:rgba(8,14,22,.88);color:#fff;font:700 14px Archivo,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px #000c;transition:opacity .3s,transform .3s}
+#homeview.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}#homeview:hover{background:#ff4fc0}
+#homeview svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){#homeview{bottom:auto;top:108px}}
 .nogl body{background:radial-gradient(ellipse at 30% 20%,#1b3a4a,#0e1a26 60%)}
 /* header */
 header{position:fixed;left:0;right:0;top:0;z-index:8;display:flex;align-items:center;gap:16px;padding:3px 18px;background:#000;border-bottom:1px solid rgba(160,200,220,.12);pointer-events:none}
@@ -290,7 +294,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 </div>
 </div>
 
-<div id="hint"><span class="k keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="k">or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to drive · <kbd>Space</kbd> brake</span><span>Park on a glowing ring to open a section · Drag to look around, scroll to zoom</span></div>
+<div id="hint"><span class="k keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="k">or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to drive · <kbd>Space</kbd> brake</span><span>Park on a glowing ring to open a section · Drag to look around · right-drag to pan · scroll to zoom · click a ring to open it</span></div>
+<button id="homeview" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Back to preset view</button>
 <div id="joy" aria-hidden="true"><i></i></div>
 
 

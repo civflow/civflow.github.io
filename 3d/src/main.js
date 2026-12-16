@@ -156,13 +156,13 @@ const resMat = new THREE.ShaderMaterial({
   fragmentShader: `uniform float t,fd,dk; uniform vec3 fc,cp; varying vec2 vU; varying vec3 vW; varying float vF; ${noiseGL}
     void main(){ vec2 p=vW.xz; float n=vn(p*.12+vec2(t*.05,t*.03))*.6+vn(p*.4-vec2(t*.09,0.))*.4;
       vec3 v=normalize(cp-vW); float fr=pow(1.-max(v.y,0.),3.);
-      vec3 c=mix(vec3(.03,.11,.15),vec3(.1,.2,.28),fr);
-      c=mix(c,mix(vec3(.12,.1,.16),vec3(.6,.3,.3),fr),dk*.85);
+      vec3 c=mix(vec3(.2,.55,.68),vec3(.33,.72,.82),fr*.7+n*.3);
+      c=mix(c,mix(vec3(.3,.45,.6),vec3(.75,.5,.5),fr),dk*.45);
       vec3 md=normalize(mix(vec3(-1500.,420.,-300.),vec3(-2000.,40.,-700.),dk)-vW); vec3 r=reflect(-v,normalize(vec3((n-.5)*.18,1.,(vn(p*.2+t*.04)-.5)*.18)));
       c+=mix(vec3(.85,.92,1.),vec3(1.,.6,.3),dk)*pow(max(dot(r,md),0.),mix(60.,25.,dk))*1.4;
       c+=vec3(.1,.55,.35)*fr*.25*smoothstep(.3,.9,n);
-      float sp=smoothstep(.82,.95,vn(p*1.3+t*.3)); c+=sp*.06;
-      ${fogGL} gl_FragColor=vec4(c,.94); }`,
+      float sp=smoothstep(.82,.95,vn(p*1.3+t*.3)); c+=sp*.12;
+      float ff=1.-exp(-fd*fd*vF*vF*.35); c=mix(c,fc,clamp(ff,0.,1.)*.7); gl_FragColor=vec4(c,.94); }`,
 });
 {
   const g = new THREE.PlaneGeometry(1400, 1200, 1, 1); g.rotateX(-Math.PI / 2); g.translate(-6.3 - 700, WL, 0);
@@ -419,20 +419,47 @@ jb.addEventListener('pointermove', e => { if (joy) jxy(e); });
 const jend = () => { joy = null; jk.style.transform = ''; };
 jb.addEventListener('pointerup', jend); jb.addEventListener('pointercancel', jend);
 let zoom = MOB ? 1.25 : 1;
-addEventListener('wheel', e => { if (e.target === cv) { e.preventDefault(); zoom = cl(zoom * (1 + cl(e.deltaY, -120, 120) / 120 * .1), .45, 1.9); } }, { passive: false });
-// drag the view: hold the mouse (or one finger on the scene) and move to orbit; double-click resets
-let oy = 0, op = 0, drag = null;
+addEventListener('wheel', e => { if (e.target === cv) { e.preventDefault(); zoom = cl(zoom * (1 + cl(e.deltaY, -120, 120) / 120 * .1), ZMIN, ZMAX); homing = false; syncHome(); } }, { passive: false });
+// mouse/touch view control: left-drag orbits, right-drag (or Shift-drag) pans, wheel/pinch zooms, click a ring to open it
+let oy = 0, op = 0, px = 0, pz = 0, drag = null, homing = false;
 const ptrs = new Map(); let pinch = 0;
-cv.addEventListener('pointerdown', e => { if (e.button > 0) return; cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY }; cv.classList.add('drag'); });
+const ZMIN = .5, ZMAX = 1.6, ZDEF = MOB ? 1.25 : 1;
+const OYMAX = 1.05, OPMIN = -.22, OPMAX = .6, PMAX = 70;
+const homeBtn = $('#homeview');
+function viewMoved() { return Math.abs(oy) > .02 || Math.abs(op) > .02 || Math.hypot(px, pz) > 1 || Math.abs(zoom - ZDEF) > .03; }
+function syncHome() { homeBtn.classList.toggle('on', viewMoved() && !homing); }
+function homeView() { homing = true; syncHome(); }
+homeBtn.addEventListener('click', homeView);
+cv.addEventListener('contextmenu', e => e.preventDefault());
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, pan: e.button === 2 || e.button === 1 || e.shiftKey, moved: 0 };
+  homing = false; cv.classList.add('drag');
+});
 cv.addEventListener('pointermove', e => {
   if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom = cl(zoom * pinch / d, .45, 1.9); pinch = d; return; }
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom = cl(zoom * pinch / d, ZMIN, ZMAX); pinch = d; if (drag) drag.moved = 99; syncHome(); return; }
   if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
-  oy -= dx * .006; op = cl(op + dy * .004, -.45, .7);
+  drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0));
+  if (drag.pan) {
+    const k = .12 * zoom, co = Math.cos(oy), so = Math.sin(oy); // move the ground with the cursor
+    const fx = FX.x * co + FX.y * so, fz = -FX.x * so + FX.y * co, rx = fz, rz = -fx;
+    px -= rx * dx * k + fx * dy * k; pz -= rz * dx * k + fz * dy * k;
+    const m = Math.hypot(px, pz); if (m > PMAX) { px *= PMAX / m; pz *= PMAX / m; }
+  } else { oy = cl(oy - dx * .005, -OYMAX, OYMAX); op = cl(op + dy * .0035, OPMIN, OPMAX); }
+  syncHome();
 });
-const pend = e => { ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) { drag = null; cv.classList.remove('drag'); } };
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), gp = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
+const pend = e => {
+  if (drag && drag.moved < 5 && ptrs.size === 1 && e.type === 'pointerup' && e.button === 0) { // a click, not a drag
+    ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam);
+    if (ray.ray.intersectPlane(gp, hit)) { const p = PADS.find(q => Math.hypot(q.x - hit.x, q.z - hit.z) < 9); if (p) { if (!started) start(); goTo(p.id); } }
+  }
+  ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) { drag = null; cv.classList.remove('drag'); }
+};
 cv.addEventListener('pointerup', pend); cv.addEventListener('pointercancel', pend);
-cv.addEventListener('dblclick', () => { oy = 0; op = 0; zoom = MOB ? 1.25 : 1; });
+cv.addEventListener('pointermove', e => { if (drag) return; ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const on = ray.ray.intersectPlane(gp, hit) && PADS.some(q => Math.hypot(q.x - hit.x, q.z - hit.z) < 9); cv.classList.toggle('pt', !!on); });
+cv.addEventListener('dblclick', homeView);
 const DFX = new THREE.Vector2(), DRX = new THREE.Vector2();
 
 function start() { if (started) return; started = true; document.body.classList.add('go'); dockToBar(); }
@@ -606,12 +633,14 @@ function frame() {
   const sm = RM ? 1 : 1 - Math.exp(-dt * (sys ? 1.4 : 3.2));
   cpos.lerp(tmp, sm); if (sys) tmp.set(40, 14, 32); else if (started) tmp.set(tx, 1.5, tz); else tmp.set(60, 22, 10); ctgt.lerp(tmp, sm);
   if (innerWidth > 900 && panelEl.classList.contains('on')) { cam.setViewOffset(innerWidth, innerHeight, Math.min(220, innerWidth * .14), 0, innerWidth, innerHeight); } else cam.clearViewOffset();
-  // user orbit + zoom on top of the scripted camera
+  if (homing) { const h = 1 - Math.exp(-dt * 4); oy = lerp(oy, 0, h); op = lerp(op, 0, h); px = lerp(px, 0, h); pz = lerp(pz, 0, h); zoom = lerp(zoom, ZDEF, h); if (!viewMoved()) { oy = op = px = pz = 0; zoom = ZDEF; homing = false; syncHome(); } }
+  // user orbit + zoom + pan on top of the scripted camera
+  ctgt.x += px; ctgt.z += pz; cpos.x += px; cpos.z += pz;
   tmp.subVectors(cpos, ctgt); const zk = started && !sys ? 1 : zoom;
   const r0 = tmp.length() * zk, el = cl(Math.asin(tmp.y / tmp.length()) + op, .08, 1.35), az = Math.atan2(tmp.x, tmp.z) + oy;
   cam.position.set(ctgt.x + Math.sin(az) * Math.cos(el) * r0, ctgt.y + Math.sin(el) * r0, ctgt.z + Math.cos(az) * Math.cos(el) * r0);
-  if (cam.position.y < H(cam.position.x, cam.position.z) + 2) cam.position.y = H(cam.position.x, cam.position.z) + 2;
-  cam.lookAt(ctgt);
+  { const c = cam.position, e = ((c.x - YARD.x) / (YARD.rx + 18)) ** 2 + ((c.z - YARD.z) / (YARD.rz + 18)) ** 2, clr = lerp(2, 15, cl((e - .75) / .5, 0, 1)), g = H(c.x, c.z) + clr; if (c.y < g) c.y = g; } // stay above the treetops
+  cam.lookAt(ctgt); ctgt.x -= px; ctgt.z -= pz; cpos.x -= px; cpos.z -= pz;
   resMat.uniforms.cp.value.copy(cam.position);
   R.render(S, cam);
   requestAnimationFrame(frame);
