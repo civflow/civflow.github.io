@@ -207,6 +207,8 @@ body:not(.go) #joy{visibility:hidden}
 .pt .ico{position:absolute;inset:0;display:grid;place-items:center;font:800 40px Archivo,sans-serif;color:#2e4b5a;background:linear-gradient(140deg,#16303d,#0e1d27)}
 .pt .tg{position:absolute;left:6px;top:6px;right:6px}
 .pd{margin-top:4px}
+.pdtop{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pdtop .btn{min-height:40px;padding:6px 16px}
 .pd img{width:100%;border-radius:12px;margin:10px 0}
 .pd dl{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin:12px 0}
 .pd dt{color:var(--mut);font-size:14px}
@@ -451,7 +453,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
   g.addEventListener('click', e => {
     const b = e.target.closest('.pt'); if (!b) return; const p = P[+b.dataset.i], c = p.cs || {};
     const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
-    det.innerHTML = `<button class="back" type="button">← All projects</button><h3 style="margin-top:14px;font-size:22px">${esc(p.t)}</h3><p class="meta">${esc((p.fx || []).join(' · '))}</p>${p.img ? `<img src="${IMG}${esc(p.img)}" alt="${esc(p.alt)}">` : ''}<p>${esc(p.d)}</p><dl>${row('Role', p.role)}${row('Scope', c.s)}${row('What I did', c.r)}${row('Challenge', c.c)}${row('Outcome', c.o)}</dl>${p.url ? `<a class="btn ghost" href="${esc(p.url)}" rel="noopener">${esc(p.btn || 'Open the app')}</a>` : ''}<div class="chips">${(p.k || []).map(k => `<span>${esc(k)}</span>`).join('')}</div>`;
+    det.innerHTML = `<div class="pdtop"><button class="back" type="button">← All projects</button>${p.url ? `<a class="btn ghost" href="${esc(p.url)}" rel="noopener">${esc(p.btn || 'Open the app')} →</a>` : ''}</div><h3 style="margin-top:14px;font-size:22px">${esc(p.t)}</h3><p class="meta">${esc((p.fx || []).join(' · '))}</p>${p.img ? `<img src="${IMG}${esc(p.img)}" alt="${esc(p.alt)}">` : ''}<p>${esc(p.d)}</p><dl>${row('Role', p.role)}${row('Scope', c.s)}${row('What I did', c.r)}${row('Challenge', c.c)}${row('Outcome', c.o)}</dl><div class="chips">${(p.k || []).map(k => `<span>${esc(k)}</span>`).join('')}</div>`;
     list.hidden = true; det.hidden = false; document.getElementById('panel').scrollTop = 0;
   });
   det.addEventListener('click', e => { if (e.target.closest('.back')) { det.hidden = true; list.hidden = false; } });
