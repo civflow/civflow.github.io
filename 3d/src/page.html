@@ -47,10 +47,12 @@ header>*{pointer-events:auto}
 .brand span{font-size:13px;color:var(--mut)}
 #nav{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
 #nav::-webkit-scrollbar{display:none}
-#nav button{flex:none;border:1px solid transparent;background:none;padding:5px 14px;border-radius:999px;font-weight:600;font-size:16.5px;letter-spacing:.01em;color:#e3edf2;min-height:36px}
-@media (max-width:1280px){#nav{gap:4px}#nav button{font-size:15.5px;padding:5px 11px}}
+#nav button,#nav a.navlink{flex:none;text-decoration:none;display:inline-flex;align-items:center;border:1px solid transparent;background:none;padding:5px 14px;border-radius:999px;font-weight:600;font-size:16.5px;letter-spacing:.01em;color:#e3edf2;min-height:36px}
+@media (max-width:1680px){#nav{gap:2px}#nav button,#nav a.navlink{padding:5px 8px}}
+@media (max-width:1280px){#nav{gap:0}#nav button,#nav a.navlink{font-size:15px;padding:5px 8px}}
+#nav a.navlink{transition:color .2s,background .2s,border-color .2s,transform .2s,box-shadow .2s}
 #nav button{transition:color .2s,background .2s,border-color .2s,transform .2s,box-shadow .2s}
-#nav button:hover{color:#ff4fc0;border-color:rgba(255,79,192,.55);background:rgba(255,79,192,.12);transform:translateY(-1px);box-shadow:0 0 18px -4px rgba(255,79,192,.6)}
+#nav button:hover,#nav a.navlink:hover{color:#ff4fc0;border-color:rgba(255,79,192,.55);background:rgba(255,79,192,.12);transform:translateY(-1px);box-shadow:0 0 18px -4px rgba(255,79,192,.6)}
 #nav button[aria-current=true]{background:#ff2fae;color:#1a0010;border-color:#ff2fae;box-shadow:0 0 20px -4px rgba(255,47,174,.8)}
 .cv{flex:none;border:1px solid var(--org);color:#fff;background:rgba(232,115,28,.18);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px;text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
 /* welcome card */
@@ -172,7 +174,7 @@ body:not(.go) #joy{visibility:hidden}
 #pclose{position:sticky;top:-10px;float:right;margin:-10px -10px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0e1a26;font-size:22px;line-height:1;z-index:2}
 @media (max-width:760px){
   header{padding:6px 12px 2px;flex-wrap:wrap;gap:4px 8px}
-  #nav button{font-size:15px;padding:5px 10px}
+  #nav button,#nav a.navlink{font-size:15px;padding:5px 10px}
   #nav{order:3;max-width:100%;width:100%}
   .brand b{font-size:18px}
   #panel{top:auto;left:8px;right:8px;width:auto;bottom:8px;max-height:62svh;transform:translateY(calc(100% + 30px));padding:20px 18px 26px}
@@ -269,7 +271,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 <header>
   <div class="brand"><span class="mono" aria-hidden="true">JS</span><b>Juan Salcedo</b><span>Civil Projects Coordinator · Whitehorse, Yukon</span></div>
   <nav id="nav" aria-label="Sections">
-    <button data-go="about">About</button><button data-go="projects">Projects</button><button data-go="experience">Experience</button><button data-go="systems">Systems</button><button data-go="skills">Skills</button><button data-go="education">Education</button><button data-go="training">Training</button><button data-go="consulting">Consulting</button><button data-go="contact">Contact</button>
+    <button data-go="about">About</button><button data-go="projects">Projects</button><a class="navlink" href="../models/">Interactive models</a><button data-go="experience">Experience</button><button data-go="systems">Systems</button><button data-go="skills">Skills</button><button data-go="education">Education</button><button data-go="training">Training</button><button data-go="consulting">Consulting</button><button data-go="contact">Contact</button>
   </nav>
   <a class="cv" href="../resume.pdf" target="_blank" rel="noopener">Résumé</a>
 </header>
@@ -327,7 +329,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 
 <section class="sec" id="projects" hidden>
   <div class="sh" style="--c:#ffb24a"><span class="ib"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M6 14l4-5 3 3 2-2 3 4M8 21V17M16 21v-4"/></svg></span><h2 tabindex="-1">Projects</h2></div>
-  <p class="lede">Field, design and modelling across Yukon, BC and Ecuador. The board in the yard cycles through my site photos.</p>
+  <p class="lede">Field, design and modelling across Yukon, BC and Ecuador. The board in the yard cycles through my site photos. Looking for the teaching models? See <a href="../models/">Interactive models →</a></p>
   <div id="plist"><div class="pfbar"><label for="pfilter">Show</label><select id="pfilter"><option value="">All projects</option></select><span id="pcount"></span></div><div class="pgrid" id="pgrid"></div></div>
   <div id="pdet" class="pd" hidden></div>
 </section>
@@ -449,7 +451,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
   const vis = ph.filter(i => P[i].g === 'digital'), fld = ph.filter(i => P[i].g !== 'digital'), ord = [];
   while (fld.length || vis.length) { ord.push(...fld.splice(0, ord.length ? 2 : 1)); if (vis.length) ord.push(vis.shift()); }
   ord.push(...noph);
-  const CAT = {field:'Field & construction', digital:'Models & digital tools', design:'Design & modelling', gis:'GIS & research'};
+  const CAT = {field:'Field & construction', digital:'Digital tools', design:'Design & modelling', gis:'GIS & research'};
   const sel = document.getElementById('pfilter'), cnt = document.getElementById('pcount');
   sel.insertAdjacentHTML('beforeend', Object.keys(CAT).filter(k => P.some(p => p.g === k)).map(k => `<option value="${k}">${CAT[k]} (${P.filter(p => p.g === k).length})</option>`).join(''));
   const show = () => { let n = 0; g.querySelectorAll('.pt').forEach(b => { const h = !!sel.value && P[+b.dataset.i].g !== sel.value; b.hidden = h; if (!h) n++; }); cnt.textContent = n + (n === 1 ? ' project' : ' projects'); };

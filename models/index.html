@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive models · Juan Salcedo</title>
+<meta name="description" content="Interactive teaching models of civil and water infrastructure by Juan Salcedo: dam foundations, shoring, and soon watermains, sanitary and storm mains with manholes.">
+<link rel="canonical" href="https://jsalcedo.ca/models/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jsalcedo.ca/models/">
+<meta property="og:site_name" content="Juan Salcedo">
+<meta property="og:title" content="Interactive models · Juan Salcedo">
+<meta property="og:description" content="Interactive teaching models of civil and water infrastructure: dam foundations, shoring, and more on the way.">
+<meta property="og:image" content="https://jsalcedo.ca/models/grout-curtain/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#081014;--card:#0f1b21;--line:#1e2f37;--ink:#e3edf2;--mute:#93a8b2;--pink:#ff2fae}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#10303a 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.by{background:#000;color:#cfe3e6;font:500 13.5px "Source Sans 3",system-ui,sans-serif;display:flex;align-items:center;gap:14px;padding:10px 28px;position:sticky;top:0;z-index:2}
+.by a{color:#fff;text-decoration:none;font-weight:700}.by a:hover{color:#ff4fc0}.by .sp{flex:1}.by .here{color:#ff4fc0;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:44px 28px 60px}
+.kick{font:700 12.5px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7fd6e0}
+h1{font:800 clamp(32px,4.4vw,48px)/1.1 Archivo,sans-serif;margin:8px 0 12px}
+.dek{max-width:760px;color:var(--mute);font-size:18px;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.bar button{font:600 14.5px "Source Sans 3",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 15px;cursor:pointer}
+.bar button:hover{border-color:rgba(255,79,192,.6);color:#ff4fc0}
+.bar button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#1a0010}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.m{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.m:hover{transform:translateY(-3px);border-color:rgba(255,79,192,.6);box-shadow:0 10px 30px -12px rgba(255,47,174,.45)}
+.m .img{aspect-ratio:16/10;background:#0b1519 center/cover no-repeat;position:relative}
+.m .img.ph{display:grid;place-items:center}
+.m .img.ph svg{width:46%;opacity:.9}
+.m .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:700 11.5px Archivo,sans-serif;letter-spacing:.04em;padding:3px 9px;border-radius:999px;color:#06141a}
+.m h2{font:700 20px/1.25 Archivo,sans-serif;margin:2px 0 0}
+.m p{margin:0;color:var(--mute);font-size:15px}
+.m .go{margin-top:auto;padding-top:6px;font-weight:700;color:#ff4fc0}
+.m.soon{opacity:.72}.m.soon .go{color:var(--mute);font-weight:600}
+.soonlbl{position:absolute;top:12px;left:12px;font:700 11.5px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.65);border:1px solid #3a4c55;color:#cfe3e6;padding:4px 10px;border-radius:999px}
+.note{margin-top:34px;color:var(--mute);font-size:14px;max-width:760px}
+@media(max-width:700px){.by{padding:9px 14px;gap:10px;font-size:13px}.by .hide{display:none}main{padding:28px 16px 44px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="by"><a href="https://jsalcedo.ca/">Juan Salcedo</a><span class="here">Interactive models</span><span class="sp"></span><a href="https://jsalcedo.ca/">← Back to the portfolio</a></div>
+<main>
+<div class="kick">Teaching models · civil and water infrastructure</div>
+<h1>Interactive models</h1>
+<p class="dek">Hands-on explainers I build to show how infrastructure works: what the water does, where the loads go, and why the field rules matter. Open one, play with the controls, and share the link.</p>
+<div class="bar" id="bar" role="group" aria-label="Filter models"></div>
+<div class="grid" id="grid"></div>
+<p class="note">Each model uses representative, simplified geometry. They are illustrative teaching tools, not design calculations.</p>
+</main>
+<script>
+// Add a model: one entry here. status "live" needs url + img; "soon" shows an "In the works" card.
+const MODELS = [
+  {t:'Grout curtain seepage', url:'/models/grout-curtain/', img:'/grout-curtain-720.jpg', cat:'Dams', tags:['Dam foundations','Seepage'],
+   d:'How reservoir water seeps through fractured rock without and with a grout curtain, with a flow net view and a Darcy\'s law explainer.', status:'live'},
+  {t:'Tied-back tangent pile wall', url:'/models/tangent-pile-wall/', img:'/tangent-pile-wall-720.jpg', cat:'Shoring', tags:['Shoring','Tiebacks'],
+   d:'Dig the excavation and watch earth pressure, tieback forces, wall movement and bending, without and with tiebacks.', status:'live'},
+  {t:'Watermain', cat:'Pipes', tags:['Watermain'], icon:'water',
+   d:'Pressure pipe, valves, hydrants and services: how a distribution main is laid, tested and kept in service.', status:'soon'},
+  {t:'Sanitary main', cat:'Pipes', tags:['Sanitary main'], icon:'san',
+   d:'Gravity sewer on grade: pipe slope, manholes, service connections and what keeps the flow moving.', status:'soon'},
+  {t:'Storm main with manholes', cat:'Pipes', tags:['Storm main'], icon:'storm',
+   d:'Catch basins, manholes and the storm main: how runoff is collected and carried away in a rain event.', status:'soon'},
+];
+const TC = {'Watermain':'#4fb6ff','Sanitary main':'#5fd38a','Storm main':'#8fe3ff','Dam foundations':'#ffb24a','Seepage':'#7fd6e0','Shoring':'#f2b51d','Tiebacks':'#ff8f6b'};
+const ICON = c => `<svg viewBox="0 0 120 70" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M4 50h112"/><circle cx="34" cy="50" r="12"/><circle cx="86" cy="50" r="12"/><path d="M34 38V10M86 38V10M26 10h16M78 10h16" opacity=".7"/></svg>`;
+const IC = {water:ICON('#4fb6ff'), san:ICON('#5fd38a'), storm:ICON('#8fe3ff')};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid = document.getElementById('grid'), bar = document.getElementById('bar');
+const cats = ['All', ...new Set(MODELS.map(m => m.cat))];
+let cur = 'All';
+function draw() {
+  bar.innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cur}">${esc(c)}</button>`).join('');
+  grid.innerHTML = MODELS.filter(m => cur === 'All' || m.cat === cur).map(m => {
+    const tags = `<div class="tags">${m.tags.map(t => `<span class="tag" style="background:${TC[t] || '#f2b51d'}">${esc(t)}</span>`).join('')}</div>`;
+    if (m.status === 'live') return `<a class="m" href="${esc(m.url)}"><div class="img" style="background-image:url('${esc(m.img)}')"></div><div class="b">${tags}<h2>${esc(m.t)}</h2><p>${esc(m.d)}</p><span class="go">Open the model →</span></div></a>`;
+    return `<div class="m soon"><div class="img ph">${IC[m.icon] || ''}<span class="soonlbl">In the works</span></div><div class="b">${tags}<h2>${esc(m.t)}</h2><p>${esc(m.d)}</p><span class="go">Coming soon</span></div></div>`;
+  }).join('');
+}
+bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.c; draw(); } });
+draw();
+</script>
+</body></html>
