@@ -52,6 +52,21 @@ canvas{width:100%;display:block;border-radius:4px}
 .by{background:#0d1418;color:#cfe3e6;font:500 12.5px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:14px;padding:8px 28px}
 .by a{color:#fff;text-decoration:none;font-weight:700}.by a:hover{color:#ff3fa4}.by .sp{flex:1}
 @media(max-width:860px){.by span:not(.sp){display:none}.wrap{grid-template-columns:1fr;padding:12px 14px}header,.bar,.explain,.legend,.note,.by{padding-left:14px;padding-right:14px}.ctl{margin-left:0;flex-wrap:wrap}.ctl input{max-width:120px}h1{font-size:20px}.darcy{margin:12px 14px 0}}
+@media(min-width:1100px){
+body{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto auto auto auto auto auto auto 1fr;min-height:100vh}
+.by,header,.bar{grid-column:1/-1}
+header{padding:8px 28px 8px}h1{font-size:20px}.dek{font-size:12.5px}.kick{font-size:10px}
+.bar{padding:8px 28px 0}
+.explain{grid-column:1;grid-row:4;font-size:12.5px;line-height:1.45}
+.wrap{grid-column:1;grid-row:5;padding:8px 0 8px 28px;gap:12px}
+#lgN,#lgP{grid-column:1;grid-row:6;padding-right:0}
+.note{grid-column:1;grid-row:7;padding:6px 0 10px 28px}
+.darcy{grid-column:2;grid-row:4/9;grid-template-columns:1fr;margin:8px 28px 12px 16px;align-content:start;align-self:start;overflow:auto;max-height:calc(100vh - 175px);gap:8px}
+.darcy p{font-size:12.5px;margin-bottom:6px}.darcy svg{max-height:110px}
+.panel{padding:8px 10px 10px}
+.panel canvas{width:auto;max-width:100%;max-height:calc(100vh - 400px);margin:0 auto}
+.stat{padding:5px 8px}.stat b{font-size:16px}.stat span{font-size:10.5px}
+}
 </style></head><body>
 <div class="by"><a href="https://jsalcedo.ca/">Juan Salcedo</a><span>Interactive models</span><span class="sp"></span><a href="https://jsalcedo.ca/">← Back to the portfolio</a></div>
 
