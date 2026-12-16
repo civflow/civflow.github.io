@@ -179,11 +179,17 @@ function frame(now){const dt=Math.min(50,now-last)/1000;last=now;
   s.parts.forEach(p=>{if(p.age<0||!p.tr||p.tr.length<2)return;g.beginPath();p.tr.forEach(([x,y],i)=>i?g.lineTo(s.X(x),s.Y(y)):g.moveTo(s.X(x),s.Y(y)));g.lineTo(s.X(p.x),s.Y(p.y));g.strokeStyle=mode==='net'?'rgba(31,120,193,.35)':'rgba(255,255,255,.75)';g.lineWidth=2.2;g.stroke();});
   g.strokeStyle='rgba(20,60,110,.9)';g.lineWidth=1.4;
   s.parts.forEach(p=>{if(p.age<0)return;g.beginPath();g.arc(s.X(p.x),s.Y(p.y),3.2,0,7);g.fill();g.stroke();});
+  if(mode==='net')netLabels(g,s);
  });
  requestAnimationFrame(frame);}
 function drawNet(g,s){const L=(pts)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(s.X(x),s.Y(y)):g.moveTo(s.X(x),s.Y(y)));g.stroke();};
  g.strokeStyle='#1B272E';g.lineWidth=1.6;g.setLineDash([7,6]);s.net.eq.forEach(L);g.setLineDash([]);
  g.strokeStyle='#1565A8';g.lineWidth=3;s.net.lines.forEach(L);}
+function lineLabel(g,s,pts,f,text,col,flat){if(!pts||pts.length<3)return;const P=pts.map(([x,y])=>[s.X(x),s.Y(y)]);let L=0;const c=[0];for(let i=1;i<P.length;i++){L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);c.push(L);}
+ const t=L*f;let i=1;while(i<P.length-1&&c[i]<t)i++;const a=P[Math.max(0,i-3)],b=P[Math.min(P.length-1,i+3)];let ang=Math.atan2(b[1]-a[1],b[0]-a[0]);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;if(flat)ang=0;
+ g.save();g.translate(P[i][0],P[i][1]);g.rotate(ang);g.font='700 24px Inter,system-ui,sans-serif';const w=g.measureText(text).width;g.fillStyle='rgba(255,255,255,.93)';g.beginPath();g.roundRect(-w/2-8,-16,w+16,32,6);g.fill();g.strokeStyle=col;g.lineWidth=2;g.stroke();g.beginPath();g.fill();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(text,0,0.5);g.restore();}
+function netLabels(g,s){const F=s.net.lines,E=s.net.eq;lineLabel(g,s,F[0],0.5,'seepage path (flow line)','#1565A8');const W=g.canvas.width,H=g.canvas.height,tx=W*0.84,ty=H*0.9;let best=null,bd=1e9;E.forEach(l=>l.forEach(([x,y])=>{const d=Math.hypot(s.X(x)-tx,s.Y(y)-ty);if(d<bd){bd=d;best=[s.X(x),s.Y(y)];}}));
+ if(best){g.save();g.font='700 24px Inter,system-ui,sans-serif';const t='equal pressure line (dashed)',w=g.measureText(t).width,x0=Math.max(10,best[0]-w-26);g.textAlign='left';g.fillStyle='rgba(255,255,255,.93)';g.beginPath();g.roundRect(x0,best[1]-16,w+16,32,6);g.fill();g.strokeStyle='#1B272E';g.lineWidth=2;g.stroke();g.fillStyle='#1B272E';g.textBaseline='middle';g.fillText(t,x0+8,best[1]+0.5);g.fillStyle='#1B272E';g.beginPath();g.arc(best[0],best[1],5,0,7);g.fill();g.restore();}}
 // ---------- drawing helpers
 function poly(g,s,pts,fill,stroke,lw){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(s.X(x),s.Y(y)):g.moveTo(s.X(x),s.Y(y)));g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1.5;g.stroke();}}
 function txt(g,s,x,y,t,o={}){g.font=`${o.w||600} ${(o.size||15)*1.75}px Inter,sans-serif`;g.textAlign=o.a||'left';g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.9)';g.strokeText(t,s.X(x),s.Y(y));g.fillStyle=o.c||'#1B272E';g.fillText(t,s.X(x),s.Y(y));}
