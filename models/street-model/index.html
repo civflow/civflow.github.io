@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanitary street model · Juan Salcedo</title>
+<meta name="description" content="Interactive 3D street cut open: manholes, a sanitary main at a slope you can change, a house service with inspection chamber, a watermain crossing, an intersection and a lift station. By Juan Salcedo.">
+<link rel="canonical" href="https://jsalcedo.ca/models/street-model/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jsalcedo.ca/models/street-model/"><meta property="og:site_name" content="Juan Salcedo">
+<meta property="og:title" content="Sanitary street model · Juan Salcedo"><meta property="og:description" content="Interactive 3D street cut open: manholes, a sanitary main at a slope you can change, a house service with inspection chamber, a watermain crossing, an intersection and a lift station. By Juan Salcedo.">
+<meta property="og:image" content="https://jsalcedo.ca/models/street-model/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="Interactive 3D model of a sanitary sewer street, cut open: upstream and downstream manholes, the gravity main at a slope you can change, a house service with inspection chamber and tap, and a water main crossing. Preset views, draggable tags and a picture export for the field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF6,#0E1F16);--ink:light-dark(#16261C,#EEF1EA);--mute:light-dark(#56645B,#A9B7AD);--green:#1F5D3A;--teal:#19B3A6;--line:light-dark(#D9D4C7,#2C4436);--panel:light-dark(#FFFFFF,#132A1E);--chip:light-dark(#EEF3EE,#1B3727);--sign:#F4C20D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hc{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;margin:0}
+header{background:#10291C;color:#F4F1E8;padding:18px clamp(16px,3vw,32px) 16px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:4px 0 0;color:#B9C7BD;max-width:640px}
+.tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--teal);font-size:15px}
+.badge{background:var(--sign);color:#16261C;border:2px solid #16261C;padding:6px 10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;transform:rotate(2deg);font-size:14px;line-height:1.05;text-align:center}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;max-width:1440px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;height:min(78vh,760px);min-height:440px;background:linear-gradient(#18301F,#0F2217);overflow:hidden}
+:root[data-theme=dark] #stage{background:linear-gradient(#18301F,#0F2217)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #stage{background:linear-gradient(#18301F,#0F2217)}}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels,#lines{position:absolute;inset:0;pointer-events:none}
+#lines{width:100%;height:100%}
+.tg{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;background:rgba(24,34,37,.9);color:#fff;border:1px solid var(--c,#2EC4B6);border-radius:4px;padding:4px 10px;font:600 14px/1.2 Barlow,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:auto;cursor:grab;user-select:none;touch-action:none}
+.tg:active{cursor:grabbing}.tg:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tg i{font-style:normal;font-weight:700;color:#fff}
+.tg em{font-style:normal;color:var(--c,#2EC4B6);font-weight:600}
+.tg.moved::after{content:'';position:absolute;right:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#F4C20D}
+.pt{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--c,#2EC4B6);border:2px solid #fff;box-sizing:border-box;pointer-events:auto;cursor:move;touch-action:none;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pt::before{content:'';position:absolute;inset:-10px}
+.pt:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body.book .pt{width:20px;height:20px;margin:-10px 0 0 -10px;border-width:3px}
+#lockbadge{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#F4C20D;color:#16261C;font:800 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:4px 10px;border-radius:3px;display:none;pointer-events:none}
+#stage.locked #lockbadge{display:block}#stage.locked{outline:3px solid #F4C20D;outline-offset:-3px}
+#tlegend{position:absolute;right:12px;top:12px;background:rgba(24,34,37,.9);color:#fff;border-radius:4px;padding:8px 12px;font:13px/1.6 Barlow,sans-serif;pointer-events:none}
+#tlegend b{display:block;color:#2EC4B6;font-size:12px;letter-spacing:.08em}
+#tlegend span{display:flex;align-items:center;gap:7px}#tlegend span i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#story{background:rgba(16,41,28,.94);color:#F4F1E8;padding:12px 14px;border-left:4px solid #E8A33D;display:none}
+#story.on{display:block}
+#story h2{font-size:22px;color:#F4C20D;margin-bottom:4px}
+#story p{margin:0 0 6px;font-size:15px}
+#story ol{margin:6px 0 8px;padding-left:20px;font-size:14px;color:#B9C7BD}
+#story li.now{color:#fff;font-weight:600}
+#story .safe{font-size:13px;border-top:1px solid #2C4436;padding-top:6px;color:#D8E2DA}
+input[type=range]{width:100%;accent-color:#B4440E;min-height:32px}
+.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--green);color:#fff;border:2px solid #FBFAF6;font:800 14px/22px 'Barlow Condensed',sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#views{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+#readout{position:absolute;left:12px;bottom:12px;background:rgba(16,41,28,.9);color:#F4F1E8;padding:10px 14px;border-left:4px solid var(--teal)}
+#readout b{font:800 30px/1 'Barlow Condensed',sans-serif;display:block}
+#readout span{font-size:13px;color:#B9C7BD}
+#loading{position:absolute;inset:0;display:grid;place-items:center;font:700 20px 'Barlow Condensed',sans-serif;color:var(--mute)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:16px 18px 20px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:900px){aside{border-left:0;border-top:1px solid var(--line)}}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+legend{font:800 17px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:8px;padding:0}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;border-radius:4px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#views button{background:rgba(251,250,246,.92);color:#16261C;border-color:#C9C3B6}
+#views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.small{font-size:13px;color:var(--mute);margin:0}
+#stack{display:flex;flex-direction:column;border:1.5px solid var(--line)}
+.part{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 8px;border-top:1px solid var(--line);font-size:15px}
+.part:first-child{border-top:0}
+.part i{width:14px;height:14px;border-radius:2px;display:block;border:1px solid rgba(0,0,0,.25)}
+.part em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.part button{min-height:32px;padding:0 8px;font-size:13px}
+.legend{max-width:1440px;margin:0 auto;padding:22px clamp(16px,3vw,32px) 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 26px}
+.legend div{display:flex;gap:10px;align-items:flex-start}
+.legend .dot{position:static;margin:0;flex:none}
+.legend b{display:block}
+.legend p{margin:0;color:var(--mute);font-size:15px}
+.note{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 30px;color:var(--mute);font-size:13px}
+body.book header,body.book aside,body.book .legend,body.book .note,body.book #views,body.book #readout{display:none}
+body.book main{display:block;max-width:none}body.book #stage{height:100vh;min-height:0;background:linear-gradient(#18301F,#0F2217)}
+body.book .tg{font-size:31px;padding:7px 16px;border-width:2px;border-radius:6px}body.book .tg.moved::after{display:none}body.bookblk #tlegend{display:none!important}body.book #tlegend{top:24px;right:24px;font-size:20px;padding:12px 18px}body.book #tlegend b{font-size:19px}body.book #tlegend span i{width:16px;height:16px}body.book #story{display:none}
+body.bj header,body.bj aside,body.bj .legend,body.bj .note,body.bj #views,body.bj #readout,body.bj #story,body.bj #tlegend{display:none!important}
+body.bj main{display:block;max-width:none}body.bj #stage{height:100vh;min-height:0;background:linear-gradient(#18301F,#0F2217)}body.bj .tg.moved::after{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.jump{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--green);color:var(--green);font-weight:700;text-decoration:none;border-radius:4px;background:transparent}
+:root[data-theme=dark] .jump{color:#7FD3CB;border-color:#7FD3CB}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .jump{color:#7FD3CB;border-color:#7FD3CB}}
+.jump:hover{background:rgba(31,93,58,.1)}
+</style>
+</head>
+<body>
+<style>.jsby{background:#000;color:#cfe3e6;font:500 13.5px Barlow,system-ui,sans-serif;display:flex;align-items:center;gap:14px;padding:9px clamp(14px,3vw,28px);position:relative;z-index:5}
+.jsby a{color:#fff;text-decoration:none;font-weight:700}.jsby a:hover{color:#ff4fc0}.jsby a.im{font-weight:600;color:#cfe3e6;border-left:1px solid #33454d;padding-left:14px}.jsby .sp{flex:1}
+.jsdisc{max-width:1440px;margin:0 auto;padding:18px clamp(16px,3vw,32px) 28px;font-size:14px;color:var(--mute,#93a8b2);border-top:1px solid var(--line,#2C4436)}
+@media(max-width:600px){.jsby .bk{display:none}#tlegend{display:none}.tg{font-size:12px;padding:3px 7px;gap:4px}.tg em{display:none}}</style>
+<div class="jsby"><a href="https://jsalcedo.ca/">Juan Salcedo</a><a class="im" href="/models/">Interactive models</a><span class="sp"></span><a class="bk" href="/models/">&larr; All models</a></div>
+<header>
+  <div>
+    <div class="tag">Harry the Beaver · Field Guide No. 01 · Sanitary mains</div>
+    <h1>Harry's street model</h1>
+    <p>One street, cut open: manholes, the main, a house service, a water main. Pick a view, change the slope, drag the tags, save a picture.</p>
+  </div>
+  <div class="badge">Not to scale.<br>Your spec and<br>site rules govern</div>
+</header>
+<main>
+  <div id="stage">
+    <div id="loading">Loading the 3D model…</div>
+    <svg id="lines" aria-hidden="true"></svg><div id="labels"></div><div id="tlegend" aria-hidden="true"></div><div id="lockbadge">View locked · drag tags and dots, then Save picture</div>
+    <div id="views" role="group" aria-label="View options">
+      <button id="lab" aria-pressed="true">Tags</button>
+      <button id="lifts" aria-pressed="true">Ground</button>
+      <button id="lock" aria-pressed="false">Lock view</button>
+      <button id="tagreset">Reset tags</button>
+      <button id="shot">Save picture</button>
+    </div>
+    <div id="readout"><span id="rdlab">Slope of the main</span><b id="depth">–</b><span id="rimtxt"></span></div>
+  </div>
+  <aside>
+    <fieldset>
+      <legend>Street service model</legend>
+      <div class="row" id="viewsel"></div>
+      <p class="small" id="viewtxt"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Intersection model</legend>
+      <div class="row" id="viewsel2"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Lift station model</legend>
+      <div class="row" id="viewsel3"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Tags in this view</legend>
+      <div class="row" id="tagsel"></div>
+      <p class="small">Tap a tag to hide or show it in this view. Reset tags brings back the starting set.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Slope of the main</legend>
+      <div class="row" id="slopes"></div>
+      <p class="small" id="slopetxt"></p>
+    </fieldset>
+    <fieldset>
+      <legend>The service</legend>
+      <div class="row" id="svcsel"></div>
+      <p class="small" id="svctxt"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Show</legend>
+      <div class="row" id="shows"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Look closer</legend>
+      <p class="small">This street keeps the detail low. Open a part to see it built properly.</p>
+      <div class="row">
+        <a class="jump" href="manhole-builder.html">Manhole builder</a>
+        <a class="jump" href="trench-builder.html">Trench builder</a>
+      </div>
+    </fieldset>
+  </aside>
+</main>
+<section class="legend" id="legend"></section>
+<p class="note">Not to scale: a real run between manholes is about 100 m, the pipes are drawn oversize and the slope of the main is drawn ten times steeper so you can see it. Separation between water and sewer (3.0 m side by side, water above with 450 mm clear at a crossing) is the BC health authority guideline; minimum slope 0.40% for a 200 mm main is the Whitehorse table; pipe lengths of about 6 m are typical for PVC sewer pipe (check the maker's sheet); service slope 2% is a typical minimum. Your drawings, your contract spec and your municipality set the real numbers. <b>For education only. Not engineering advice. Your drawings, spec and site rules govern.</b></p>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/OrbitControls.js"></script>
+<script>
+(function(){
+const HASH = location.hash.slice(1), BOOK = HASH.startsWith('book');
+const BJ = HASH.startsWith('bookj');   // book render that copies the saved tag layout and framing
+if (BOOK) document.body.classList.add(BJ ? 'bj' : 'book');
+let locked = false, showLab = true;
+const SLOPES = [[0.1, 'Too flat'], [0.4, 'Minimum'], [1.0, 'Steeper']];
+const VIEWS = [['whole', 'Whole street'], ['main', 'The main'], ['service', 'The service'], ['crossing', 'The crossing']];
+const VIEWSX = [['xwhole', 'Whole corner'], ['xplan', 'From above'], ['xmh', 'The manhole']];
+const VIEWSL = [['lwhole', 'Whole station'], ['lwell', 'The wet well'], ['lvalve', 'The valves'], ['vel', 'Flow and slope']];
+const GV = v => ['whole', 'xwhole'].includes(v);
+const VTXT = {whole: 'Everything at once: sewage runs downhill from the house, down the service, into the main and on to the next manhole.',
+  main: 'Side on. The main falls from the upstream manhole to the downstream one. Slope is what moves the solids.',
+  service: 'From the house to the main: steady fall, an inspection chamber at the property line, and a tap in the top half of the main.',
+  crossing: 'Where the service passes the water main: water on top, sewer below, with clear space between.',
+  xwhole: 'A corner manhole: the main from up the street and a second main from the side street meet, and one pipe leaves.',
+  xplan: 'Looking straight down. Every change of direction happens inside a manhole, never in a buried bend.',
+  vel: 'The same pipe at three slopes. Too flat and solids settle. About right and the pipe cleans itself. Too steep and a thin, fast flow can leave solids behind.',
+  lsimple: 'Gravity in, pumped out, gravity again.', gravity: 'Everything runs downhill: house, service, main, manhole to manhole.',
+  lwhole: 'When the ground is too low to drain by gravity, the sewer ends in a wet well. Pumps push the sewage up a force main to a manhole where gravity takes over again.',
+  lwell: 'Inside the wet well. Floats start and stop the pumps as the level rises and falls. Two pumps, so the station keeps running when one is out.',
+  lvalve: 'Each pump has a check valve to stop backflow and an isolation valve so the pump can be taken out. Then the two lines join into one force main.',
+  xmh: 'Inside the corner manhole. Both pipes come in a little higher than the one going out, so nothing backs up.'};
+const DEF = {slope: 0.4, view: 'whole', ground: true, water: true, svc: 'ok'};
+let S = Object.assign({}, DEF);
+if (!BOOK) try { const s = JSON.parse(localStorage.getItem('hb-st') || 'null'); if (s && s.view) S = Object.assign(S, s); } catch (e) {}
+if (BOOK && HASH.includes('-')) { S.view = HASH.split('-')[1]; S.ground = GV(S.view); if (HASH.split('-')[2] === 'blocked') S.svc = 'blocked'; if (HASH.split('-')[2] === 'notags') showLab = false; if (BJ) S.slope = S.view === 'main' ? 0.4 : 1.0; }
+const save = () => { try { localStorage.setItem('hb-st', JSON.stringify(S)); } catch (e) {} };
+const LEG = [
+  ['Upstream manhole', 'Where flow from further up the street arrives. Every change of direction, grade or size gets a manhole.'],
+  ['Downstream manhole', 'The next one down the line. Its invert is lower: the difference over the distance is the slope.'],
+  ['The main', 'Gravity pipe between manholes, laid at one steady slope with no sags.'],
+  ['Sewage flow', 'Moves by gravity alone. Fast enough and it carries the solids; too slow and they settle.'],
+  ['Service', 'The pipe from one building to the main. Small pipe, steady fall, 2% minimum is typical.'],
+  ['Inspection chamber', 'A riser at the property line, capped at the surface. It gives a way in to clean and inspect.'],
+  ['Insert tee', 'One way to tap a main: a rubber sleeve with a gasket pushed into a cored hole in the top half of the main and held by a band clamp. A wye is the other common way. Use the fitting your spec approves.'],
+  ['Water main', 'Pressure pipe. Kept 3.0 m to the side of the sewer so a leak from one cannot reach the other.'],
+  ['Crossing', 'Where they must cross, water goes over sewer with 450 mm clear between them.'],
+  ['Property line', 'Where the town\'s part of the service ends and the owner\'s part begins.'],
+  ['The house', 'The building drain drops under the floor and leaves as the service. The lowest drain is where a backup shows first.'],
+  ['Hydrant', 'A reminder that the sewer is never alone. Water, gas, power and telecom share the street. Locate before you dig.'],
+  ['Pipe bell', 'The main is built from pipe lengths pushed together, bell to spigot. A joint every length, about 6 m here.'],
+  ['Benching', 'The pipe stops at the manhole wall. Inside, the concrete floor is shaped into a channel that carries the flow across to the outlet.']
+];
+const LEGX = [
+  ['Corner manhole', 'Where two mains meet. Pipes only change direction inside a manhole.'],
+  ['Main in', 'The main coming down the street.'],
+  ['Second main in', 'The main from the side street. It joins here, not with a buried tee.'],
+  ['Main out', 'One pipe leaves, carrying both flows. Its invert is the lowest in the manhole.'],
+  ['Plugged stub', 'A short pipe left for a future main, closed with a plug so nothing gets in.'],
+  ['Water main', 'Crosses above the sewer. Know where it is before any repair dig.'],
+  ['Hydrant', 'Hydrants often sit at corners. Where there is a hydrant, there is a water main close by.'],
+  ['Benching', 'Shaped channels in the floor turn each flow smoothly toward the outlet.'],
+  ['Next manhole up', 'Each street has its own run of manholes. Between two manholes the pipe is straight, at one slope.']
+];
+const LEGL = [
+  ['Gravity inlet', 'The sewer arrives here, downhill as always. This is the lowest point it can reach by gravity.'],
+  ['Wet well', 'Holds the flow until the pumps start. It is a confined space.'],
+  ['Duty and standby pumps', 'Two pumps, so one can fail or be serviced and the station keeps running.'],
+  ['Level floats', 'Floats or a sensor start and stop the pumps, and raise a high-level alarm.'],
+  ['Check valve', 'Stops the force main draining back into the well when the pump stops.'],
+  ['Isolation valve', 'Closes one line so that pump can be removed while the other keeps working.'],
+  ['Valve chamber', 'Valves are often kept in a separate chamber, out of the sewage, where they can be reached.'],
+  ['Force main', 'Pressure pipe. It can run uphill, because the pump pushes the flow.'],
+  ['Thrust block', 'Pressure pushes on every bend. Bends and fittings are restrained as detailed.'],
+  ['Control panel', 'Above ground, with alarms that reach the owner.'],
+  ['Discharge manhole', 'The force main ends here and gravity takes over again.'],
+  ['Vent', 'Lets air in and out as the level rises and falls.'],
+  ['Guide rails', 'A pump slides up the rails to the surface, so nobody goes down for it.']
+];
+const setLegend = L => { document.getElementById('legend').innerHTML = L.map((l, i) => `<div><span class="dot">${i + 1}</span><span><b>${l[0]}</b><p>${l[1]}</p></span></div>`).join(''); };
+const btns = (el, list, cur, fn) => { el.innerHTML = list.map(([v, t, on]) => `<button data-v="${v}" aria-pressed="${on === undefined ? String(v) === String(cur) : on}">${t}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
+function ui() {
+  const pickView = v => { S.view = v; S.ground = GV(v); if (locked) setLock(false); loadOff(); go(true); };
+  btns(document.getElementById('viewsel'), VIEWS, S.view, pickView);
+  btns(document.getElementById('viewsel2'), VIEWSX, S.view, pickView);
+  btns(document.getElementById('viewsel3'), VIEWSL, S.view, pickView);
+  btns(document.getElementById('svcsel'), [['ok', 'Flowing'], ['blocked', 'Blocked']], S.svc, v => { S.svc = v; go(); });
+  document.getElementById('svctxt').textContent = S.svc === 'blocked' ? 'A plug near the main. Sewage has nowhere to go, so it backs up the service toward the house. Check every service is connected and clear.' : 'Sewage leaves the house, falls down the service and drops into the top half of the main.';
+  btns(document.getElementById('slopes'), SLOPES.map(s => [s[0], s[1] + ' · ' + s[0].toFixed(1) + '%']), S.slope, v => { S.slope = +v; go(); });
+  btns(document.getElementById('shows'), [['ground', 'Ground', S.ground], ['water', 'Water main', S.water]], null, v => { S[v] = !S[v]; go(); });
+  document.getElementById('viewtxt').textContent = VTXT[S.view];
+  document.getElementById('slopetxt').textContent = S.slope < 0.4 ? 'Too flat. The flow is slow, solids settle and the pipe plugs. Harry does not approve.' : S.slope === 0.4 ? 'The minimum for a 200 mm main in the Whitehorse table. Fast enough to keep the pipe clean.' : 'More fall, faster flow. Good, as long as the depth works and the spec\'s maximum velocity is not passed.';
+  document.getElementById('lifts').setAttribute('aria-pressed', S.ground);
+}
+if (!window.THREE) { document.getElementById('loading').textContent = '3D library could not load. Refresh to try again.'; return; }
+const stage = document.getElementById('stage');
+const R = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: BOOK});
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.prepend(R.domElement);
+document.getElementById('loading').remove();
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(35, 1, 0.05, 300);
+const ctl = new THREE.OrbitControls(cam, R.domElement);
+ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 1.5; ctl.maxDistance = 60;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x5d5446, 0.65));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(8, 14, 10); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-8, 4, -3); scene.add(fill);
+function tex(base, dots, n, rmin, rmax) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < n; i++) { g.fillStyle = dots[i % dots.length]; const r = rmin + Math.random() * (rmax - rmin); g.beginPath(); g.ellipse(Math.random() * 256, Math.random() * 256, r, r * (0.6 + Math.random() * 0.5), Math.random() * 3, 0, 7); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2); return t;
+}
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: 0.9, metalness: 0}, o));
+const T = {
+  ground: new THREE.MeshStandardMaterial({map: tex('#7A6147', ['#6A533C', '#8C7257', '#5E4935'], 500, 1, 4), color: 0xdedede, roughness: 0.95, transparent: true, opacity: 0.34, depthWrite: false}),
+  road: M('#3A3F42', {transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide}), walk: M('#B9B6AD', {transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide}), lawn: M('#4E8B4A', {transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide}),
+  pvc: M('#2FA36B', {roughness: 0.45, side: THREE.DoubleSide}), svc: M('#F2F0E8', {roughness: 0.5}), water: M('#2F7FD6', {roughness: 0.45}),
+  conc: M('#C9C6BC', {side: THREE.DoubleSide}), concIn: M('#A9A69C', {side: THREE.DoubleSide}), iron: M('#2B2F31', {roughness: 0.6, metalness: 0.4}),
+  sew: M('#8A6A3A', {roughness: 0.6}), solid: M('#4A3A22'), wall: M('#E4DCC8'), roof: M('#46525A'), found: M('#9C998F'), door: M('#1F5D3A'), win: M('#9CC7E0'),
+  svcT: M('#FFFFFF', {roughness: 0.4, transparent: true, opacity: 0.6, depthWrite: false, emissive: 0x555555}), rubber: M('#1B1D1E', {roughness: 0.8}), steel: M('#B8BEC2', {roughness: 0.35, metalness: 0.7}), leaf: M('#3F7D3C'), bark: M('#6B4A2E'), path: M('#C9C6BC'), pvcT: M('#2FA36B', {roughness: 0.45, transparent: true, opacity: 0.5, depthWrite: false}),
+  bench: M('#B4B1A6'), pvcIn: M('#BFE3CF', {roughness: 0.6, side: THREE.DoubleSide}), flowT: M('#7F9BA6', {roughness: 0.25, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide}), sandS: M('#B9A27A'), fm: M('#1C6B74', {roughness: 0.45}), pump: M('#2F6F8F', {roughness: 0.4, metalness: 0.3}), valve: M('#3E6FB0', {roughness: 0.5, metalness: 0.3}), panel: M('#D9DDD8', {roughness: 0.5, metalness: 0.2}),
+  sewT: M('#8A6A3A', {roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false}), hyd: M('#C8322B', {roughness: 0.5}), plug: M('#E08A1E', {roughness: 0.6}), trim: M('#FFFFFF'),
+  top: new THREE.MeshStandardMaterial({map: tex('#3E3024', ['#2E241B', '#4D3C2C'], 300, 1, 3), roughness: 1, transparent: true, opacity: 0.5, depthWrite: false}),
+  sub: new THREE.MeshStandardMaterial({map: tex('#9A7B55', ['#86694A', '#B08F66', '#C9C2B4', '#6F5A40'], 420, 1, 4), roughness: 1, transparent: true, opacity: 0.2, depthWrite: false}),
+  till: new THREE.MeshStandardMaterial({map: tex('#6C665C', ['#5A554C', '#8A857A', '#4C4841'], 420, 1, 5), roughness: 1, transparent: true, opacity: 0.24, depthWrite: false}),
+  gravel: new THREE.MeshStandardMaterial({map: tex('#A8A294', ['#8E897C', '#C2BDB0', '#77736A'], 700, 1, 2.5), roughness: 1, transparent: true, opacity: 0.55, depthWrite: false}),
+  sand: M('#D8BE7C', {transparent: true, opacity: 0.28, depthWrite: false}), fill: M('#B49A72', {transparent: true, opacity: 0.14, depthWrite: false}),
+  yline: new THREE.LineDashedMaterial({color: '#F2C94C', dashSize: 0.6, gapSize: 0.5}),
+  line: new THREE.LineDashedMaterial({color: '#FFFFFF', dashSize: 0.35, gapSize: 0.25})
+};
+{ const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#E4DCC8'; g.fillRect(0, 0, 64, 256); g.fillStyle = '#C9BFA8'; for (let y = 0; y < 256; y += 20) g.fillRect(0, y, 64, 3);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 1.4); T.wall = new THREE.MeshStandardMaterial({map: t, roughness: 0.9}); }
+const SOFT = new Set([T.ground, T.road, T.walk, T.lawn, T.top, T.sub, T.till, T.gravel, T.sand, T.fill]);
+let G = new THREE.Group(); scene.add(G);
+let anchors = [], TAGS = [], dots = [], flowSpeed = 1, flows = [];
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const X0 = -7, X1 = 7, XS = -1.5, OD = 0.36, EX = 10;       // manhole stations, service station, drawn pipe OD, slope exaggeration
+const add = (g, m) => { const me = new THREE.Mesh(g, m); G.add(me); return me; };
+function box(w, h, d, x, y, z, m) { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return add(g, m); }
+function tube(a, b, r, m, seg = 20) {
+  const d = new THREE.Vector3().subVectors(b, a), g = new THREE.CylinderGeometry(r, r, d.length(), seg, 1, false);
+  const me = new THREE.Mesh(g, m); me.position.copy(a).addScaledVector(d, 0.5); me.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); G.add(me); return me;
+}
+function mkFlow(pts, n, v, rad) {
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + pts[i].distanceTo(pts[i - 1]));
+  const f = {pts, cum, total: cum[cum.length - 1], v, dots: []};
+  for (let i = 0; i < n; i++) { const d = add(new THREE.SphereGeometry(rad || 0.05, 8, 6), T.sew); d.userData.s = f.total * i / n; f.dots.push(d); }
+  flows.push(f);
+}
+function ground(x0, x1, z0, z1) {
+  const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  box(w, 0.3, d, cx, -0.17, cz, T.top); box(w, 2.2, d, cx, -1.42, cz, T.sub); box(w, 3.7, d, cx, -4.37, cz, T.till);
+}
+function hydrant(x, zW, yW) {
+  const z = zW - 0.9;
+  tube(V(x, yW, zW), V(x, yW, z), 0.09, T.water); tube(V(x, yW, z), V(x, 0.05, z), 0.09, T.water); add(new THREE.SphereGeometry(0.09, 12, 8), T.water).position.set(x, yW, z);
+  let g = new THREE.CylinderGeometry(0.2, 0.2, 0.06, 20); g.translate(x, 0.07, z); add(g, T.hyd);
+  g = new THREE.CylinderGeometry(0.13, 0.15, 0.62, 20); g.translate(x, 0.4, z); add(g, T.hyd);
+  g = new THREE.SphereGeometry(0.15, 16, 10); g.scale(1, 0.75, 1); g.translate(x, 0.72, z); add(g, T.hyd);
+  g = new THREE.CylinderGeometry(0.03, 0.03, 0.1, 8); g.translate(x, 0.86, z); add(g, T.iron);
+  tube(V(x - 0.23, 0.5, z), V(x + 0.23, 0.5, z), 0.06, T.hyd, 12); tube(V(x, 0.42, z), V(x, 0.42, z + 0.24), 0.08, T.hyd, 12);
+  tube(V(x, yW, zW - 0.45), V(x, 0.03, zW - 0.45), 0.03, T.iron, 8); g = new THREE.CylinderGeometry(0.1, 0.1, 0.03, 16); g.translate(x, 0.07, zW - 0.45); add(g, T.iron);
+}
+function house(x, zF) {
+  const zc = zF - 2.1;
+  box(5.3, 1.3, 4.3, x, -0.55, zc, T.found); box(5.8, 0.22, 4.8, x, -1.31, zc, T.found);
+  box(5.2, 2.8, 4.2, x, 1.5, zc, T.wall);
+  { const sh = new THREE.Shape([[-3.05, 0], [3.05, 0], [0, 1.75]].map(p => new THREE.Vector2(p[0], p[1]))); const g = new THREE.ExtrudeGeometry(sh, {depth: 4.9, bevelEnabled: false}); g.translate(x, 2.9, zF - 4.55); add(g, T.roof); }
+  box(5.24, 0.12, 4.24, x, 2.9, zc, T.trim);
+  box(1.06, 2.0, 0.06, x + 1.2, 1.1, zF + 0.03, T.trim); box(0.9, 1.9, 0.08, x + 1.2, 1.05, zF + 0.05, T.door); box(1.4, 0.12, 0.7, x + 1.2, 0.06, zF + 0.35, T.found);
+  box(1.36, 1.16, 0.06, x - 1.2, 1.7, zF + 0.03, T.trim); box(1.2, 1.0, 0.08, x - 1.2, 1.7, zF + 0.05, T.win);
+  box(0.06, 1.16, 1.36, x + 2.63, 1.7, zc, T.trim); box(0.08, 1.0, 1.2, x + 2.65, 1.7, zc, T.win);
+  box(0.5, 1.3, 0.5, x - 1.7, 4.0, zc - 0.6, T.found);
+  // window bars, door knob, porch roof on posts
+  box(0.05, 1.0, 0.1, x - 1.2, 1.7, zF + 0.06, T.trim); box(1.2, 0.05, 0.1, x - 1.2, 1.7, zF + 0.06, T.trim);
+  add(new THREE.SphereGeometry(0.05, 8, 6), T.steel).position.set(x + 1.5, 1.0, zF + 0.1);
+  box(2.0, 0.1, 1.1, x + 1.2, 2.3, zF + 0.5, T.roof); [-0.85, 0.85].forEach(k => box(0.1, 2.2, 0.1, x + 1.2 + k, 1.2, zF + 0.95, T.trim));
+  box(2.0, 0.14, 1.1, x + 1.2, 0.07, zF + 0.55, T.found);
+  // gable trim, walkway to the sidewalk, shrubs and a tree
+  box(1.0, 0.7, 0.06, x, 3.5, zF + 0.36, T.win);
+  box(1.0, 0.03, zF - (-3.6) < 0 ? 3.9 - 1.1 : 2.8, x + 1.2, 0.035, (zF + 1.1 - 3.6) / 2, T.path);
+  [[-2.1, 0.5], [-0.3, 0.5], [2.6, 0.6]].forEach(([dx, dz]) => { const g = new THREE.SphereGeometry(0.42, 12, 10); g.scale(1, 0.8, 1); g.translate(x + dx, 0.32, zF + dz); add(g, T.leaf); });
+  { const tx = x + 5.2, tz = zF + 1.2; tube(V(tx, 0, tz), V(tx, 1.6, tz), 0.12, T.bark, 10); [[0, 2.3, 0, 0.95], [0.5, 1.9, 0.3, 0.7], [-0.5, 2.0, -0.2, 0.75]].forEach(([a, b, c, rr]) => { const g = new THREE.SphereGeometry(rr, 12, 10); g.translate(tx + a, b, tz + c); add(g, T.leaf); }); }
+}
+function mhole(x, z, yi, plus) {
+  const yb = yi - 0.25, yc = -1.0, t0 = 85 * Math.PI / 180, tl = 250 * Math.PI / 180;
+  let g = new THREE.CylinderGeometry(0.78, 0.78, yc - yb, 40, 1, true, t0, tl); g.translate(x, (yc + yb) / 2, z); add(g, T.conc);
+  g = new THREE.CylinderGeometry(0.66, 0.66, yc - yb, 40, 1, true, t0, tl); g.translate(x, (yc + yb) / 2, z); add(g, T.concIn);
+  g = new THREE.CylinderGeometry(0.4, 0.78, -(yc + 0.12), 40, 1, true, t0, tl); g.translate(x, (yc - 0.12) / 2, z); add(g, T.conc);
+  g = new THREE.CylinderGeometry(0.42, 0.42, 0.12, 32); g.translate(x, -0.06, z); add(g, T.iron);
+  g = new THREE.CylinderGeometry(0.9, 0.9, 0.2, 40); g.translate(x, yb - 0.1, z); add(g, T.conc);
+  g = new THREE.CylinderGeometry(0.66, 0.66, 0.3, 40, 1, false); g.translate(x, yi - 0.15, z); add(g, T.concIn);
+  // benching: concrete floor built up to about the spring line, with a channel left for the flow
+  const R = 0.66, w = OD * 0.55, e = R - 0.006, sh = new THREE.Shape(); sh.absarc(0, 0, R, 0, Math.PI * 2, false);
+  const pts = plus === 'z' ? [[-w, -e], [w, -e], [w, e], [-w, e]] : plus ? [[-e, -w], [-w, -w], [-w, -e], [w, -e], [w, -w], [e, -w], [e, w], [w, w], [w, e], [-w, e], [-w, w], [-e, w]] : [[-e, -w], [e, -w], [e, w], [-e, w]];
+  sh.holes.push(new THREE.Path(pts.map(q => new THREE.Vector2(q[0], q[1]))));
+  g = new THREE.ExtrudeGeometry(sh, {depth: OD * 0.6, bevelEnabled: false, curveSegments: 32}); g.rotateX(-Math.PI / 2); g.translate(x, yi, z); add(g, T.bench);
+}
+function buildCorner() {
+  const r = OD / 2, yW = -1.95, zW = -3.0;
+  const pipe = (a, b) => tube(V(a[0], a[1] + r, a[2]), V(b[0], b[1] + r, b[2]), r, T.pvcT, 28);
+  const A0 = [-9.6, -3.0, 0], A1 = [-0.7, -3.4, 0], B0 = [0, -2.85, -9.6], B1 = [0, -3.35, -0.7], O0 = [0.7, -3.5, 0], O1 = [9.6, -3.95, 0];
+  const XU = -7.4, ZU = -7.4, yA = x => -3.0 - (x + 9.6) / 8.9 * 0.4, yB2 = z => -2.85 - (z + 9.6) / 8.9 * 0.5;
+  mhole(0, 0, -3.5, true); box(1.3, 0.05, OD * 0.9, 0, -3.47, 0, T.sew); box(OD * 0.9, 0.05, 1.3, 0, -3.47, 0, T.sew);
+  mhole(XU, 0, yA(XU)); box(1.3, 0.05, OD * 0.9, XU, yA(XU) + 0.03, 0, T.sew); mhole(0, ZU, yB2(ZU), 'z'); box(OD * 0.9, 0.05, 1.3, 0, yB2(ZU) + 0.03, ZU, T.sew);
+  pipe(A0, [XU - 0.7, yA(XU - 0.7), 0]); pipe([XU + 0.7, yA(XU + 0.7), 0], A1); pipe(B0, [0, yB2(ZU - 0.7), ZU - 0.7]); pipe([0, yB2(ZU + 0.7), ZU + 0.7], B1); pipe(O0, O1); pipe([0, -3.4, 0.7], [0, -3.38, 1.5]);
+  tube(V(0, -3.38 + r, 1.5), V(0, -3.38 + r, 1.64), r * 1.25, T.plug, 24);
+  const up = (p, d) => V(p[0], p[1] + (d || 0.08), p[2]);
+  mkFlow([up(A0), up(A1), V(0.2, -3.4, 0), up(O0), up(O1)], 16, 1.3, 0.055); mkFlow([up(B0), up(B1), V(0, -3.4, -0.2), up(O0, 0.12), up(O1, 0.12)], 16, 1.3, 0.055);
+  if (S.water) { tube(V(-9.6, yW, zW), V(9.6, yW, zW), 0.13, T.water); hydrant(3.2, zW, yW); }
+  const x0 = -9.6, x1 = 9.6, z0 = -9.6, z1 = 3.0;
+  if (S.ground) { ground(x0, x1, z0, z1); box(x1 - x0, 0.4, z1 + 2.2, 0, -0.24, (z1 - 2.2) / 2, T.gravel); box(4, 0.4, -2.2 - z0, 0, -0.24, (-2.2 + z0) / 2, T.gravel); }
+  box(x1 - x0, 0.04, z1 + 2.2, 0, 0, (z1 - 2.2) / 2, T.road); box(4, 0.04, -2.2 - z0, 0, 0, (-2.2 + z0) / 2, T.road);
+  [-1, 1].forEach(k => { box(7.6, 0.06, 1.4, k * 5.8, 0.03, -2.9, T.walk); box(7.6, 0.04, -3.6 - z0, k * 5.8, 0, (-3.6 + z0) / 2, T.lawn); });
+  const dash = (a, b) => { const g = new THREE.BufferGeometry().setFromPoints([V(...a), V(...b)]); const l = new THREE.Line(g, T.yline); l.computeLineDistances(); G.add(l); };
+  dash([x0, 0.05, -0.25], [-2.6, 0.05, -0.25]); dash([2.6, 0.05, -0.25], [x1, 0.05, -0.25]); dash([0, 0.05, z0], [0, 0.05, -2.9]);
+  box(1.9, 0.01, 0.3, 1.0, 0.03, -2.45, T.trim);
+  anchors = [[0.55, -1.6, 0.55], [-5, -3.2 + OD, 0], [0, -3.1 + OD, -5], [5, -3.74 + OD, 0], [0, -3.38 + r, 1.66], [-5.5, yW + 0.13, zW], [3.2, 0.5, zW - 0.76], [0.25, -3.42, 0.3], [XU + 0.55, -1.6, 0.55]].map(a => V(...a));
+  const all = [['Corner manhole', 'part', 'two mains meet here'], ['Main in', 'part', 'from up the street'], ['Second main in', 'part', 'from the side street'], ['Main out', 'part', 'lowest invert'],
+    ['Plugged stub', 'check', 'ready for a future main'], S.water ? ['Water main', 'part', 'crosses above the sewer'] : null, S.water ? ['Hydrant', 'part', 'water main is close by'] : null, ['Benching', 'check', 'channels turn the flow'], ['Next manhole up', 'part', 'straight pipe in between']];
+  const show = {xwhole: [0, 1, 2, 3, 4, 6, 8], xplan: [0, 1, 2, 3, 4, 5, 6, 8], xmh: [0, 1, 2, 3, 4, 7]}[S.view] || [];
+  SHOW = show; TAGS = all; mkTags(); tagUI(); setLegend(LEGX);
+  document.getElementById('rdlab').textContent = 'Corner manhole'; document.getElementById('depth').textContent = '2 in, 1 out'; document.getElementById('rimtxt').textContent = 'Inverts step down through the manhole';
+}
+function buildLift() {
+  const r = OD / 2, WX = -2.6, RI = 1.2, RO = 1.34, YF = -5.2, YT = -0.2, rd = 0.075;
+  const t0 = 62 * Math.PI / 180, tl = 236 * Math.PI / 180;
+  const cyl = (rt, rb, h, x, y, z, m, o) => { const g = new THREE.CylinderGeometry(rt, rb, h, 40, 1, !!o, o ? t0 : 0, o ? tl : Math.PI * 2); g.translate(x, y, z); return add(g, m); };
+  // wet well, cut open toward the viewer
+  cyl(RO, RO, YT - YF, WX, (YT + YF) / 2, 0, T.conc, true); cyl(RI, RI, YT - YF, WX, (YT + YF) / 2, 0, T.concIn, true);
+  cyl(RO + 0.15, RO + 0.15, 0.25, WX, YF - 0.125, 0, T.conc); cyl(RI, RI, 0.06, WX, YF + 0.03, 0, T.bench);
+  { const g = new THREE.RingGeometry(0.01, RO, 40, 1, t0 - Math.PI / 2, tl); g.rotateX(-Math.PI / 2); g.translate(WX, YT, 0); add(g, T.conc); }
+  box(1.0, 0.05, 0.8, WX, YT + 0.04, -0.35, T.steel);                                   // access hatch
+  const LV = -4.05; cyl(RI - 0.02, RI - 0.02, LV - YF - 0.06, WX, (LV + YF + 0.06) / 2, 0, T.sewT);
+  // gravity inlet
+  const I0 = [-7.4, -2.62, 0], I1 = [WX - RI + 0.02, -2.9, 0];
+  tube(V(I0[0], I0[1] + r, 0), V(I1[0], I1[1] + r, 0), r, T.pvcT, 28);
+  mkFlow([V(I0[0], I0[1] + 0.08, 0), V(I1[0], I1[1] + 0.08, 0), V(I1[0] + 0.35, -3.5, 0), V(I1[0] + 0.5, LV, 0)], 14, 1.3, 0.055);
+  // pumps, discharge pipes, guide rails
+  const VY = -1.25, PZ = [-0.42, 0.42];
+  PZ.forEach(pz => {
+    const px = WX + 0.1;
+    cyl(0.3, 0.3, 0.2, px, YF + 0.16, pz, T.iron); cyl(0.21, 0.21, 0.62, px, YF + 0.57, pz, T.pump); cyl(0.12, 0.21, 0.12, px, YF + 0.94, pz, T.pump);
+    tube(V(px + 0.2, YF + 0.2, pz), V(px + 0.62, YF + 0.2, pz), rd, T.fm, 16); tube(V(px + 0.62, YF + 0.2, pz), V(px + 0.62, VY, pz), rd, T.fm, 16);
+    add(new THREE.SphereGeometry(rd * 1.15, 12, 10).translate(px + 0.62, YF + 0.2, pz), T.fm); add(new THREE.SphereGeometry(rd * 1.15, 12, 10).translate(px + 0.62, VY, pz), T.fm);
+    tube(V(px + 0.62, VY, pz), V(1.75, VY, pz), rd, T.fm, 16);
+    tube(V(px + 0.36, YF + 0.3, pz), V(px + 0.36, YT - 0.05, pz), 0.02, T.steel, 8); tube(V(px + 0.46, YF + 0.3, pz), V(px + 0.46, YT - 0.05, pz), 0.02, T.steel, 8);
+    // check valve, then isolation valve, in the valve chamber
+    box(0.34, 0.26, 0.26, -0.15, VY, pz, T.valve); cyl(0.09, 0.09, 0.08, -0.15, VY + 0.17, pz, T.valve);
+    box(0.2, 0.3, 0.24, 0.75, VY, pz, T.valve); tube(V(0.75, VY + 0.15, pz), V(0.75, VY + 0.55, pz), 0.025, T.steel, 8);
+    { const g = new THREE.TorusGeometry(0.13, 0.022, 8, 20); g.rotateX(Math.PI / 2); g.translate(0.75, VY + 0.55, pz); add(g, T.hyd); }
+  });
+  // header: two lines join into one force main
+  tube(V(1.75, VY, PZ[0] - rd), V(1.75, VY, PZ[1] + rd), rd, T.fm, 16);
+  const F = [V(1.75, VY, 0), V(2.6, VY, 0), V(3.3, -1.9, 0), V(4.7, -1.9, 0), V(5.3, -1.45, 0), V(5.72, -1.45, 0)];
+  for (let i = 1; i < F.length; i++) { tube(F[i - 1], F[i], rd * 1.25, T.fm, 18); if (i < F.length - 1) add(new THREE.SphereGeometry(rd * 1.4, 12, 10).translate(F[i].x, F[i].y, F[i].z), T.fm); }
+  box(0.55, 0.5, 0.6, 3.38, -2.12, 0, T.bench);                                         // thrust block behind the bend
+  mkFlow(F, 12, 2.2, 0.04);
+  // valve chamber: three walls and a floor, front and lid left off
+  const CX0 = -0.85, CX1 = 1.45, CZ = 0.95, CY0 = -1.95, CY1 = -0.15, cw = 0.12;
+  box(CX1 - CX0, cw, CZ * 2, (CX0 + CX1) / 2, CY0, 0, T.conc); box(CX1 - CX0, CY1 - CY0, cw, (CX0 + CX1) / 2, (CY0 + CY1) / 2, -CZ, T.concIn);
+  box(cw, CY1 - CY0, CZ * 2, CX0, (CY0 + CY1) / 2, 0, T.conc); box(cw, CY1 - CY0, CZ * 2, CX1, (CY0 + CY1) / 2, 0, T.conc);
+  // floats on cables: off, on, standby on, high alarm
+  const FL = [[-4.6, -0.75, T.steel], [-3.95, -0.5, T.plug], [-3.6, -0.25, T.plug], [-3.25, 0.0, T.hyd]];
+  FL.forEach(([y, dz, m], i) => { const fx = WX - 0.62, fz = -0.55 + i * 0.12; tube(V(fx, YT - 0.02, fz), V(fx, y + 0.08, fz), 0.008, T.rubber, 6); add(new THREE.SphereGeometry(0.075, 12, 10).translate(fx, y, fz), m); });
+  // vent, control panel, discharge manhole, gravity main onward
+  tube(V(WX - 0.75, YT, -0.7), V(WX - 0.75, 0.95, -0.7), 0.05, T.steel, 12); { const g = new THREE.TorusGeometry(0.1, 0.05, 8, 14, Math.PI); g.translate(WX - 0.65, 0.95, -0.7); add(g, T.steel); }
+  box(0.08, 1.0, 0.08, 0.3, 0.5, -1.7, T.steel); box(0.7, 0.9, 0.25, 0.3, 1.25, -1.7, T.panel); box(0.5, 0.06, 0.02, 0.3, 1.5, -1.57, T.trim);
+  cyl(0.06, 0.06, 0.12, 0.3, 1.76, -1.7, T.hyd);
+  mhole(6.4, 0, -1.72); box(1.3, 0.05, OD * 0.9, 6.4, -1.69, 0, T.sew);
+  tube(V(7.1, -1.74 + r, 0), V(8.6, -1.8 + r, 0), r, T.pvcT, 28); mkFlow([V(5.75, -1.6, 0), V(7.1, -1.66, 0), V(8.6, -1.72, 0)], 5, 1.3, 0.055);
+  const x0 = -7.4, x1 = 8.6, z0 = -3.2, z1 = 1.6;
+  if (S.ground) ground(x0, x1, z0, z1);
+  box(x1 - x0, 0.04, -1.45 - z0, (x0 + x1) / 2, 0, (z0 - 1.45) / 2, T.lawn); box(3.2, 0.05, 1.3, -0.3, 0.02, -2.1, T.walk);
+  anchors = [[-5.6, -2.72 + OD, 0], [WX - 0.95, -1.9, 0.75], [WX + 0.1, YF + 0.75, 0.42], [WX - 0.62, -3.6, -0.31], [-0.15, VY + 0.13, 0.42], [0.75, VY + 0.55, 0.42], [1.45, -0.6, 0.6],
+    [4.1, -1.9 + rd, 0], [3.4, -2.1, 0.3], [0.3, 1.3, -1.57], [6.4, -1.66, 0.1], [WX - 0.6, 1.02, -0.7], [WX + 0.5, -2.2, 0.42]].map(a => V(...a));
+  const all = [['Gravity inlet', 'flow', 'the sewer arrives downhill'], ['Wet well', 'part', 'holds the flow until the pumps start'], ['Duty and standby pumps', 'part', 'two, so one can fail'],
+    ['Level floats', 'check', 'off, on, standby on, high alarm'], ['Check valve', 'check', 'stops backflow'], ['Isolation valve', 'part', 'lets one pump come out'], ['Valve chamber', 'part', 'valves out of the sewage'],
+    ['Force main', 'part', 'pumped under pressure'], ['Thrust block', 'check', 'holds the bend'], ['Control panel', 'part', 'above ground, with alarm'], ['Discharge manhole', 'part', 'back to gravity'],
+    ['Vent', 'part', 'lets the well breathe'], ['Guide rails', 'part', 'pump comes up, nobody goes down']];
+  const show = {lwhole: [0, 1, 2, 3, 6, 7, 8, 9, 10], lsimple: [0, 1, 7, 10], lwell: [0, 1, 2, 3, 12], lvalve: [4, 5, 6, 7, 8, 9]}[S.view] || [];
+  SHOW = show; TAGS = all; mkTags(); tagUI(); setLegend(LEGL);
+  document.getElementById('rdlab').textContent = 'Lift station'; document.getElementById('depth').textContent = '2 pumps'; document.getElementById('rimtxt').textContent = 'Deep in, shallow out: the pumps do the lifting';
+}
+function buildVel() {
+  // the same pipe at three slopes, front-top quarter cut away so the flow shows
+  const Rr = 1.0, L = 4.0, th = 0.11, ri = Rr - th;
+  const cases = [[-5.0, 0.4, 0.60, 'slow'], [0, 3.5, 0.40, 'ok'], [5.0, 13, 0.17, 'fast']];
+  anchors = [];
+  const ext = (sh, len) => { const g = new THREE.ExtrudeGeometry(sh, {depth: len, bevelEnabled: false, curveSegments: 40}); g.rotateY(Math.PI / 2); g.translate(-len / 2, 0, 0); return g; };
+  cases.forEach(([cx, deg, fillK, kind]) => {
+    const grp = new THREE.Group(); grp.position.set(cx, 0, 0); grp.rotation.z = -deg * Math.PI / 180; G.add(grp);
+    const put = (g, m) => { const me = new THREE.Mesh(g, m); grp.add(me); return me; };
+    // pipe wall: a ring with the quarter facing the viewer removed
+    const w = new THREE.Shape(); w.moveTo(0, -Rr); w.absarc(0, 0, Rr, -Math.PI / 2, Math.PI / 2, false); w.lineTo(0, ri); w.absarc(0, 0, ri, Math.PI / 2, -Math.PI / 2, true); w.lineTo(0, -Rr);
+    put(ext(w, L), T.pvc);
+    // water: the part of the bore below the surface
+    const ys = -ri + 2 * ri * fillK, c = Math.sqrt(ri * ri - ys * ys), a0 = Math.atan2(ys, -c), a1 = Math.atan2(ys, c), ws = new THREE.Shape();
+    ws.moveTo(0, ys); ws.lineTo(c, ys); ws.absarc(0, 0, ri - 0.004, a1, -Math.PI / 2, true); ws.lineTo(0, ys);
+    put(ext(ws, L - 0.04), T.flowT);
+    // sand bed under the pipe, tilted with it
+    put(new THREE.BoxGeometry(L, 0.22, 2.3).translate(0, -Rr - 0.11, 0), T.sandS);
+    // solids
+    const sol = (x, y, z, r) => { const g = new THREE.SphereGeometry(r, 12, 9); g.scale(1.5, 0.75, 1.1); g.translate(x, y, z); put(g, T.solid); };
+    if (kind === 'slow') for (let i = 0; i < 12; i++) sol(-L / 2 + 0.3 + i * 0.31, -ri + 0.15 + (i % 3) * 0.06, -0.06 - (i % 2) * 0.22, 0.16 + (i % 3) * 0.02);
+    if (kind === 'ok') for (let i = 0; i < 5; i++) sol(-L / 2 + 0.55 + i * 0.72, -ri + 0.28 + (i % 2) * 0.2, -0.06 - (i % 2) * 0.15, 0.1);
+    if (kind === 'fast') for (let i = 0; i < 5; i++) sol(-L / 2 + 0.45 + i * 0.36, -ri + 0.13, -0.05 - (i % 2) * 0.16, 0.15);
+    // flow arrows on the surface: longer and more of them when the flow is faster
+    const na = kind === 'slow' ? 1 : kind === 'ok' ? 2 : 3, al = kind === 'slow' ? 0.5 : kind === 'ok' ? 0.8 : 0.85, x0 = kind === 'fast' ? -1.35 : -0.9;
+    for (let i = 0; i < na; i++) { const x = x0 + i * (al + 0.5) + (kind === 'slow' ? 0.7 : 0);
+      put(new THREE.BoxGeometry(al, 0.07, 0.16).translate(x, ys + 0.06, -0.4), T.trim); const cn = new THREE.ConeGeometry(0.2, 0.36, 14); cn.rotateZ(-Math.PI / 2); cn.translate(x + al / 2 + 0.16, ys + 0.06, -0.4); put(cn, T.trim); }
+    // level line under the pipe, so the fall can be seen against it
+    const y0 = -Rr - 0.22 + Math.sin(deg * Math.PI / 180) * L / 2 - 0.02, lg = new THREE.BufferGeometry().setFromPoints([V(cx - L / 2, y0, 1.2), V(cx + L / 2 + 0.2, y0, 1.2)]);
+    const ln = new THREE.Line(lg, T.line); ln.computeLineDistances(); G.add(ln);
+    anchors.push(V(cx - 0.3, Rr - 0.02, -0.3));
+  });
+  TAGS = [['Too flat', 'warn', 'slow and deep, solids settle'], ['About right', 'part', 'solids carried along'], ['Too steep', 'warn', 'thin and fast, solids left behind']];
+  SHOW = [0, 1, 2]; mkTags(); tagUI();
+  setLegend([['Too flat', 'The flow is slow and deep. Solids settle on the invert and blockages grow.'], ['About right', 'Fast enough to carry the solids along. The pipe cleans itself.'], ['Too steep', 'A thin, fast flow. The water can outrun the solids and leave them behind.'], ['Dashed line', 'Level. The gap under the downstream end is the fall. Slopes are drawn much steeper than real.']]);
+  document.getElementById('rdlab').textContent = 'Flow and slope'; document.getElementById('depth').textContent = '3 pipes'; document.getElementById('rimtxt').textContent = 'Same pipe, three slopes. Slopes drawn steeper than real.';
+}
+function build() {
+  scene.remove(G); G.traverse(o => o.geometry && o.geometry.dispose()); G = new THREE.Group(); scene.add(G); flows = []; dots = []; G.userData.inv = null;
+  if (S.view[0] === 'x') return buildCorner();
+  if (S.view[0] === 'l') return buildLift();
+  if (S.view[0] === 'v') return buildVel();
+  setLegend(LEG); document.getElementById('rdlab').textContent = 'Slope of the main';
+  const drop = S.slope / 100 * (X1 - X0) * EX, inv0 = -3.5;
+  const inv = x => inv0 - (x - X0) / (X1 - X0) * drop, r = OD / 2;
+  const ang = Math.atan2(-drop, X1 - X0);
+  // --- the main: open along the top front so you can see the flow
+  const xa = -9.6, xb = 9.6, len = Math.hypot(xb - xa, inv(xb) - inv(xa));
+  // the pipe stops at each manhole wall; inside the manhole the flow runs in the benching channel
+  [[xa, X0 - 0.7], [X0 + 0.7, X1 - 0.7], [X1 + 0.7, xb]].forEach(([a, b]) => { const L = Math.hypot(b - a, inv(b) - inv(a)), m = (a + b) / 2;
+    const pm = add(new THREE.CylinderGeometry(r, r, L, 40, 1, true, 15 * Math.PI / 180, 240 * Math.PI / 180), T.pvc); pm.position.set(m, inv(m) + r, 0); pm.rotation.z = ang - Math.PI / 2; });
+  // sewage in the bottom of the pipe
+  const sg = new THREE.BoxGeometry(len, 0.05, r * 1.25); const sm = add(sg, T.sew); sm.position.set(0, (inv(xa) + inv(xb)) / 2 + 0.05, 0); sm.rotation.z = ang;
+  flowSpeed = S.slope < 0.4 ? 0.25 : S.slope === 0.4 ? 1 : 1.7;
+  for (let i = 0; i < 26; i++) { const d = add(new THREE.SphereGeometry(0.045, 8, 6), T.svc); d.userData.x = xa + (xb - xa) * i / 26; dots.push(d); }
+  if (S.slope < 0.4) for (let i = 0; i < 9; i++) { const x = -5 + i * 1.2 + (i % 2) * 0.3; const g = new THREE.SphereGeometry(0.11 + (i % 3) * 0.03, 10, 8); g.scale(1.6, 0.6, 1); g.translate(x, inv(x) + 0.09, 0); add(g, T.solid); }
+  G.userData.inv = inv; G.userData.xa = xa; G.userData.xb = xb;
+  // --- manholes (low detail, cut open toward the front)
+  const mh = x => {
+    const yi = inv(x), yb = yi - 0.25, yc = -1.0, t0 = 85 * Math.PI / 180, tl = 250 * Math.PI / 180;
+    let g = new THREE.CylinderGeometry(0.78, 0.78, yc - yb, 40, 1, true, t0, tl); g.translate(x, (yc + yb) / 2, 0); add(g, T.conc);
+    g = new THREE.CylinderGeometry(0.66, 0.66, yc - yb, 40, 1, true, t0, tl); g.translate(x, (yc + yb) / 2, 0); add(g, T.concIn);
+    g = new THREE.CylinderGeometry(0.4, 0.78, -(yc + 0.12), 40, 1, true, t0, tl); g.translate(x + 0.0, (yc - 0.12) / 2, 0); add(g, T.conc);
+    g = new THREE.CylinderGeometry(0.42, 0.42, 0.12, 32); g.translate(x, -0.06, 0); add(g, T.iron);
+    g = new THREE.CylinderGeometry(0.9, 0.9, 0.2, 40); g.translate(x, yb - 0.1, 0); add(g, T.conc);
+    g = new THREE.CylinderGeometry(0.66, 0.66, 0.3, 40, 1, false); g.translate(x, yi - 0.1, 0); add(g, T.concIn);
+  };
+  mhole(X0, 0, inv(X0)); mhole(X1, 0, inv(X1));
+  // --- pipe bells: one joint every pipe length (6 m)
+  [-4, 2].forEach(x => { const g = new THREE.CylinderGeometry(r * 1.3, r * 1.3, 0.34, 40, 1, true, 15 * Math.PI / 180, 240 * Math.PI / 180); const me = add(g, T.pvc); me.position.set(x, inv(x) + r, 0); me.rotation.z = ang - Math.PI / 2; });
+  // --- house and service: the building drain drops under the floor, then runs out as the service
+  const zH = -7.5, zS = zH - 1.3, yS0 = -2.45, k45 = Math.SQRT1_2, Cy = inv(XS) + r + r * k45, Cz = -r * k45, zB = Cz - 0.62, yB = Cy + 0.62;   // last leg comes into the main at 45 degrees
+  house(XS, zH);
+  const ys = z => yS0 + (z - zS) / (zB - zS) * (yB - yS0);
+  const TOP = V(XS, 0.3, zS), A = V(XS, yS0, zS), B = V(XS, yB, zB), C = V(XS, Cy, Cz);
+  tube(TOP, A, 0.1, T.svcT); tube(A, B, 0.1, T.svcT); tube(B, C, 0.1, T.svcT); [A, B].forEach(p => add(new THREE.SphereGeometry(0.1, 14, 10), T.svcT).position.copy(p));
+  tube(V(XS, 4.2, zS), V(XS, 5.0, zS), 0.05, T.svc, 10);
+  { const dir = new THREE.Vector3().subVectors(B, C).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dir);
+    const part = (g, m, t) => { const me = add(g, m); me.position.copy(C).addScaledVector(dir, t); me.quaternion.copy(q); };
+    part(new THREE.CylinderGeometry(0.2, 0.22, 0.05, 24), T.rubber, 0.0);            // gasket lip on the main
+    part(new THREE.CylinderGeometry(0.145, 0.145, 0.3, 24), T.rubber, 0.15);          // rubber sleeve
+    part(new THREE.CylinderGeometry(0.155, 0.155, 0.045, 24), T.steel, 0.24);         // band clamp
+  }
+  const zIC = -4.6; tube(V(XS, ys(zIC), zIC), V(XS, 0.0, zIC), 0.1, T.svcT);
+  { const g = new THREE.CylinderGeometry(0.17, 0.17, 0.06, 20); g.translate(XS, 0.03, zIC); add(g, T.pvc); }
+  if (S.svc === 'blocked') {
+    const yL = -0.9, P = B.clone().lerp(A, 0.06);
+    { const g = new THREE.SphereGeometry(0.105, 12, 10); g.scale(1, 1, 2.2); g.translate(P.x, P.y, P.z); add(g, T.solid); }
+    tube(P, A, 0.075, T.sew, 12); tube(A, V(XS, yL, zS), 0.075, T.sew, 12); tube(V(XS, ys(zIC), zIC), V(XS, yL, zIC), 0.075, T.sew, 12); add(new THREE.SphereGeometry(0.075, 10, 8), T.sew).position.copy(A);
+  } else mkFlow([TOP, A, B, C], 12, 1.2, 0.062);
+  // --- water main, 3.0 m to the side, above the service where they cross; a hydrant off it
+  const zW = -3.0, yW = -1.95;
+  if (S.water) { tube(V(-9.6, yW, zW), V(9.6, yW, zW), 0.13, T.water); hydrant(5, zW, yW); }
+  // --- ground in layers, road base, and the trench the main was laid in
+  const zf = 1.7, zb = -12, gx = 9.6, ym = (inv(xa) + inv(xb)) / 2;
+  if (S.ground) {
+    ground(-gx, gx, zb, zf); box(gx * 2, 0.4, zf + 2.2, 0, -0.24, (zf - 2.2) / 2, T.gravel);
+    const bg = new THREE.BoxGeometry(len, OD + 0.45, 1.2); const bm = add(bg, T.sand); bm.position.set(0, ym - 0.15 + (OD + 0.45) / 2, 0); bm.rotation.z = ang;
+    const y0 = ym + OD + 0.3, y1 = -0.45; box(gx * 2, y1 - y0, 1.2, 0, (y0 + y1) / 2, 0, T.fill);
+  }
+  box(gx * 2, 0.04, zf + 2.2, 0, 0.0, (zf - 2.2) / 2, T.road); box(gx * 2, 0.06, 1.4, 0, 0.03, -2.9, T.walk); box(gx * 2, 0.04, -3.6 - zb, 0, 0.0, (-3.6 + zb) / 2, T.lawn);
+  const zP = -4.2; { const g = new THREE.BufferGeometry().setFromPoints([V(-gx, 0.06, zP), V(gx, 0.06, zP)]); const l = new THREE.Line(g, T.line); l.computeLineDistances(); G.add(l); }
+  // --- tags
+  anchors = [[X0 + 0.3, -2.1, 0.8], [X1 - 0.3, -2.2, 0.8], [3.6, inv(3.6) + OD * 0.5, r], [0.8, inv(0.8) + 0.08, 0.02], [XS, ys(-6) + 0.1, -6], [XS, 0.06, zIC], [C.x, C.y + 0.05, C.z],
+    [-5.5, yW + 0.13, zW], [XS, (yW + ys(zW)) / 2, zW], [-6, 0.06, zP], [XS + 2.3, 1.2, zH], [5, 0.5, zW - 0.76], [2, inv(2) + r, r * 1.3], [X1 - 0.2, inv(X1) + OD * 0.6, 0.45]].map(a => V(...a));
+  const blk = S.svc === 'blocked';
+  const all = [['Upstream manhole', 'part', 'higher'], ['Downstream manhole', 'part', 'lower'], ['The main', 'part', S.slope.toFixed(1) + '% slope'],
+    ['Sewage flow', S.slope < 0.4 ? 'warn' : 'flow', S.slope < 0.4 ? 'solids settle' : 'runs by gravity'], ['Service', blk ? 'warn' : 'part', blk ? 'blocked, backs up to the house' : '2% min.'], ['Inspection chamber', 'check', 'at the property line'],
+    ['Insert tee', 'check', 'rubber gasket seals the tap'], S.water ? ['Water main', 'part', '3.0 m to the side'] : null, S.water ? ['Crossing', 'check', 'water above, 450 mm clear'] : null,
+    ['Property line', 'part', 'town side / owner side'], ['The house', 'part', 'lowest drain backs up first'], S.water ? ['Hydrant', 'part', 'other utilities share the street'] : null, ['Pipe bell', 'part', 'a joint every 6 m'], ['Benching', 'check', 'a channel, not a pipe']];
+  const show = {whole: [0, 1, 2, 4, 5, 10, 11], main: [0, 1, 2, 12, 13], gravity: [10, 4, 0, 2, 1], cleak: [7, 4], service: [4, 5, 6, 8, 9, 10], crossing: [2, 4, 6, 7, 8, 11]}[S.view] || [];
+  if (S.view === 'cleak') { all[7] = ['Water main', 'part', 'drinking water']; all[4] = ['Sewer', 'flow', 'keep it tight']; }
+  if (S.view === 'cleak') anchors[4] = V(XS, ys(-2.4) + 0.1, -2.4);
+  SHOW = show; TAGS = all;
+  mkTags(); tagUI();
+  document.getElementById('depth').textContent = S.slope.toFixed(1) + '%';
+  document.getElementById('rimtxt').textContent = S.slope < 0.4 ? 'Too flat: solids settle' : S.slope === 0.4 ? 'Minimum for a 200 mm main (Whitehorse)' : 'Faster flow, deeper downstream';
+}
+const labels = document.getElementById('labels');
+const lines = document.getElementById('lines');
+const TC = {part: '#2EC4B6', check: '#F2A93B', flow: '#C9A26B', warn: '#E2574C'};
+const TL = [['part', 'Part'], ['check', 'Check point'], ['flow', 'Sewage'], ['warn', 'Problem']];
+let OFF = {}, AOV = {}, VIS = {}, SHOW = [];
+// which tags show in this view: the view's own list, changed by what the user switched on or off
+const isOn = i => BJ && DEFJ[S.view] ? (i in DEFJ[S.view]) : (i in VIS) ? VIS[i] : SHOW.includes(i);
+function tagUI() {
+  const el = document.getElementById('tagsel'); if (!el) return;
+  el.innerHTML = TAGS.map((t, i) => t ? `<button data-i="${i}" aria-pressed="${isOn(i)}" style="min-height:34px;padding:0 10px;font-size:14px">${i + 1} ${t[0]}</button>` : '').join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; VIS[i] = !isOn(i); saveOff(); tagUI(); };
+}
+// Saved layouts: tag centres and dot positions as fractions of his stage
+const DEFJ = {main: {0: [0.15, 0.12], 1: [0.84, 0.12], 12: [0.60, 0.80], 2: [0.76, 0.905], 13: [0.885, 0.80]},
+  lsimple: {0: [0.16, 0.20], 1: [0.20, 0.86], 7: [0.62, 0.80], 10: [0.80, 0.22]},
+  gravity: {10: [0.82, 0.10], 4: [0.36, 0.90], 0: [0.13, 0.74], 2: [0.56, 0.92], 1: [0.87, 0.36]},
+  cleak: {7: [0.36, 0.09], 4: [0.70, 0.88]},
+  vel: {0: [0.18, 0.09], 1: [0.50, 0.09], 2: [0.80, 0.09]},
+  lwhole: {9: [0.377, 0.121], 1: [0.195, 0.182], 6: [0.741, 0.245], 0: [0.145, 0.573], 8: [0.545, 0.603], 10: [0.816, 0.675], 7: [0.651, 0.746], 3: [0.182, 0.804], 2: [0.512, 0.843]},
+  lwell: {0: [0.18, 0.28], 1: [0.76, 0.40], 12: [0.77, 0.52], 3: [0.75, 0.64], 2: [0.76, 0.78]},
+  lvalve: {9: [0.18, 0.08], 5: [0.18, 0.43], 6: [0.80, 0.38], 4: [0.14, 0.60], 7: [0.82, 0.58], 8: [0.80, 0.90]},
+  service: {9: [0.293, 0.186], 5: [0.630, 0.175], 4: [0.787, 0.506], 8: [0.284, 0.638], 6: [0.608, 0.824]},
+  crossing: {7: [0.480, 0.170], 4: [0.450, 0.473], 8: [0.811, 0.576], 6: [0.622, 0.880]},
+  xplan: {2: [0.716, 0.237], 5: [0.292, 0.359], 6: [0.727, 0.365], 1: [0.332, 0.597], 0: [0.655, 0.593], 8: [0.282, 0.793], 3: [0.723, 0.818], 4: [0.538, 0.923]}};
+const DEFA = {service: {9: [0.240, 0.270], 5: [0.522, 0.304], 4: [0.579, 0.563], 8: [0.496, 0.633]},
+  crossing: {7: [0.326, 0.247], 4: [0.543, 0.598], 8: [0.785, 0.420]}};
+// starting tag positions per view (fractions of the stage), used until a tag is dragged
+const DEFO = {service: {10: [0.39, 0.08], 9: [0.30, 0.19], 5: [0.70, 0.40], 4: [0.84, 0.57], 8: [0.72, 0.72], 6: [0.62, 0.93]},
+  crossing: {7: [0.36, 0.11], 4: [0.83, 0.60], 8: [0.29, 0.52], 6: [0.66, 0.82]},
+  xwhole: {8: [0.17, 0.30], 1: [0.14, 0.64], 2: [0.70, 0.14], 6: [0.84, 0.30], 0: [0.80, 0.60], 3: [0.83, 0.87], 4: [0.27, 0.84]},
+  xplan: {2: [0.78, 0.30], 6: [0.84, 0.42], 5: [0.20, 0.40], 8: [0.20, 0.93], 1: [0.24, 0.61], 0: [0.80, 0.60], 3: [0.84, 0.80], 4: [0.76, 0.93]},
+  lwhole: {9: [0.377, 0.121], 1: [0.195, 0.182], 6: [0.741, 0.245], 0: [0.145, 0.573], 8: [0.545, 0.603], 10: [0.816, 0.675], 7: [0.651, 0.746], 3: [0.182, 0.804], 2: [0.512, 0.843]},
+  lwell: {0: [0.18, 0.28], 1: [0.76, 0.40], 12: [0.77, 0.52], 3: [0.75, 0.64], 2: [0.76, 0.78]},
+  lvalve: {9: [0.18, 0.08], 5: [0.18, 0.43], 6: [0.80, 0.38], 4: [0.14, 0.60], 7: [0.82, 0.58], 8: [0.80, 0.90]},
+  main: {0: [0.18, 0.09], 1: [0.81, 0.09], 12: [0.22, 0.76], 2: [0.60, 0.76], 13: [0.76, 0.90]}};
+function loadOff() { OFF = {}; AOV = {}; VIS = {}; if (BOOK) return; try { VIS = JSON.parse(localStorage.getItem('hb-st-vis-' + S.view) || '{}'); OFF = JSON.parse(localStorage.getItem('hb-st-tags-' + S.view) || '{}'); AOV = JSON.parse(localStorage.getItem('hb-st-pts-' + S.view) || '{}'); } catch (e) {} }
+loadOff();
+const saveOff = () => { try { localStorage.setItem('hb-st-tags-' + S.view, JSON.stringify(OFF)); localStorage.setItem('hb-st-pts-' + S.view, JSON.stringify(AOV)); localStorage.setItem('hb-st-vis-' + S.view, JSON.stringify(VIS)); } catch (e) {} };
+let PEL = [];
+const ray = new THREE.Raycaster();
+function pick(cx, cy) {
+  const r = stage.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), cam);
+  // meshes only: lines (lift lines, width dimension) have a 1 m pick zone and grabbed the dot
+  const hits = ray.intersectObjects(G.children, true).filter(h => h.object.isMesh && h.object.visible && !(h.object.type || '').includes('Line'));
+  // the ground is see-through: point through it to whatever is behind, fall back to the ground itself
+  const hard = hits.filter(h => !SOFT.has(h.object.material));
+  for (const h of (hard.length ? hard : hits)) return h.point.clone();
+  return null;
+}
+const anc = i => AOV[i] ? new THREE.Vector3(...AOV[i]) : anchors[i];
+let TEL = [], SCR = [];
+const NUM = {gravity: {10: 1, 4: 2, 0: 3, 2: 4, 1: 5}, lsimple: {0: 1, 1: 2, 7: 3, 10: 4}, cleak: {7: 1, 4: 2}};
+function mkTags() {
+  labels.innerHTML = '';
+  TEL = TAGS.map((t, i) => {
+    if (!t) return null;
+    const el = document.createElement('span'); el.className = 'tg'; el.tabIndex = 0; el.style.setProperty('--c', TC[t[1]] || TC.part);
+    el.setAttribute('aria-label', `Tag ${i + 1}, ${t[0]}, ${t[2]}. Drag to move.`);
+    el.innerHTML = `<i>${(NUM[S.view] || {})[i] || i + 1}</i><span>${t[0]}</span><em>· ${t[2]}</em>`;
+    el.onpointerdown = e => {
+      e.preventDefault(); el.setPointerCapture(e.pointerId); const r = stage.getBoundingClientRect();
+      const mv = ev => { const a = SCR[i]; if (!a) return; const h = stage.clientHeight; OFF[i] = [(ev.clientX - r.left - a.x) / h, (ev.clientY - r.top - a.y) / h]; el.classList.add('moved'); };
+      const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); saveOff(); };
+      el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
+    };
+    el.onkeydown = e => { const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (!k || !SCR[i]) return; e.preventDefault(); const h = stage.clientHeight, o = OFF[i] || [(SCR[i].tx - SCR[i].x) / h, (SCR[i].ty - SCR[i].y) / h]; OFF[i] = [o[0] + k[0] * 10 / h, o[1] + k[1] * 10 / h]; el.classList.add('moved'); saveOff(); };
+    if (OFF[i]) el.classList.add('moved');
+    labels.appendChild(el); return el;
+  });
+  PEL = TAGS.map((t, i) => {
+    if (!t) return null;
+    const d = document.createElement('span'); d.className = 'pt'; d.tabIndex = 0; d.style.setProperty('--c', TC[t[1]] || TC.part);
+    d.setAttribute('aria-label', `Pointer for tag ${i + 1}, ${t[0]}. Drag onto the part.`);
+    d.onpointerdown = e => {
+      e.preventDefault(); e.stopPropagation(); d.setPointerCapture(e.pointerId);
+      const mv = ev => { const q = pick(ev.clientX, ev.clientY), a = SCR[i]; if (!q || !a) return; const w = stage.clientWidth, h = stage.clientHeight, tx = a.tx, ty = a.ty;
+        AOV[i] = q.toArray(); const p = q.clone().project(cam), nx = (p.x + 1) / 2 * w, ny = (1 - p.y) / 2 * h;
+        OFF[i] = [(tx - nx) / h, (ty - ny) / h]; TEL[i].classList.add('moved'); };
+      const up = () => { d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); saveOff(); };
+      d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up);
+    };
+    labels.appendChild(d); return d;
+  });
+  const used = new Set(TAGS.filter(Boolean).map(t => t[1]));
+  document.getElementById('tlegend').innerHTML = '<b>LEGEND</b>' + TL.filter(l => used.has(l[0])).map(l => `<span><i style="background:${TC[l[0]]}"></i>${l[1]}</span>`).join('');
+}
+function place() {
+  const tl = document.getElementById('tlegend');
+  if (!showLab) { labels.style.display = 'none'; lines.innerHTML = ''; tl.style.display = 'none'; return; }
+  labels.style.display = ''; tl.style.display = BOOK ? 'none' : '';
+  const w = stage.clientWidth, h = stage.clientHeight, gap = BOOK ? 74 : 34;
+  SCR = [];
+  const P = anchors.map((a0, i) => { const p = anc(i).clone().project(cam); return {i, x: (p.x + 1) / 2 * w, y: (1 - p.y) / 2 * h, ok: p.z < 1 && TAGS[i] && TEL[i] && isOn(i)}; }).filter(p => p.ok && p.x > 0 && p.x < w && p.y > 0 && p.y < h);
+  if (!P.length) { lines.innerHTML = ''; return; }
+  const xs = P.map(p => p.x), cxm = (Math.min(...xs) + Math.max(...xs)) / 2, pad = BOOK ? 30 : 14;
+  const Lx = Math.max(pad, Math.min(...xs) - (BOOK ? 80 : 60)), Rx = Math.min(w - pad, Math.max(...xs) + (BOOK ? 80 : 60));
+  [P.filter(p => p.x < cxm), P.filter(p => p.x >= cxm)].forEach((col, side) => {
+    col.sort((a, b) => a.y - b.y);
+    let y = BOOK ? 40 : 70; col.forEach(p => { p.ty = Math.max(p.y, y); y = p.ty + gap; });
+    const over = y - gap - (h - (BOOK ? 40 : 90)); if (over > 0) col.forEach(p => p.ty -= over);
+    for (let j = col.length - 2; j >= 0; j--) col[j].ty = Math.min(col[j].ty, col[j + 1].ty - gap);
+    col.forEach(p => { const tw = TEL[p.i].offsetWidth; p.tx = side ? Math.min(Rx + tw / 2, w - pad - tw / 2) : Math.max(Lx - tw / 2, pad + tw / 2); const g2 = BOOK ? 60 : 36;
+      if (Math.abs(p.x - p.tx) < tw / 2 + 14 && Math.abs(p.y - p.ty) < (BOOK ? 40 : 26)) { const rt = p.x + g2 + tw / 2, lt = p.x - g2 - tw / 2; p.tx = (side ? (rt + tw / 2 <= w - pad ? rt : lt) : (lt - tw / 2 >= pad ? lt : rt)); p.tx = Math.max(pad + tw / 2, Math.min(w - pad - tw / 2, p.tx)); } });
+  });
+  let svg = '';
+  P.forEach(p => {
+    const o = OFF[p.i]; if (o) { p.tx = p.x + o[0] * h; p.ty = p.y + o[1] * h; } else { const d = ((BJ ? DEFJ : DEFO)[S.view] || {})[p.i]; if (d) { const tw = TEL[p.i].offsetWidth / 2 + 8; p.tx = Math.max(tw, Math.min(w - tw, d[0] * w)); p.ty = d[1] * h; } }
+    const el = TEL[p.i], t = TAGS[p.i], c = TC[t[1]] || TC.part; el.style.left = p.tx + 'px'; el.style.top = p.ty + 'px'; el.style.display = '';
+    SCR[p.i] = p;
+    svg += `<line x1="${p.x}" y1="${p.y}" x2="${p.tx}" y2="${p.ty}" stroke="${c}" stroke-width="${BOOK ? 3.2 : 2}"/>`;
+    if (PEL[p.i]) { PEL[p.i].style.left = p.x + 'px'; PEL[p.i].style.top = p.y + 'px'; PEL[p.i].style.display = ''; }
+  });
+  TEL.forEach((el, i) => { if (el && !SCR[i]) { el.style.display = 'none'; if (PEL[i]) PEL[i].style.display = 'none'; } });
+  lines.innerHTML = svg;
+}
+// Save picture: model + leaders + tags + legend, 2x, for the PDF guide
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+async function shot() {
+  await document.fonts.ready;
+  const w = stage.clientWidth, h = stage.clientHeight, k = 2, cv = document.createElement('canvas'); cv.width = w * k; cv.height = h * k;
+  const g = cv.getContext('2d'); g.scale(k, k);
+  g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h);
+  R.render(scene, cam); g.drawImage(R.domElement, 0, 0, w, h);
+  if (showLab) {
+    SCR.forEach(p => { if (!p) return; const c = TC[TAGS[p.i][1]] || TC.part; g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.tx, p.ty); g.stroke(); g.beginPath(); g.arc(p.x, p.y, 6.5, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); });
+    SCR.forEach(p => {
+      if (!p) return; const t = TAGS[p.i], c = TC[t[1]] || TC.part, el = TEL[p.i], tw = el.offsetWidth, th = el.offsetHeight, x = p.tx - tw / 2, y = p.ty - th / 2;
+      g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 6; g.shadowOffsetY = 2; roundRect(g, x, y, tw, th, 4); g.fillStyle = 'rgba(24,34,37,.92)'; g.fill(); g.restore();
+      roundRect(g, x + 0.5, y + 0.5, tw - 1, th - 1, 4); g.strokeStyle = c; g.lineWidth = 1; g.stroke();
+      g.textBaseline = 'middle'; let cx = x + 10; const cy = p.ty + 0.5;
+      g.font = '700 14px Barlow, sans-serif'; g.fillStyle = '#fff'; g.fillText(String(p.i + 1), cx, cy); cx += g.measureText(String(p.i + 1)).width + 7;
+      g.font = '600 14px Barlow, sans-serif'; g.fillText(t[0], cx, cy); cx += g.measureText(t[0]).width + 7;
+      g.fillStyle = c; g.fillText('· ' + t[2], cx, cy);
+    });
+    const tl = document.getElementById('tlegend'), sr = stage.getBoundingClientRect(), lr = tl.getBoundingClientRect();
+    if (lr.width) { const x = lr.left - sr.left, y = lr.top - sr.top; roundRect(g, x, y, lr.width, lr.height, 4); g.fillStyle = 'rgba(24,34,37,.92)'; g.fill();
+      g.textBaseline = 'middle'; g.font = '700 12px Barlow, sans-serif'; g.fillStyle = '#2EC4B6'; g.fillText('LEGEND', x + 12, y + 18);
+      [...tl.querySelectorAll('span')].forEach((s2, j) => { const yy = y + 18 + (j + 1) * 20.8; const col = s2.querySelector('i').style.background; g.beginPath(); g.arc(x + 17, yy, 5, 0, 7); g.fillStyle = col; g.fill(); g.font = '13px Barlow, sans-serif'; g.fillStyle = '#fff'; g.fillText(s2.textContent, x + 29, yy); }); }
+  }
+  const name = `harry-street-${S.view}.png`, btn = document.getElementById('shot');
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  if (!DL) { const a = document.createElement('a'); a.download = name; a.href = URL.createObjectURL(blob); a.click(); return; }
+  try { await DL.save({filename: name, data: blob}); btn.textContent = 'Saved'; }
+  catch (e) { btn.textContent = e && e.code === 'declined' ? 'Save picture' : 'Could not save'; }
+  setTimeout(() => { btn.textContent = 'Save picture'; }, 2500);
+}
+
+function size() { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+const CAMS = {whole: [[11.3, 9.4, 21.6], [0, -1.6, -4]], main: [[0, -0.6, 21.5], [0, -2.4, 0]], service: [[4.6, 2.2, 6.6], [-1.6, -1.5, -4.2]], crossing: [[3.4, -0.6, 3.0], [-1.5, -2.5, -1.7]], xwhole: [[13, 10.5, 16], [0, -1.8, -2.6]], xplan: [[0, 27, 0.3], [0, 0, -3.2]], xmh: [[4.6, 0.6, 5.6], [0, -2.7, -0.2]], lwhole: [[7.41, 3.03, 17.52], [0.5, -2.1, 0]], lsimple: [[6.4, 1.6, 14.6], [0.5, -2.3, 0]], gravity: [[5.6, 2.0, 17.5], [0, -1.7, -1.2]], cleak: [[3.4, -0.6, 3.0], [-1.5, -2.5, -1.7]], vel: [[1.6, 2.6, 11.4], [0.1, 0.15, 0]], lwell: [[-0.4, -1.2, 11.5], [-2.0, -2.6, 0]], lvalve: [[4.6, 2.8, 8.4], [1.3, -0.8, 0]]};
+function frame() { const c = CAMS[S.view] || CAMS.whole, k = Math.max(1, 1.25 / cam.aspect); ctl.target.set(...c[1]); cam.position.set(...c[0]).sub(ctl.target).multiplyScalar(k).add(ctl.target); ctl.update(); }
+function go(reframe) { save(); ui(); build(); if (reframe && !locked) frame(); }
+new ResizeObserver(size).observe(stage);
+function setLock(v, keep) {
+  locked = v; ctl.enabled = !v; stage.classList.toggle('locked', v); const b = document.getElementById('lock'); b.setAttribute('aria-pressed', String(v)); b.textContent = v ? 'Unlock view' : 'Lock view';
+  try { if (v && !keep) localStorage.setItem('hb-st-cam', JSON.stringify({p: cam.position.toArray(), t: ctl.target.toArray(), v: S.view})); if (!v) localStorage.removeItem('hb-st-cam'); } catch (e) {}
+}
+document.getElementById('lock').onclick = () => setLock(!locked);
+document.getElementById('tagreset').onclick = () => { OFF = {}; AOV = {}; VIS = {}; saveOff(); tagUI(); TEL.forEach(el => el && el.classList.remove('moved')); };
+let DL = null;
+document.getElementById('shot').onclick = shot;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { DL = d; }).catch(() => {});
+document.getElementById('lab').onclick = e => { showLab = !showLab; e.currentTarget.setAttribute('aria-pressed', showLab); };
+document.getElementById('lifts').onclick = () => { S.ground = !S.ground; go(); };
+size(); go(true);
+if (!BOOK) try { const c = JSON.parse(localStorage.getItem('hb-st-cam') || 'null'); if (c && c.v === S.view) { cam.position.fromArray(c.p); ctl.target.fromArray(c.t); ctl.update(); setLock(true, true); } } catch (e) {}
+if (BJ) setTimeout(() => { const r = stage.getBoundingClientRect(), a = DEFA[S.view] || {}; R.render(scene, cam); Object.keys(a).forEach(i => { const q = pick(r.left + a[i][0] * r.width, r.top + a[i][1] * r.height); if (q) AOV[i] = q.toArray(); }); }, 700);
+if (BOOK) setTimeout(() => { R.render(scene, cam); const im = new Image(); im.src = R.domElement.toDataURL('image/png'); im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; R.domElement.style.visibility = 'hidden'; stage.insertBefore(im, R.domElement); }, 1200);
+let tPrev = performance.now();
+(function loop() {
+  const now = performance.now(), dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now;
+  const inv = G.userData.inv; if (inv) dots.forEach(d => { d.userData.x += dt * 1.6 * flowSpeed; if (d.userData.x > G.userData.xb) d.userData.x = G.userData.xa; d.position.set(d.userData.x, inv(d.userData.x) + 0.1, 0); });
+  flows.forEach(f => f.dots.forEach(d => { let q = d.userData.s = (d.userData.s + dt * f.v) % f.total, i = 1; while (i < f.cum.length - 1 && f.cum[i] < q) i++; d.position.lerpVectors(f.pts[i - 1], f.pts[i], (q - f.cum[i - 1]) / (f.cum[i] - f.cum[i - 1])); }));
+  ctl.update(); R.render(scene, cam); place(); requestAnimationFrame(loop);
+})();
+})();
+</script>
+<p class="jsdisc"><b>For education only. Not engineering advice. Your drawings, spec and site rules govern.</b> These models are based on field experience and research and use typical values. They do not replace project drawings, specifications, regulations or site rules. Built by Juan Salcedo for the Harry the Beaver field guides (CivFlow Studio).</p>
+</body>
+</html>

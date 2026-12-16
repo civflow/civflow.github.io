@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interactive models · Juan Salcedo</title>
-<meta name="description" content="Interactive teaching models of civil and water infrastructure by Juan Salcedo: dam foundations, shoring, and soon watermains, sanitary and storm mains with manholes.">
+<meta name="description" content="Interactive teaching models of civil and water infrastructure by Juan Salcedo: dam foundations, shoring, sanitary mains, manholes, trenches and pipe ID, with watermains and storm mains on the way.">
 <link rel="canonical" href="https://jsalcedo.ca/models/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jsalcedo.ca/models/">
 <meta property="og:site_name" content="Juan Salcedo">
 <meta property="og:title" content="Interactive models · Juan Salcedo">
-<meta property="og:description" content="Interactive teaching models of civil and water infrastructure: dam foundations, shoring, and more on the way.">
+<meta property="og:description" content="Interactive teaching models of civil and water infrastructure: dam foundations, shoring, sanitary mains, manholes and trenches.">
 <meta property="og:image" content="https://jsalcedo.ca/models/grout-curtain/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -61,14 +61,20 @@ const MODELS = [
    d:'How reservoir water seeps through fractured rock without and with a grout curtain, with a flow net view and a Darcy\'s law explainer.', status:'live'},
   {t:'Tied-back tangent pile wall', url:'/models/tangent-pile-wall/', img:'/tangent-pile-wall-720.jpg', cat:'Shoring', tags:['Shoring','Tiebacks'],
    d:'Dig the excavation and watch earth pressure, tieback forces, wall movement and bending, without and with tiebacks.', status:'live'},
+  {t:'Sanitary street model', url:'/models/street-model/', img:'/models/street-model/thumb.jpg', cat:'Pipes', tags:['Sanitary main','Manholes'],
+   d:'A street cut open: manholes, the main at a slope you can change, a house service, the watermain crossing, an intersection and a lift station.', status:'live'},
+  {t:'Precast manhole builder', url:'/models/manhole-builder/', img:'/models/manhole-builder/thumb.jpg', cat:'Pipes', tags:['Manholes'],
+   d:'Stack a precast manhole the way the crew does: base, barrels, cone or slab, grade rings and frame. Cut it open and read the depth.', status:'live'},
+  {t:'Pipe trench builder', url:'/models/trench-builder/', img:'/models/trench-builder/thumb.jpg', cat:'Pipes', tags:['Trenching','Safety'],
+   d:'Bedding, haunch, pipe zone and backfill around the pipe, with a trench box or sloped walls. Change the pipe and the depth.', status:'live'},
+  {t:'Pipe ID binder', url:'/models/pipe-id-binder/', img:'/models/pipe-id-binder/thumb.jpg', cat:'Pipes', tags:['Pipe ID'],
+   d:'Collectible pipe ID cards with a 3D viewer: tell pipes apart on site by colour, joint, print line and wall.', status:'live'},
   {t:'Watermain', cat:'Pipes', tags:['Watermain'], icon:'water',
    d:'Pressure pipe, valves, hydrants and services: how a distribution main is laid, tested and kept in service.', status:'soon'},
-  {t:'Sanitary main', cat:'Pipes', tags:['Sanitary main'], icon:'san',
-   d:'Gravity sewer on grade: pipe slope, manholes, service connections and what keeps the flow moving.', status:'soon'},
   {t:'Storm main with manholes', cat:'Pipes', tags:['Storm main'], icon:'storm',
    d:'Catch basins, manholes and the storm main: how runoff is collected and carried away in a rain event.', status:'soon'},
 ];
-const TC = {'Watermain':'#4fb6ff','Sanitary main':'#5fd38a','Storm main':'#8fe3ff','Dam foundations':'#ffb24a','Seepage':'#7fd6e0','Shoring':'#f2b51d','Tiebacks':'#ff8f6b'};
+const TC = {'Watermain':'#4fb6ff','Sanitary main':'#5fd38a','Storm main':'#8fe3ff','Dam foundations':'#ffb24a','Seepage':'#7fd6e0','Shoring':'#f2b51d','Tiebacks':'#ff8f6b','Manholes':'#c9b38a','Trenching':'#d9a066','Safety':'#ff5c5c','Pipe ID':'#19B3A6'};
 const ICON = c => `<svg viewBox="0 0 120 70" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M4 50h112"/><circle cx="34" cy="50" r="12"/><circle cx="86" cy="50" r="12"/><path d="M34 38V10M86 38V10M26 10h16M78 10h16" opacity=".7"/></svg>`;
 const IC = {water:ICON('#4fb6ff'), san:ICON('#5fd38a'), storm:ICON('#8fe3ff')};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

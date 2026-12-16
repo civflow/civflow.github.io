@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipe ID binder · Juan Salcedo</title>
+<meta name="description" content="Collectible pipe ID cards with a 3D viewer: how to tell pipe types apart on site by colour, joint, print line and wall. By Juan Salcedo.">
+<link rel="canonical" href="https://jsalcedo.ca/models/pipe-id-binder/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jsalcedo.ca/models/pipe-id-binder/"><meta property="og:site_name" content="Juan Salcedo">
+<meta property="og:title" content="Pipe ID binder · Juan Salcedo"><meta property="og:description" content="Collectible pipe ID cards with a 3D viewer: how to tell pipe types apart on site by colour, joint, print line and wall. By Juan Salcedo.">
+<meta property="og:image" content="https://jsalcedo.ca/models/pipe-id-binder/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="A digital card binder for the pipe ID cards in a heavy civil field guide on sanitary sewer mains. Pick a card to open a 3D pipe model you can turn and zoom, with buttons that jump to each identification tell: colour, wall, joint and markings. Looks like a field manual with collectible trading cards, hosted by a cartoon beaver in full safety gear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAF6,#10191E);--ink:light-dark(#16261C,#E8EEE9);--mute:light-dark(#5E6E64,#9DB0A6);
+--green:#1F5D3A;--teal:#19B3A6;--line:light-dark(#D9D4C7,#2A3A42);--panel:light-dark(#FFFFFF,#1B272E);
+--slot:light-dark(#F2EFE6,#16222A);--slotline:light-dark(#9FB3A6,#3B5260);--stage:light-dark(#E6EEE8,#0B1317);--orange:#C2410C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hc{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header{background:var(--green);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:18px;padding:22px 0 20px}
+.top img{width:74px;height:74px;flex:none;border-radius:50%;border:3px solid #fff;background:#E9F1EB}
+.top h1{font-size:clamp(32px,5vw,50px)}
+.top p{margin:4px 0 0;font-size:16px;opacity:.92;max-width:62ch}
+.by{font-family:"Barlow Condensed";font-weight:700;font-size:15px;opacity:.8;margin-top:2px}
+main{padding:22px 0 40px}
+.viewer{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--panel)}
+@media(max-width:820px){.viewer{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:var(--stage);min-height:460px}
+@media(max-width:820px){.stage{aspect-ratio:auto;height:56vh;min-height:300px}}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);background:var(--panel);padding:3px 9px;border-radius:20px;opacity:.9}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.views button{background:var(--panel);border:2px solid var(--ink);border-radius:8px;min-height:40px;padding:4px 12px;font-family:"Barlow Condensed";font-weight:700;font-size:15px;text-transform:uppercase}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.no{font-family:"Barlow Condensed";font-weight:800;font-size:15px;color:var(--green);text-transform:uppercase}
+:root[data-theme=dark] .no{color:var(--teal)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .no{color:var(--teal)}}
+.tag{display:inline-block;color:#fff;font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:14px;padding:2px 9px}
+.info h2{font-size:clamp(30px,4vw,42px)}
+.tells{display:flex;flex-direction:column;gap:6px}
+.tells button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:2px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;font-size:16px}
+.tells button b{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;color:var(--teal);font-size:15px;flex:none;width:58px}
+.tells button[aria-pressed=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.care{border-left:6px solid var(--c);padding:8px 12px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.care .hc{font-size:16px;color:var(--c)}
+.meter{display:flex;gap:4px;margin:4px 0}
+.meter i{width:34px;height:9px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--c)}
+.care p,.says p{margin:2px 0 0;font-size:15.5px}
+.says{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--green) 10%,transparent);padding:10px 12px;border-radius:8px}
+.says img{width:40px;height:40px;flex:none}
+.says .hc{font-size:14px;color:var(--green)}
+:root[data-theme=dark] .says .hc{color:var(--teal)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .says .hc{color:var(--teal)}}
+.std{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.verify{color:var(--orange);font-weight:700}
+.binder{margin-top:30px}
+.bh{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bh h3{font-size:30px}
+.bh span{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.c{aspect-ratio:1/1.42;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:0}
+.c.open{border:3px solid var(--ink);background:var(--panel);box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.c.open[aria-current=true]{outline:4px solid var(--teal);outline-offset:2px}
+.c .bar{background:var(--green);color:#fff;display:flex;justify-content:space-between;padding:4px 8px;font-family:"Barlow Condensed";font-weight:800;font-size:14px;text-transform:uppercase}
+.c .pic{flex:1;display:grid;place-items:center;background:light-dark(#EEF3EF,#22323A)}
+.c .pic svg{width:78%;height:auto}
+.c .nm{padding:6px 8px 8px;font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:17px;line-height:1.05}
+.c.lock{border:2.5px dashed var(--slotline);background:var(--slot);color:var(--mute);align-items:center;justify-content:center;gap:2px;cursor:default;text-align:center}
+.c.lock .q{font-family:"Barlow Condensed";font-weight:800;font-size:56px;line-height:.9}
+.c.lock small{font-size:13px;font-weight:700;line-height:1.25}
+.c.lock.next{border-color:#1D5FA8;color:#1D5FA8;background:transparent}
+.c.lock .hc{font-size:14px}
+.note{margin-top:26px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;max-width:90ch}
+.note b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>.jsby{background:#000;color:#cfe3e6;font:500 13.5px Barlow,system-ui,sans-serif;display:flex;align-items:center;gap:14px;padding:9px clamp(14px,3vw,28px);position:relative;z-index:5}
+.jsby a{color:#fff;text-decoration:none;font-weight:700}.jsby a:hover{color:#ff4fc0}.jsby a.im{font-weight:600;color:#cfe3e6;border-left:1px solid #33454d;padding-left:14px}.jsby .sp{flex:1}
+.jsdisc{max-width:1440px;margin:0 auto;padding:18px clamp(16px,3vw,32px) 28px;font-size:14px;color:var(--mute,#93a8b2);border-top:1px solid var(--line,#2C4436)}
+@media(max-width:600px){.jsby .bk{display:none}#tlegend{display:none}.tg{font-size:12px;padding:3px 7px;gap:4px}.tg em{display:none}}</style>
+<div class="jsby"><a href="https://jsalcedo.ca/">Juan Salcedo</a><a class="im" href="/models/">Interactive models</a><span class="sp"></span><a class="bk" href="/models/">&larr; All models</a></div>
+<header><div class="wrap top">
+<img alt="Harry the Beaver, pipelayer, in hard hat and hi-vis vest" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU1Ii8+PC9jbGlwUGF0aD48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NSIgZmlsbD0iI0U5RjFFQiIvPjxnIGNsaXAtcGF0aD0idXJsKCNjKSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIwIDYpIHNjYWxlKDAuNSkiPjxnIHRyYW5zZm9ybT0icm90YXRlKDI4IDIzNiAzMTgpIj48ZWxsaXBzZSBjeD0iMjYyIiBjeT0iMzE4IiByeD0iNTQiIHJ5PSIyNyIgZmlsbD0iIzVBM0ExRSIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMjIyIDMwNiBsNzYgMzAgTTIzMiAyOTYgbDcwIDI4IE0yMTggMzIwIGw3MCAyNiBNMjUwIDI5NCBsLTE2IDUwIE0yNzAgMjk0IGwtMTYgNTIgTTI5MCAzMDAgbC0xNCA0NCIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC43Ii8+PC9nPjxwYXRoIGQ9Ik0xMDQgMjE0IEw2MiAxNjgiIHN0cm9rZT0iIzhBNUEyRSIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTE0IDU4IDE1MCkiPjxyZWN0IHg9IjUyIiB5PSI1MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyMCIgcng9IjUiIGZpbGw9IiNDOThCNEEiIHN0cm9rZT0iIzJBMUIwRSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTMwIDQwIGg1NiBhNiA2IDAgMCAxIDYgNiB2MjAgYTYgNiAwIDAgMSAtNiA2IGgtNTYgbC0xMCAtMTAgdi0xMiB6IiBmaWxsPSIjNUI2NjcwIiBzdHJva2U9IiMyQTFCMEUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48Y2lyY2xlIGN4PSI2MCIgY3k9IjE2NCIgcj0iMTkiIGZpbGw9IiM2QjQ0MjMiIHN0cm9rZT0iIzJBMUIwRSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTEwOCAzNDQgaDQwIHYyNiBoLTUyIGExMCAxMCAwIDAgMSAwIC0yMCB6IiBmaWxsPSIjMkIyQjJCIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzIgMzQ0IGg0MCBsMTIgNiBhMTAgMTAgMCAwIDEgMCAyMCBoLTUyIHoiIGZpbGw9IiMyQjJCMkIiIHN0cm9rZT0iIzExMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iOTQiIHk9IjM2NiIgd2lkdGg9IjU2IiBoZWlnaHQ9IjgiIHJ4PSIzIiBmaWxsPSIjRDlBOTAwIi8+PHJlY3QgeD0iMTcwIiB5PSIzNjYiIHdpZHRoPSI1OCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iI0Q5QTkwMCIvPjxyZWN0IHg9IjkyIiB5PSIxNzYiIHdpZHRoPSIxMzYiIGhlaWdodD0iMTc2IiByeD0iNTYiIGZpbGw9IiM4QTVBMkUiIHN0cm9rZT0iIzJBMUIwRSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTEwMCAyMjYgcTAgLTQyIDQwIC00OCBsMjAgMjYgbDIwIC0yNiBxNDAgNiA0MCA0OCB2ODQgaC0xMjAgeiIgZmlsbD0iI0YyNkIxRCIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIxMTQiIHk9IjE5NiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjExNCIgZmlsbD0iI0Y3RTQ1QiIvPjxyZWN0IHg9IjE5MyIgeT0iMTk2IiB3aWR0aD0iMTMiIGhlaWdodD0iMTE0IiBmaWxsPSIjRjdFNDVCIi8+PHJlY3QgeD0iMTAwIiB5PSIyNzIiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTMiIGZpbGw9IiNGN0U0NUIiLz48cGF0aCBkPSJNMTYwIDIwNCB2MTA2IiBzdHJva2U9IiMyQTFCMEUiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iOTQiIHk9IjMwNiIgd2lkdGg9IjEzMiIgaGVpZ2h0PSIxOCIgcng9IjYiIGZpbGw9IiM2QjQ0MjMiIHN0cm9rZT0iIzJBMUIwRSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTUwIiB5PSIzMDQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMiIgcng9IjMiIGZpbGw9IiNEOUE5MDAiIHN0cm9rZT0iIzJBMUIwRSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIxMDQiIHk9IjMxOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjI2IiByeD0iNSIgZmlsbD0iIzdBNEUyOCIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIxMTQiIHk9IjMwMCIgd2lkdGg9IjYiIGhlaWdodD0iMjYiIHJ4PSIyIiBmaWxsPSIjNUI2NjcwIiBzdHJva2U9IiMyQTFCMEUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMTkwIiB5PSIzMTgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNCIgcng9IjUiIGZpbGw9IiM3QTRFMjgiIHN0cm9rZT0iIzJBMUIwRSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTIxNiAyMTQgTDI2MiAyMzYgTDI3MCAxOTAiIHN0cm9rZT0iIzhBNUEyRSIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMjcwIiBjeT0iMTg0IiByPSIxOSIgZmlsbD0iIzZCNDQyMyIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDMgMjIyKSByb3RhdGUoLTEyKSI+PHBhdGggZD0iTTAgNiBjLTEwIC05IC0xNCAtMTYgLTggLTIxIGM0IC0zIDcgLTEgOCAyIGMxIC0zIDQgLTUgOCAtMiBjNiA1IDIgMTIgLTggMjEgeiIgZmlsbD0iI0MyMjgzQSIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9Ii0xNSIgeT0iLTkiIHdpZHRoPSIzMCIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iI0Y0RjFFOCIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjAiIHk9Ii0xLjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI3LjUiIGZpbGw9IiMyQTFCMEUiPkRBTTwvdGV4dD48L2c+PGNpcmNsZSBjeD0iMTA4IiBjeT0iOTIiIHI9IjE3IiBmaWxsPSIjNkI0NDIzIiBzdHJva2U9IiMyQTFCMEUiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjIxMiIgY3k9IjkyIiByPSIxNyIgZmlsbD0iIzZCNDQyMyIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMTI4IiByeD0iNjQiIHJ5PSI2MCIgZmlsbD0iIzhBNUEyRSIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMTUwIiByeD0iMzYiIHJ5PSIyNyIgZmlsbD0iI0M5QTI3QSIvPjxjaXJjbGUgY3g9IjEzNiIgY3k9IjExOCIgcj0iOCIgZmlsbD0iIzFCMUIxQiIvPjxjaXJjbGUgY3g9IjE4NCIgY3k9IjExOCIgcj0iOCIgZmlsbD0iIzFCMUIxQiIvPjxjaXJjbGUgY3g9IjEzOC41IiBjeT0iMTE1LjUiIHI9IjIuNiIgZmlsbD0iI0ZGRiIvPjxjaXJjbGUgY3g9IjE4Ni41IiBjeT0iMTE1LjUiIHI9IjIuNiIgZmlsbD0iI0ZGRiIvPjxwYXRoIGQ9Ik0xMjQgMTAyIHExMiAtOCAyNCAtMiBNMTcyIDEwMCBxMTIgLTYgMjQgMiIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjE2MCIgY3k9IjEzOCIgcng9IjEyIiByeT0iOC41IiBmaWxsPSIjMUIxQjFCIi8+PHBhdGggZD0iTTE0MCAxNTIgcTIwIDE0IDQwIDAiIHN0cm9rZT0iIzJBMUIwRSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxNDgiIHk9IjE1NSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE5IiByeD0iMi41IiBmaWxsPSIjRkZGIiBzdHJva2U9IiMxQjFCMUIiIHN0cm9rZS13aWR0aD0iMi4yIi8+PHJlY3QgeD0iMTYxIiB5PSIxNTUiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxOSIgcng9IjIuNSIgZmlsbD0iI0ZGRiIgc3Ryb2tlPSIjMUIxQjFCIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxwYXRoIGQ9Ik0xMDAgOTIgYTYwIDUyIDAgMCAxIDEyMCAwIHoiIGZpbGw9IiNGNEMyMEQiIHN0cm9rZT0iIzJBMUIwRSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMTUwIiB5PSIzOCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjU0IiByeD0iOSIgZmlsbD0iI0Q5QTkwMCIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9Ijg2IiB5PSI4NiIgd2lkdGg9IjE0OCIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgZmlsbD0iI0Q5QTkwMCIgc3Ryb2tlPSIjMkExQjBFIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9nPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjVEM0EiIHN0cm9rZS13aWR0aD0iMy41Ii8+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRwa1ltSTJNV1psTUMwNFpqY3lMVFJoWW1ZdFltUTRaUzFpTkRBNE1UWTNaR1JsT0RNQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFCb0lMVGt6b0NUQ21TMzZycnVmOTdvQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRvelpEa3daV00xTXkwM05XSTNMVFEwWldFdE9URmtOUzFtWXpFME1qRTRaV0V5TkROc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vVEExSUhMcFNJVFhhbklPd0UraDNCUUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ3JTZ0h1NlphZ2twSFFseXBMazBCSGRiQzBuQ244QlBkcktxWUZrY3NlNTZrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFNQ09KYjVZYVU1WVVJWEtMWjkzck9BQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSUdBcm5hS0E2K3NCbFZEeVovRTdPN2UrWWxpeGc1Y2F5cURKTGsvNDZCL1RaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1JHd1pteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT21SaVlqWXhabVV3TFRobU56SXROR0ZpWmkxaVpEaGxMV0kwTURneE5qZGtaR1U0TXk5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pJd01EbGtPR0ZpTFRRNFlXWXRORFl3WXkwNVptUXdMVGd5WXpVMFpHUmxZamRpWVhKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0N0S0FlN3BscUNTa2RDWEtrdVRRRWQxc0xTY0tmd0U5MnNxcGdXUnl4N25xSmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2d3d3o4YTZVN0FEMzFNM0FidGR5V0x3WkRZZWx6VVpsbloxZU9kVTlSTFJXaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ3Q0OWF5QWZxa29DK3ZSVmIvUWdSTFhJYnJFTEVDVis5aS9kOGhOKyt5b2QwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFLdjB6d3RzbGJSUnF6blBnR1J6c0Z4b0V1ZVBPbVBsNUViMnpCTEhyb2pHOWRjWjljWStYNEtzelRPWEEweU84S01Hb1Z1dWJpQk94VE5BSm5DaWdPMD08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4=">
+<div><h1>Harry's pipe ID binder</h1>
+<p>Every card you earn in the guide opens here as a pipe you can turn in your hands. Tap a tell to see it on the pipe.</p>
+<div class="by">Field Guide No. 01, Sanitary mains · Harry the Beaver by CivFlow Studio</div></div>
+</div></header>
+
+<main class="wrap">
+<section class="viewer" aria-label="Pipe model viewer">
+<div class="stage" id="stage"><div class="load" id="load">Loading the pipe…</div>
+<div class="views" id="views"></div>
+<div class="hint">Drag to turn · pinch or scroll to zoom</div></div>
+<div class="info" id="info"></div>
+</section>
+
+<section class="binder">
+<div class="bh"><h3>The binder</h3><span id="count"></span></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<p class="note"><b>First build.</b> Three cards are open so you can try the viewer; the rest stay locked until their models are built. Models are simplified and not to scale. Standards marked <span class="verify">TO VERIFY</span> are still being checked.<br>
+Always verify. Always read the spec. Always follow the approved procedures. This guide is based on field experience and research. It does not replace your project drawings, specifications, regulations or site rules. Do your own due diligence, and know what you are walking into before you step on site.</p>
+</main>
+
+<script src="../lib/three.min.js"></script>
+<script src="../lib/OrbitControls.js"></script>
+<script>
+{
+const FACE = document.querySelector('header img').src;
+const CARDS = [
+ {no:'01',ch:'01',name:'PVC sewer pipe',tag:'Common',tagc:'#19B3A6',col:'#2FA36B',open:true,
+  joint:'bell',wall:.09,rough:.45,print:'SEWER PIPE  ·  SDR 35  ·  ASTM D3034  ·  SAMPLE PRINT LINE',
+  tells:[{k:'Colour',t:'Smooth plastic, usually green',v:'whole'},{k:'Joint',t:'Gasketed bell on every length',v:'joint'},{k:'Print',t:'Size, SDR and standard printed along the barrel',v:'print'},{k:'Wall',t:'Thin, even plastic wall',v:'end'}],
+  care:1,careT:'Light and easy to handle. Cut square, bevel the spigot, keep the gasket clean.',
+  says:'Read the print line before you lay it. It tells you what you are holding.',
+  std:'ASTM D3034 / CSA B182.2'},
+ {no:'02',ch:'02',name:'Vitrified clay',tag:'Vintage',tagc:'#19B3A6',col:'#9C5A2E',open:true,
+  joint:'bellclay',wall:.13,rough:.22,
+  tells:[{k:'Colour',t:'Brown and glazed, hard as a plate',v:'whole'},{k:'Joint',t:'Short lengths, bell and spigot',v:'joint'},{k:'Wall',t:'Thick, brittle fired wall',v:'end'}],
+  care:2,careT:'Brittle. It cracks if dropped or point loaded. Bed it evenly and expect old joints to leak.',
+  says:'Found clay in an old trench? Treat every joint as suspect until the camera says otherwise.',
+  std:'ASTM C700'},
+ {no:'03',ch:'03',name:'Concrete pipe',open:false},
+ {no:'04',ch:'04',name:'Asbestos cement',tag:'Handle with care',tagc:'#C2410C',col:'#C9C7C0',open:true,
+  joint:'coupling',wall:.1,rough:.85,mcol:'#A6A49C',
+  tells:[{k:'Colour',t:'Grey, smooth to chalky',v:'whole'},{k:'Joint',t:'Plain ends joined by a sleeve coupling',v:'joint'},{k:'Wall',t:'Dense grey wall, no lining',v:'end'}],
+  care:3,careT:'Hands off. Do not cut, break or grind it. Stop, report it and follow the site asbestos procedure. Only trained, authorized workers handle it.',
+  careSrc:'WorkSafeBC OHS Regulation Part 6 (asbestos); Yukon OHS Regulations asbestos provisions',
+  says:'If it might be AC, it is AC until someone qualified says it is not. Site rules come first.',
+  std:'ASTM C428 (historic)'},
+ ...['05','06','07','08','09','10','11'].map(n=>({no:n,ch:n,open:false})),
+ {no:'12',next:true}
+];
+const CARE=['','Low','Medium','High'], CAREC=['','#19B3A6','#B7791F','#C2410C'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function icon(c){
+ return `<svg viewBox="0 0 130 100" aria-hidden="true"><rect x="10" y="20" width="78" height="60" fill="${c.col}" stroke="#16261C" stroke-width="2.5"/><rect x="10" y="24" width="78" height="8" fill="#fff" opacity=".18"/><ellipse cx="88" cy="50" rx="26" ry="30" fill="${c.col}" stroke="#16261C" stroke-width="2.5"/><ellipse cx="88" cy="50" rx="${26-c.wall*90}" ry="${30-c.wall*90}" fill="#fff" stroke="#16261C" stroke-width="2"/></svg>`;
+}
+const grid=document.getElementById('grid'), info=document.getElementById('info'), views=document.getElementById('views');
+let cur=null;
+
+function drawGrid(){
+ grid.innerHTML=CARDS.map(c=>{
+  if(c.next) return `<div class="c lock next"><div class="hc">Card No. 12</div><div class="q">?</div><small>Waiting in Field Guide No. 02, Water mains</small></div>`;
+  if(!c.open) return `<div class="c lock"><div class="hc">Pipe ID No. ${c.no}</div><div class="q">?</div><small>Earn it in<br>Chapter ${c.ch}</small></div>`;
+  return `<button class="c open" data-no="${c.no}" aria-current="${cur===c}" aria-label="Open card ${c.no}, ${esc(c.name)}"><div class="bar"><span>Pipe ID</span><span>No. ${c.no}</span></div><div class="pic">${icon(c)}</div><div class="nm">${esc(c.name)}</div></button>`;
+ }).join('');
+ const n=CARDS.filter(c=>c.open).length;
+ document.getElementById('count').textContent=`${n} of 11 cards open in this build`;
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('button[data-no]');if(b){select(CARDS.find(c=>c.no===b.dataset.no));document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+
+function drawInfo(c){
+ const lv=[1,2,3].map(i=>`<i class="${i<=c.care?'on':''}"></i>`).join('');
+ info.innerHTML=`<div class="cardhead"><span class="no">Pipe ID No. ${c.no} · Earned in Chapter ${c.ch}</span><span class="tag" style="background:${c.tagc}">${esc(c.tag)}</span></div>
+ <h2>${esc(c.name)}</h2>
+ <div class="tells">${c.tells.map((t,i)=>`<button data-i="${i}" aria-pressed="false"><b>${esc(t.k)}</b><span>${esc(t.t)}</span></button>`).join('')}</div>
+ <div class="care" style="--c:${CAREC[c.care]}"><div class="hc">Careful level: ${CARE[c.care]}</div><div class="meter">${lv}</div><p>${esc(c.careT)}</p>${c.careSrc?`<p style="font-size:14px">Source: ${esc(c.careSrc)} <span class="verify">TO VERIFY</span>. Site rules come first.</p>`:''}</div>
+ <div class="says"><img alt="" src="${FACE}"><div><div class="hc">Harry says</div><p>${esc(c.says)}</p></div></div>
+ <div class="std">Standard: ${esc(c.std)} <span class="verify">TO VERIFY</span></div>`;
+}
+info.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(cur.tells[+b.dataset.i].v)});
+
+const VIEWS={whole:'Whole',joint:'Joint',end:'End',print:'Print'};
+function drawViews(c){
+ const vs=['whole','joint','end'].concat(c.print?['print']:[]);
+ views.innerHTML=vs.map(v=>`<button data-v="${v}" aria-pressed="false">${VIEWS[v]}</button>`).join('');
+}
+views.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)go(b.dataset.v)});
+
+/* ---------- 3D ---------- */
+const stage=document.getElementById('stage');
+let R3=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function init3d(){
+ if(!window.THREE){document.getElementById('load').textContent='The 3D viewer could not load here. The card details still work.';return}
+ document.getElementById('load').remove();
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.outputEncoding=THREE.sRGBEncoding;
+ stage.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(35,1,.1,100);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x8a8070,.45));
+ const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(4,8,6);sun.intensity=.7;scene.add(sun);
+ const fill=new THREE.DirectionalLight(0xffffff,.35);fill.position.set(-6,2,-4);scene.add(fill);
+ const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ ctl.enableDamping=true;ctl.minDistance=2.2;ctl.maxDistance=16;ctl.enablePan=false;
+ const group=new THREE.Group();scene.add(group);
+ R3={renderer,scene,cam,ctl,group,anim:null};
+ const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const ro=new ResizeObserver(size);ro.observe(stage);size();
+ (function loop(t){requestAnimationFrame(loop);
+  if(R3.anim){const a=R3.anim,k=Math.min(1,(t-a.t0)/a.d),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+   cam.position.lerpVectors(a.p0,a.p1,e);ctl.target.lerpVectors(a.q0,a.q1,e);if(k>=1)R3.anim=null}
+  ctl.update();renderer.render(scene,cam)})(0);
+}
+
+function printTex(c){
+ const cv=document.createElement('canvas');cv.width=1024;cv.height=2048;const g=cv.getContext('2d');
+ g.fillStyle=c.mcol||c.col;g.fillRect(0,0,1024,2048);
+ g.save();g.translate(60,1024);g.rotate(-Math.PI/2);g.fillStyle='#F5F5EE';g.font='bold 60px Barlow, Arial, sans-serif';g.textAlign='center';g.fillText(c.print,0,0);g.restore();
+ const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;
+}
+function lathe(pts,mat){const g=new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),96);g.computeVertexNormals();return new THREE.Mesh(g,mat)}
+
+function buildPipe(c){
+ const {group}=R3;while(group.children.length){const m=group.children.pop();m.geometry.dispose()}
+ const col=new THREE.Color(c.col);col.convertSRGBToLinear();
+ const mat=new THREE.MeshStandardMaterial({color:c.mcol||c.col,roughness:c.rough,metalness:0,side:THREE.DoubleSide});
+ mat.color.convertSRGBToLinear();
+ const gasket=new THREE.MeshStandardMaterial({color:0x151515,roughness:.7});
+ const R=1,t=c.wall*2.2,L=6,y0=-L/2,y1=L/2;
+ /* barrel: open cylinder outside (textured when printed) + inner wall + spigot end face */
+ const bm=c.print?new THREE.MeshStandardMaterial({map:printTex(c),roughness:c.rough}):mat;
+ const outer=new THREE.Mesh(new THREE.CylinderGeometry(R,R,L,96,1,true),bm);group.add(outer);
+ group.add(lathe([[R-t,y1],[R-t,y0+.04],[R-.02,y0],[R,y0+.02]],mat)); /* inner + bevelled spigot face */
+ if(c.joint==='bell'||c.joint==='bellclay'){
+  const Rb=R+t+.06,B=c.joint==='bell'?1.5:1.1,tb=c.joint==='bellclay'?t*1.3:t;
+  group.add(lathe([[R-t,y1],[R,y1],[Rb+tb,y1+.35],[Rb+tb,y1+B],[Rb,y1+B],[Rb,y1+.35],[R-t,y1]],mat));
+  if(c.joint==='bell'){const g=new THREE.Mesh(new THREE.TorusGeometry(Rb-.03,.07,16,96),gasket);g.rotation.x=Math.PI/2;g.position.y=y1+B-.35;group.add(g)}
+ }
+ if(c.joint==='coupling'){
+  const Rc=R+.04,tc=.22,Lc=1.8,yc=y1-.6;
+  group.add(lathe([[Rc,yc],[Rc+tc,yc+.12],[Rc+tc,yc+Lc-.12],[Rc,yc+Lc],[Rc,yc]],new THREE.MeshStandardMaterial({color:0x8E8C85,roughness:.9,side:THREE.DoubleSide})));
+  [yc+.3,yc+Lc-.3].forEach(y=>{const g=new THREE.Mesh(new THREE.TorusGeometry(R+.03,.05,12,96),gasket);g.rotation.x=Math.PI/2;g.position.y=y;group.add(g)});
+ }
+ group.rotation.z=-Math.PI/2; /* pipe along x: spigot at -x, joint at +x */
+ group.rotation.x=.0;
+}
+
+const CAM={whole:[[2.5,5,12.5],[.7,0,0]],joint:[[6.4,2.6,4.2],[3.4,0,0]],end:[[-7.6,.6,.9],[-3,0,0]],print:[[0,-.4,5.4],[0,-.3,0]]};
+function go(v,instant){
+ views.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ info.querySelectorAll('.tells button').forEach((b,i)=>b.setAttribute('aria-pressed',cur.tells[i].v===v));
+ if(!R3)return;
+ const [p,q]=CAM[v],Q=new THREE.Vector3(...q),f=v==='whole'?Math.max(1,1.6/R3.cam.aspect):1,P=new THREE.Vector3(...p).sub(Q).multiplyScalar(f).add(Q);
+ if(instant||reduce){R3.cam.position.copy(P);R3.ctl.target.copy(Q);R3.anim=null;return}
+ R3.anim={p0:R3.cam.position.clone(),p1:P,q0:R3.ctl.target.clone(),q1:Q,t0:performance.now(),d:900};
+}
+
+function select(c){
+ cur=c;drawGrid();drawInfo(c);drawViews(c);
+ if(R3)buildPipe(c);
+ go('whole',true);
+ try{history.replaceState(null,'','#card-'+c.no)}catch(e){}
+}
+
+drawGrid();
+init3d();
+const h=(location.hash.match(/^#card-(\d\d)$/)||[])[1];
+select(CARDS.find(c=>c.open&&c.no===h)||CARDS[0]);
+addEventListener('hashchange',()=>{const n=(location.hash.match(/^#card-(\d\d)$/)||[])[1];const c=CARDS.find(x=>x.open&&x.no===n);if(c&&c!==cur)select(c)});
+}
+</script>
+<p class="jsdisc"><b>For education only. Not engineering advice. Your drawings, spec and site rules govern.</b> These models are based on field experience and research and use typical values. They do not replace project drawings, specifications, regulations or site rules. Built by Juan Salcedo for the Harry the Beaver field guides (CivFlow Studio).</p>
+</body>
+</html>
