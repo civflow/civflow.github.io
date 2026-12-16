@@ -193,6 +193,12 @@ body:not(.go) #joy{visibility:hidden}
 .sec h2{margin:0}
 .cols3 section,.pkg,.stats div{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 24px -14px rgba(0,0,0,.7)}
 /* projects */
+.pfbar{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.pfbar label{color:var(--mut);font-size:14px}
+.pfbar select{flex:1;max-width:280px;min-height:40px;padding:6px 34px 6px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font:600 15px/1.2 "Source Sans 3",sans-serif;background:#132430 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9bcc6' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;-webkit-appearance:none;cursor:pointer}
+.pfbar select:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.pfbar #pcount{color:var(--mut);font-size:13px;white-space:nowrap}
+.pt[hidden]{display:none}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#132430;padding:0;text-align:left}
 .pt img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.8);transition:filter .3s,transform .5s}
@@ -314,7 +320,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 <section class="sec" id="projects" hidden>
   <div class="sh" style="--c:#ffb24a"><span class="ib"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M6 14l4-5 3 3 2-2 3 4M8 21V17M16 21v-4"/></svg></span><h2 tabindex="-1">Projects</h2></div>
   <p class="lede">Field, design and modelling across Yukon, BC and Ecuador. The board in the yard cycles through my site photos.</p>
-  <div id="plist"><div class="pgrid" id="pgrid"></div></div>
+  <div id="plist"><div class="pfbar"><label for="pfilter">Show</label><select id="pfilter"><option value="">All projects</option></select><span id="pcount"></span></div><div class="pgrid" id="pgrid"></div></div>
   <div id="pdet" class="pd" hidden></div>
 </section>
 
@@ -430,7 +436,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
   const TC = {Utilities:'#ff3fa4',Watermain:'#4fb6ff','Sanitary main':'#5fd38a'};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const g = document.getElementById('pgrid'), det = document.getElementById('pdet'), list = document.getElementById('plist');
-  g.innerHTML = P.map((p, i) => `<button class="pt" data-i="${i}">${p.img2 ? `<img src="${IMG}${esc(p.img2)}" alt="${esc(p.alt)}" loading="lazy">` : `<span class="ico">${esc(p.t.split(' ').map(w => w[0]).slice(0, 2).join(''))}</span>`}<span class="tg">${(p.tg || []).slice(0, 2).map(t => `<span class="tag" style="background:${TC[t] || '#f2b51d'}">${esc(t)}</span>`).join('')}</span><span class="cap">${esc(p.ct || p.t)}</span></button>`).join('');
+  // order: cards with photos first, models mixed in after every 2 field photos; cards without photos last
+  const ph = P.map((p, i) => i).filter(i => P[i].img2), noph = P.map((p, i) => i).filter(i => !P[i].img2);
+  const vis = ph.filter(i => P[i].g === 'digital'), fld = ph.filter(i => P[i].g !== 'digital'), ord = [];
+  while (fld.length || vis.length) { ord.push(...fld.splice(0, ord.length ? 2 : 1)); if (vis.length) ord.push(vis.shift()); }
+  ord.push(...noph);
+  const CAT = {field:'Field & construction', digital:'Models & digital tools', design:'Design & modelling', gis:'GIS & research'};
+  const sel = document.getElementById('pfilter'), cnt = document.getElementById('pcount');
+  sel.insertAdjacentHTML('beforeend', Object.keys(CAT).filter(k => P.some(p => p.g === k)).map(k => `<option value="${k}">${CAT[k]} (${P.filter(p => p.g === k).length})</option>`).join(''));
+  const show = () => { let n = 0; g.querySelectorAll('.pt').forEach(b => { const h = !!sel.value && P[+b.dataset.i].g !== sel.value; b.hidden = h; if (!h) n++; }); cnt.textContent = n + (n === 1 ? ' project' : ' projects'); };
+  sel.addEventListener('change', show);
+  g.innerHTML = ord.map(i => [P[i], i]).map(([p, i]) => `<button class="pt" data-i="${i}">${p.img2 ? `<img src="${IMG}${esc(p.img2)}" alt="${esc(p.alt)}" loading="lazy">` : `<span class="ico">${esc(p.t.split(' ').map(w => w[0]).slice(0, 2).join(''))}</span>`}<span class="tg">${(p.tg || []).slice(0, 2).map(t => `<span class="tag" style="background:${TC[t] || '#f2b51d'}">${esc(t)}</span>`).join('')}</span><span class="cap">${esc(p.ct || p.t)}</span></button>`).join('');
+  show();
   g.addEventListener('click', e => {
     const b = e.target.closest('.pt'); if (!b) return; const p = P[+b.dataset.i], c = p.cs || {};
     const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
