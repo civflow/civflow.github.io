@@ -309,6 +309,40 @@
   }
  },
  {
+  "t": "Grout curtain seepage model",
+  "g": "digital",
+  "img": "grout-curtain.jpg",
+  "img2": "grout-curtain-720.jpg",
+  "alt": "Seepage model: water parcels diving under a grout curtain through fractured rock",
+  "tg": [
+   "Live models",
+   "Dam foundations"
+  ],
+  "fx": [
+   "Interactive model",
+   "Dam foundations",
+   "2026"
+  ],
+  "d": "An animated side-by-side model of how reservoir water seeps through fractured rock under a temporary rock plug and a spillway control structure, without and with a grout curtain.",
+  "role": "Concept and build",
+  "res": "Shows in one glance why a grout curtain matters: less seepage and lower uplift under the slab.",
+  "k": [
+   "Seepage",
+   "Grout curtain",
+   "Uplift",
+   "Dam safety",
+   "Interactive models"
+  ],
+  "cs": {
+   "s": "A 2D steady-state seepage model along a spillway centreline, simplified from a real project geometry. Two cases: the temporary rock plug that keeps the reservoir out of the excavation, and the finished control structure.",
+   "r": "Set up the geometry, rock and curtain permeabilities, and turned the results into an animation: moving dots for water, a colour ramp for pressure, and readouts of seepage compared with no curtain.",
+   "c": "Keeping it honest (illustrative, not a design calculation) while making it clear enough for people outside engineering.",
+   "o": "A shareable teaching page for crews, clients and anyone curious about dam foundations."
+  },
+  "url": "/models/grout-curtain/",
+  "btn": "Open the model"
+ },
+ {
   "t": "Field Knowledge Library",
   "tg": [
    "Field notes",
