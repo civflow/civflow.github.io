@@ -419,7 +419,21 @@ jb.addEventListener('pointermove', e => { if (joy) jxy(e); });
 const jend = () => { joy = null; jk.style.transform = ''; };
 jb.addEventListener('pointerup', jend); jb.addEventListener('pointercancel', jend);
 let zoom = MOB ? 1.25 : 1;
-addEventListener('wheel', e => { if (e.target === cv) zoom = cl(zoom * (1 + Math.sign(e.deltaY) * .08), .55, 1.7); }, { passive: true });
+addEventListener('wheel', e => { if (e.target === cv) { e.preventDefault(); zoom = cl(zoom * (1 + cl(e.deltaY, -120, 120) / 120 * .1), .45, 1.9); } }, { passive: false });
+// drag the view: hold the mouse (or one finger on the scene) and move to orbit; double-click resets
+let oy = 0, op = 0, drag = null;
+const ptrs = new Map(); let pinch = 0;
+cv.addEventListener('pointerdown', e => { if (e.button > 0) return; cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY }; cv.classList.add('drag'); });
+cv.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom = cl(zoom * pinch / d, .45, 1.9); pinch = d; return; }
+  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+  oy -= dx * .006; op = cl(op + dy * .004, -.45, .7);
+});
+const pend = e => { ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) { drag = null; cv.classList.remove('drag'); } };
+cv.addEventListener('pointerup', pend); cv.addEventListener('pointercancel', pend);
+cv.addEventListener('dblclick', () => { oy = 0; op = 0; zoom = MOB ? 1.25 : 1; });
+const DFX = new THREE.Vector2(), DRX = new THREE.Vector2();
 
 function start() { if (started) return; started = true; document.body.classList.add('go'); dockToBar(); }
 function dockToBar() { if (innerWidth <= 760) return; const d = $('#dock'); d.classList.add('inbar'); $('header').insertBefore(d, $('#nav')); }
@@ -527,7 +541,8 @@ function frame() {
   const mag = Math.min(1, Math.hypot(ix, iy));
   let turn = 0, want = 0, da = 0;
   if (mag > .1) {
-    const wx = -FX.x * iy + RX.x * ix, wz = -FX.y * iy + RX.y * ix;
+    const co = Math.cos(oy), so = Math.sin(oy); DFX.set(FX.x * co + FX.y * so, -FX.x * so + FX.y * co); DRX.set(DFX.y, -DFX.x);
+    const wx = -DFX.x * iy + DRX.x * ix, wz = -DFX.y * iy + DRX.y * ix;
     want = Math.atan2(-wz, wx); da = Math.atan2(Math.sin(want - car.a), Math.cos(want - car.a));
     turn = cl(da * 2.2, -1, 1) * 2.9 * (.5 + .5 * Math.min(1, Math.abs(car.v) / 8));
     car.a += turn * dt;
@@ -591,7 +606,12 @@ function frame() {
   const sm = RM ? 1 : 1 - Math.exp(-dt * (sys ? 1.4 : 3.2));
   cpos.lerp(tmp, sm); if (sys) tmp.set(40, 14, 32); else if (started) tmp.set(tx, 1.5, tz); else tmp.set(60, 22, 10); ctgt.lerp(tmp, sm);
   if (innerWidth > 900 && panelEl.classList.contains('on')) { cam.setViewOffset(innerWidth, innerHeight, Math.min(220, innerWidth * .14), 0, innerWidth, innerHeight); } else cam.clearViewOffset();
-  cam.position.copy(cpos); cam.lookAt(ctgt);
+  // user orbit + zoom on top of the scripted camera
+  tmp.subVectors(cpos, ctgt); const zk = started && !sys ? 1 : zoom;
+  const r0 = tmp.length() * zk, el = cl(Math.asin(tmp.y / tmp.length()) + op, .08, 1.35), az = Math.atan2(tmp.x, tmp.z) + oy;
+  cam.position.set(ctgt.x + Math.sin(az) * Math.cos(el) * r0, ctgt.y + Math.sin(el) * r0, ctgt.z + Math.cos(az) * Math.cos(el) * r0);
+  if (cam.position.y < H(cam.position.x, cam.position.z) + 2) cam.position.y = H(cam.position.x, cam.position.z) + 2;
+  cam.lookAt(ctgt);
   resMat.uniforms.cp.value.copy(cam.position);
   R.render(S, cam);
   requestAnimationFrame(frame);
