@@ -249,7 +249,7 @@ function drawOverview(c,t){const cv=document.getElementById('cvo'),x=cv.getConte
  x.fillStyle='rgba(205,187,159,.45)';x.beginPath();c.lin_top.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));[...c.lin_bot].reverse().forEach(p=>x.lineTo(X(p[0]),Y(p[1])));x.fill();
  const dash=(pts,col,d,lab,li)=>{x.strokeStyle=col;x.setLineDash(d);x.lineWidth=1.5;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.stroke();x.setLineDash([]);if(lab){x.fillStyle=col;x.font='11px Segoe UI,Arial';x.fillText(lab,X(pts[li][0])+4,Y(pts[li][1])-6);}};
  dash(c.og,'#8a7a62',[6,4],'Original ground (prior to construction)',4);dash(c.rock,'#5b6770',[10,3,2,3],'Inferred top of rock (prior)',1);
- dash(c.lin_top,'#a08660',[4,4],'',0);dash(c.lin_bot,'#a08660',[4,4],'',0);
+ dash(c.lin_top,'#a08660',[4,4],'',0);dash(c.lin_bot,'#a08660',[4,4],'',0);tagt(x,X(98.4),Y(565.9),'Fractured rock band (inferred lineament, weaker rock)','#8a6a3a');
  // piles
  c.walls.forEach(w=>{for(let st=w.s0;st<=w.s1+1e-6;st+=0.5){const px=X(st),pw=Math.max(2,X(st+0.324)-X(st));const ex=dig<w.top;
    x.fillStyle='#8a4b2a';x.fillRect(px-pw/2,Y(w.top),pw,Y(w.toe)-Y(w.top));x.fillStyle='rgba(255,190,140,.35)';x.fillRect(px-pw/2,Y(w.top),Math.max(1,pw/3),Y(w.toe)-Y(w.top));}
