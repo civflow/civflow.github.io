@@ -436,8 +436,9 @@ const OYMAX = 1.05, OPMIN = -.22, OPMAX = .6, PMAX = 70;
 const homeBtn = $('#homeview');
 function viewMoved() { return Math.abs(oy) > .02 || Math.abs(op) > .02 || Math.hypot(px, pz) > 1 || Math.abs(zoom - ZDEF) > .03; }
 function syncHome() { homeBtn.classList.toggle('on', viewMoved() && !homing); }
-function homeView() { homing = true; syncHome(); }
-homeBtn.addEventListener('click', homeView);
+let zH = ZDEF;
+function homeView(z) { zH = typeof z === 'number' ? z * ZDEF : ZDEF; homing = true; syncHome(); }
+homeBtn.addEventListener('click', () => homeView());
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
   cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
@@ -467,7 +468,7 @@ const pend = e => {
 };
 cv.addEventListener('pointerup', pend); cv.addEventListener('pointercancel', pend);
 cv.addEventListener('pointermove', e => { if (drag) return; ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const on = ray.ray.intersectPlane(gp, hit) && PADS.some(q => Math.hypot(q.x - hit.x, q.z - hit.z) < 9); cv.classList.toggle('pt', !!on); });
-cv.addEventListener('dblclick', homeView);
+cv.addEventListener('dblclick', () => homeView());
 const DFX = new THREE.Vector2(), DRX = new THREE.Vector2();
 
 function start() { if (started) return; started = true; document.body.classList.add('go'); dockToBar(); }
@@ -480,12 +481,13 @@ function openPanel(id, fromNav) {
   for (const b of document.querySelectorAll('#nav button')) b.setAttribute('aria-current', b.dataset.go === id ? 'true' : 'false');
   if (fromNav) panelEl.querySelector('.sec:not([hidden]) h2')?.focus({ preventScroll: true });
 }
-function closePanel() { document.body.classList.remove('pon'); if (active === 'systems' && gateCmd === true) {} panelEl.classList.remove('on'); active = null; for (const b of document.querySelectorAll('#nav button')) b.setAttribute('aria-current', 'false'); }
+function closePanel() { if (zH !== ZDEF && typeof homeView === 'function') homeView(); document.body.classList.remove('pon'); if (active === 'systems' && gateCmd === true) {} panelEl.classList.remove('on'); active = null; for (const b of document.querySelectorAll('#nav button')) b.setAttribute('aria-current', 'false'); }
 $('#pclose').addEventListener('click', closePanel);
 let lastPad = null;
 function goTo(id) {
   const p = PADS.find(q => q.id === id); if (!p) return; start();
   const [x, z] = at(p.x, p.z, 10, -3); car.x = x; car.z = z; car.v = 0; car.a = Math.atan2(-(p.z - z), p.x - x); lastPad = id; openPanel(id, true);
+  homeView(.72); // back to the preset angle, closer in on that stop
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); goTo(b.dataset.go); } });
 // ---------- controls dock ----------
@@ -641,7 +643,7 @@ function frame() {
   const sm = RM ? 1 : 1 - Math.exp(-dt * (sys ? 1.4 : 3.2));
   cpos.lerp(tmp, sm); if (sys) tmp.set(40, 14, 32); else if (started) tmp.set(tx, 1.5, tz); else tmp.set(60, 22, 10); ctgt.lerp(tmp, sm);
   if (innerWidth > 900 && panelEl.classList.contains('on')) { cam.setViewOffset(innerWidth, innerHeight, Math.min(220, innerWidth * .14), 0, innerWidth, innerHeight); } else cam.clearViewOffset();
-  if (homing) { const h = 1 - Math.exp(-dt * 4); oy = lerp(oy, 0, h); op = lerp(op, 0, h); px = lerp(px, 0, h); pz = lerp(pz, 0, h); zoom = lerp(zoom, ZDEF, h); if (!viewMoved()) { oy = op = px = pz = 0; zoom = ZDEF; homing = false; syncHome(); } }
+  if (homing) { const h = 1 - Math.exp(-dt * 4); oy = lerp(oy, 0, h); op = lerp(op, 0, h); px = lerp(px, 0, h); pz = lerp(pz, 0, h); zoom = lerp(zoom, zH, h); if (Math.abs(oy) + Math.abs(op) < .01 && Math.hypot(px, pz) < .3 && Math.abs(zoom - zH) < .01) { oy = op = px = pz = 0; zoom = zH; homing = false; syncHome(); } }
   // user orbit + zoom + pan on top of the scripted camera
   ctgt.x += px; ctgt.z += pz; cpos.x += px; cpos.z += pz;
   tmp.subVectors(cpos, ctgt); const zk = started && !sys ? 1 : zoom;
