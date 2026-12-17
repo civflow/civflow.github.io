@@ -1,6 +1,6 @@
 // Juan Salcedo · 3D site yard. Build: see 3d/README.md
 import * as THREE from 'three';
-import { tire, excavator, dumptruck, loader, skidsteer, pickup, atv, tubeBeaver, swimBeaver, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank } from './props.js';
+import { tire, excavator, dumptruck, loader, skidsteer, pickup, atv, tubeBeaver, swimBeaver, trailer, billboard, container, pipes, survey, easel, hardhat, mast, lightTowerG, jersey, fuelTank, valveYard } from './props.js';
 
 const $ = s => document.querySelector(s);
 const MOB = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
@@ -51,7 +51,7 @@ const cv = $('#gl');
 let R;
 function noGL(lost) { // 3D can't run: keep the page usable and say why
   document.documentElement.classList.add('nogl'); const n = $('#glnote'); if (n) { n.hidden = false; if (lost) n.querySelector('b').textContent = 'The 3D view stopped.'; }
-  for (const b of document.querySelectorAll('[data-go],#startbtn')) b.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); location.href = 'classic/' + (b.dataset.go ? '#' + b.dataset.go : ''); }, true);
+  for (const b of document.querySelectorAll('[data-go],#startbtn')) b.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); location.href = b.dataset.go === 'models' ? 'models/' : 'classic/' + (b.dataset.go ? '#' + b.dataset.go : ''); }, true);
 }
 for (const o of [{ antialias: !MOB, powerPreference: 'high-performance' }, { antialias: false }, { antialias: false, powerPreference: 'low-power', precision: 'mediump' }]) {
   try { R = new THREE.WebGLRenderer({ canvas: cv, ...o }); break; } catch (e) { console.warn('WebGL attempt failed', e); }
@@ -334,6 +334,7 @@ const PADS = [
   { id: 'training', name: 'Training', sub: 'Crew tailgate talk', f: 32, r: -34, c: '#ff8a4a' },
   { id: 'consulting', name: 'Consulting', sub: 'Site rep services', f: 32, r: 12, c: '#4fe3b0' },
   { id: 'contact', name: 'Contact', sub: 'Radio mast', f: -38, r: 54, c: '#ff5fa8' },
+  { id: 'models', name: 'Models', sub: 'Valve & hydrant yard', f: 32, r: 54, c: '#ff7ad0' },
 ];
 for (const p of PADS) [p.x, p.z] = at(YARD.x, YARD.z, p.f, p.r);
 const ringTex = glowTex('rgba(255,255,255,1)');
@@ -367,6 +368,7 @@ for (const p of PADS) {
       const [hx, hz] = at(p.x, p.z, -14, 6); place(hardhat(), hx, hz, 0); col(hx, hz, 3);
       break;
     }
+    case 'models': { const [vx, vz] = at(p.x, p.z, -11, 0); g = place(valveYard(), vx, vz); g.scale.setScalar(1.35); col(vx, vz, 7.5); } break;
     case 'contact': g = place(mast(), bx, bz); col(bx, bz, 2.5); p.mast = g; break;
   }
 }
@@ -382,7 +384,7 @@ lightTower(...at(YARD.x, YARD.z, -22, -42)); lightTower(...at(YARD.x, YARD.z, 14
 for (let a = -1; a <= 1; a += .075) { const x = YARD.x - Math.sin(a) * (YARD.rx + 4), z = YARD.z + Math.cos(a) * (YARD.rz + 3); if (z > -10) jersey(S, x, z, -a + Math.PI / 2 * 0); }
 
 { const pm = lam(0x7a7264, { flatShading: true });
-  for (const [f, r, sc] of [[-62, -88, 1.2], [-58, -78, .8], [48, 52, 1.1], [16, 84, 1.3], [52, -70, .9], [-64, 86, 1]]) { const [x, z] = at(YARD.x, YARD.z, f, r); const m = new THREE.Mesh(new THREE.ConeGeometry(6 * sc, 4.5 * sc, 9), pm); m.position.set(x, 2.2 * sc, z); m.rotation.y = x; S.add(m); col(x, z, 5.5 * sc); }
+  for (const [f, r, sc] of [[-62, -88, 1.2], [-58, -78, .8], [16, 84, 1.3], [52, -70, .9], [-64, 86, 1]]) { const [x, z] = at(YARD.x, YARD.z, f, r); const m = new THREE.Mesh(new THREE.ConeGeometry(6 * sc, 4.5 * sc, 9), pm); m.position.set(x, 2.2 * sc, z); m.rotation.y = x; S.add(m); col(x, z, 5.5 * sc); }
 }
 // ---------- the truck ----------
 const [sx0, sz0] = at(YARD.x, YARD.z, 18, -10); const car = { x: sx0, z: sz0, a: 2.4, v: 0, st: 0, pitch: 0, roll: 0 };
@@ -478,10 +480,10 @@ const panelEl = $('#panel');
 function openPanel(id, fromNav) {
   for (const s of document.querySelectorAll('.sec')) s.hidden = s.id !== id;
   panelEl.classList.add('on'); document.body.classList.add('pon'); active = id; if (id !== 'systems' && gateCmd === false) gateCmd = null; panelEl.scrollTop = 0;
-  for (const b of document.querySelectorAll('#nav button')) b.setAttribute('aria-current', b.dataset.go === id ? 'true' : 'false');
+  for (const b of document.querySelectorAll('#nav [data-go]')) b.setAttribute('aria-current', b.dataset.go === id ? 'true' : 'false');
   if (fromNav) panelEl.querySelector('.sec:not([hidden]) h2')?.focus({ preventScroll: true });
 }
-function closePanel() { if (zH !== ZDEF && typeof homeView === 'function') homeView(); document.body.classList.remove('pon'); if (active === 'systems' && gateCmd === true) {} panelEl.classList.remove('on'); active = null; for (const b of document.querySelectorAll('#nav button')) b.setAttribute('aria-current', 'false'); }
+function closePanel() { if (zH !== ZDEF && typeof homeView === 'function') homeView(); document.body.classList.remove('pon'); if (active === 'systems' && gateCmd === true) {} panelEl.classList.remove('on'); active = null; for (const b of document.querySelectorAll('#nav [data-go]')) b.setAttribute('aria-current', 'false'); }
 $('#pclose').addEventListener('click', closePanel);
 let lastPad = null;
 function goTo(id) {
@@ -658,3 +660,15 @@ function frame() {
 document.fonts?.ready.then(() => { for (const p of PADS) { S.remove(p.lab); const [lx, lz] = at(p.x, p.z, 9.5, 2); p.lab = label(p.name, p.sub, lx, lz, 17, p.c); } });
 document.documentElement.classList.add('ready');
 requestAnimationFrame(frame);
+
+// Interactive models list, read from the models gallery so new models show up here automatically
+(async () => {
+  const el = $('#mgrid'); if (!el) return;
+  const base = new URL(document.querySelector('.navlink[data-go=models]')?.getAttribute('href') || 'models/', location.href);
+  try {
+    const t = await (await fetch(base.href)).text(), m = t.match(/const MODELS = (\[[\s\S]*?\n\]);/);
+    const L = Function('return ' + m[1])().filter(x => x.status === 'live');
+    const root = new URL('/', base), esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    el.innerHTML = L.map(x => `<a class="mc" href="${esc(new URL(x.url, root).href)}"><i style="background-image:url('${esc(new URL(x.img, root).href)}')"></i><b>${esc(x.t)}</b><small>${esc((x.tags || []).join(' · '))}</small></a>`).join('');
+  } catch (e) { el.innerHTML = ''; }
+})();

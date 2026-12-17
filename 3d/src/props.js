@@ -332,3 +332,30 @@ export function swimBeaver() { // swimming hard-hat beaver: low body, head up, p
   g.userData.anim = (t, k) => { tl.rotation.z = Math.sin(t * 7 + k) * .35; paws[0].position.x = .45 + Math.sin(t * 8 + k) * .15; paws[1].position.x = .45 - Math.sin(t * 8 + k) * .15; h.rotation.z = Math.sin(t * 3 + k) * .08; };
   return g;
 }
+export function valveYard() { // stored fire hydrants and gate valves on pallets and timbers (Interactive models stop)
+  const g = new THREE.Group(), vb = lam(0x1d3f7a), hy = lam(0xd8342a, { emissive: 0x200000 });
+  const pallet = (x, z) => { for (const dz of [-1, 0, 1]) bx(2.6, .12, .3, PM.wood, x, .3, z + dz * .9, g); for (const dx of [-1.1, 0, 1.1]) bx(.25, .24, 2.4, PM.woodD, x + dx, .12, z, g); };
+  const hydrant = (x, z, r) => {
+    const h = new THREE.Group(); h.position.set(x, .36, z); h.rotation.y = r; g.add(h);
+    cy(.42, .42, .12, PM.black, 0, .06, 0, h, 16);
+    cy(.3, .3, 1.35, hy, 0, .8, 0, h, 16); cy(.36, .36, .1, hy, 0, .25, 0, h, 16); cy(.36, .36, .1, hy, 0, 1.42, 0, h, 16);
+    cy(.2, .34, .32, hy, 0, 1.62, 0, h, 16); cy(.07, .07, .16, PM.chrome, 0, 1.84, 0, h, 6);
+    const pump = cy(.17, .17, .32, PM.chrome, 0, 1.0, .38, h, 12); pump.rotation.x = Math.PI / 2;
+    for (const s of [-1, 1]) { const n = cy(.11, .11, .26, PM.chrome, s * .36, 1.12, 0, h, 10); n.rotation.z = Math.PI / 2; }
+  };
+  pallet(-3.2, -1.4); hydrant(-3.8, -1.9, .3); hydrant(-2.6, -.9, -.4); hydrant(-3.9, -.7, 1.2);
+  pallet(-3.2, 2.2); hydrant(-3.6, 1.8, 2); hydrant(-2.6, 2.7, .8);
+  // gate valves on timbers
+  for (const z of [-2.2, 2.2]) rb(.4, .35, 6, PM.woodD, 1.4 + (z > 0 ? 3 : 0), .18, 0, g, .05).rotation.y = Math.PI / 2;
+  for (const z of [-2.2, 2.2]) rb(6.4, .35, .4, PM.woodD, 2.9, .18, z * .55, g, .05);
+  const valve = (x, z, s = 1) => {
+    const v = new THREE.Group(); v.position.set(x, .36, z); v.scale.setScalar(s); g.add(v);
+    rb(1.0, .9, .8, vb, 0, .55, 0, v, .18);
+    for (const d of [-1, 1]) { const f = cy(.55, .55, .14, vb, d * .56, .55, 0, v, 18); f.rotation.z = Math.PI / 2; const b = cy(.36, .36, .16, PM.black, d * .58, .55, 0, v, 14); b.rotation.z = Math.PI / 2; }
+    rb(.6, .5, .55, vb, 0, 1.2, 0, v, .12); cy(.07, .07, .5, PM.steel, 0, 1.6, 0, v, 8); rb(.2, .14, .2, PM.chrome, 0, 1.86, 0, v, .02);
+  };
+  valve(.6, -1.2, 1.1); valve(2.4, -1.2, .9); valve(4.1, -1.2, .8); valve(1.3, 1.2, 1); valve(3.3, 1.2, .75); valve(5, 1.2, .7);
+  bx(3.6, .9, .1, signTex('VALVE YARD', '#2a0610', '#ff8ac8'), 1.5, 3.4, -3.4, g);
+  for (const x of [-.1, 3.1]) bx(.12, 3.1, .12, PM.steel, x, 1.55, -3.45, g);
+  return g;
+}
