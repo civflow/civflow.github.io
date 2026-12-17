@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precast manhole builder · Juan Salcedo</title>
+<meta name="description" content="Stack a precast sanitary manhole section by section: base, barrels, cone or slab, grade rings and frame. Cut it open, change sizes and read the depth. By Juan Salcedo.">
+<link rel="canonical" href="https://jsalcedo.ca/models/manhole-builder/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jsalcedo.ca/models/manhole-builder/"><meta property="og:site_name" content="Juan Salcedo">
+<meta property="og:title" content="Precast manhole builder · Juan Salcedo"><meta property="og:description" content="Stack a precast sanitary manhole section by section: base, barrels, cone or slab, grade rings and frame. Cut it open, change sizes and read the depth. By Juan Salcedo.">
+<meta property="og:image" content="https://jsalcedo.ca/models/manhole-builder/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="An interactive 3D precast concrete sanitary manhole that you build section by section: pick the inside diameter, stack 1, 2, 3 and 4 ft barrels, choose an eccentric cone, concentric cone or flat top, add grade rings, then rotate it and cut it open. A live stack list shows each part's height and the depth from rim to invert. Field-guide styling in green and paper tones, like a pocket field manual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF6,#0E1F16);--ink:light-dark(#16261C,#EEF1EA);--mute:light-dark(#56645B,#A9B7AD);--green:#1F5D3A;--teal:#19B3A6;--line:light-dark(#D9D4C7,#2C4436);--panel:light-dark(#FFFFFF,#132A1E);--chip:light-dark(#EEF3EE,#1B3727);--sign:#F4C20D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hc{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;margin:0}
+header{background:#10291C;color:#F4F1E8;padding:18px clamp(16px,3vw,32px) 16px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:4px 0 0;color:#B9C7BD;max-width:640px}
+.tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--teal);font-size:15px}
+.badge{background:var(--sign);color:#16261C;border:2px solid #16261C;padding:6px 10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;transform:rotate(2deg);font-size:14px;line-height:1.05;text-align:center}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;max-width:1440px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;height:min(78vh,760px);min-height:440px;background:linear-gradient(#E9ECE4,#DCE2D9);overflow:hidden}
+:root[data-theme=dark] #stage{background:linear-gradient(#18301F,#0F2217)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #stage{background:linear-gradient(#18301F,#0F2217)}}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels,#lines{position:absolute;inset:0;pointer-events:none}
+#lines{width:100%;height:100%}
+.tg{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;background:rgba(24,34,37,.9);color:#fff;border:1px solid var(--c,#2EC4B6);border-radius:4px;padding:4px 10px;font:600 14px/1.2 Barlow,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:auto;cursor:grab;user-select:none;touch-action:none}
+.tg:active{cursor:grabbing}.tg:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tg i{font-style:normal;font-weight:700;color:#fff}
+.tg em{font-style:normal;color:var(--c,#2EC4B6);font-weight:600}
+.tg.moved::after{content:'';position:absolute;right:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#F4C20D}
+.pt{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--c,#2EC4B6);border:2px solid #fff;box-sizing:border-box;pointer-events:auto;cursor:move;touch-action:none;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pt::before{content:'';position:absolute;inset:-10px}
+.pt:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body.book .pt{width:20px;height:20px;margin:-10px 0 0 -10px;border-width:3px}
+#lockbadge{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#F4C20D;color:#16261C;font:800 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:4px 10px;border-radius:3px;display:none;pointer-events:none}
+#stage.locked #lockbadge{display:block}#stage.locked{outline:3px solid #F4C20D;outline-offset:-3px}
+#tlegend{position:absolute;right:12px;bottom:12px;background:rgba(24,34,37,.9);color:#fff;border-radius:4px;padding:8px 12px;font:13px/1.6 Barlow,sans-serif;pointer-events:none}
+#tlegend b{display:block;color:#2EC4B6;font-size:12px;letter-spacing:.08em}
+#tlegend span{display:flex;align-items:center;gap:7px}#tlegend span i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#story{background:rgba(16,41,28,.94);color:#F4F1E8;padding:12px 14px;border-left:4px solid #E8A33D;display:none}
+#story.on{display:block}
+#story h2{font-size:22px;color:#F4C20D;margin-bottom:4px}
+#story p{margin:0 0 6px;font-size:15px}
+#story ol{margin:6px 0 8px;padding-left:20px;font-size:14px;color:#B9C7BD}
+#story li.now{color:#fff;font-weight:600}
+#story .safe{font-size:13px;border-top:1px solid #2C4436;padding-top:6px;color:#D8E2DA}
+input[type=range]{width:100%;accent-color:#B4440E;min-height:32px}
+.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--green);color:#fff;border:2px solid #FBFAF6;font:800 14px/22px 'Barlow Condensed',sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#views{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+#readout{position:absolute;left:12px;bottom:12px;background:rgba(16,41,28,.9);color:#F4F1E8;padding:10px 14px;border-left:4px solid var(--teal)}
+#readout b{font:800 30px/1 'Barlow Condensed',sans-serif;display:block}
+#readout span{font-size:13px;color:#B9C7BD}
+#loading{position:absolute;inset:0;display:grid;place-items:center;font:700 20px 'Barlow Condensed',sans-serif;color:var(--mute)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:16px 18px 20px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:900px){aside{border-left:0;border-top:1px solid var(--line)}}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+legend{font:800 17px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:8px;padding:0}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;border-radius:4px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#views button{background:rgba(251,250,246,.92);color:#16261C;border-color:#C9C3B6}
+#views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.small{font-size:13px;color:var(--mute);margin:0}
+#stack{display:flex;flex-direction:column;border:1.5px solid var(--line)}
+.part{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 8px;border-top:1px solid var(--line);font-size:15px}
+.part:first-child{border-top:0}
+.part i{width:14px;height:14px;border-radius:2px;display:block;border:1px solid rgba(0,0,0,.25)}
+.part em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.part button{min-height:32px;padding:0 8px;font-size:13px}
+.legend{max-width:1440px;margin:0 auto;padding:22px clamp(16px,3vw,32px) 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 26px}
+.legend div{display:flex;gap:10px;align-items:flex-start}
+.legend .dot{position:static;margin:0;flex:none}
+.legend b{display:block}
+.legend p{margin:0;color:var(--mute);font-size:15px}
+.note{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 30px;color:var(--mute);font-size:13px}
+body.book header,body.book aside,body.book .legend,body.book .note,body.book #views,body.book #readout{display:none}
+body.book main{display:block;max-width:none}body.book #stage{height:100vh;min-height:0;background:#FBFAF6}
+body.book .tg{font-size:31px;padding:7px 16px;border-width:2px;border-radius:6px}body.book .tg.moved::after{display:none}body.bookblk #tlegend{display:none!important}body.book #tlegend{bottom:24px;right:24px;font-size:20px;padding:12px 18px}body.book #tlegend b{font-size:19px}body.book #tlegend span i{width:16px;height:16px}body.book #story{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>.jsby{background:#000;color:#cfe3e6;font:500 13.5px Barlow,system-ui,sans-serif;display:flex;align-items:center;gap:14px;padding:9px clamp(14px,3vw,28px);position:relative;z-index:5}
+.jsby a{color:#fff;text-decoration:none;font-weight:700}.jsby a:hover{color:#ff4fc0}.jsby a.im{font-weight:600;color:#cfe3e6;border-left:1px solid #33454d;padding-left:14px}.jsby .sp{flex:1}
+.jsdisc{max-width:1440px;margin:0 auto;padding:18px clamp(16px,3vw,32px) 28px;font-size:14px;color:var(--mute,#93a8b2);border-top:1px solid var(--line,#2C4436)}
+@media(max-width:600px){.jsby .bk{display:none}#tlegend{display:none}.tg{font-size:12px;padding:3px 7px;gap:4px}.tg em{display:none}}</style>
+<div class="jsby"><a href="https://jsalcedo.ca/">Juan Salcedo</a><a class="im" href="/models/">Interactive models</a><span class="sp"></span><a class="bk" href="/models/">&larr; All models</a></div>
+<header>
+  <div>
+    <div class="tag">Harry the Beaver · Field Guide No. 01 · Sanitary mains</div>
+    <h1>Harry's manhole builder</h1>
+    <p>Stack a precast manhole the way the crew does: base, barrels, top, grade rings, frame. Drag to turn it, cut it open, read the depth. Drag any tag or its dot to place it, then save a picture.</p>
+  </div>
+  <div class="badge">Typical sizes.<br>Check the maker's<br>sheet and your spec</div>
+</header>
+<main>
+  <div id="stage">
+    <div id="loading">Loading the 3D model…</div>
+    <svg id="lines" aria-hidden="true"></svg><div id="labels"></div><div id="tlegend" aria-hidden="true"></div><div id="lockbadge">View locked · drag tags and dots, then Save picture</div>
+    <div id="views" role="group" aria-label="Cut view">
+      <button data-cut="full">Whole</button>
+      <button data-cut="quarter" aria-pressed="true">Quarter cut</button>
+      <button data-cut="half">Half cut</button>
+      <button id="lab" aria-pressed="true">Tags</button>
+      <button id="road" aria-pressed="true">Road</button>
+      <button id="flow" aria-pressed="true">Flow</button>
+      <button id="lock" aria-pressed="false">Lock view</button>
+      <button id="tagreset">Reset tags</button>
+      <button id="shot">Save picture</button>
+    </div>
+    <div id="readout"><span>Rim to outlet invert</span><b id="depth">–</b><span id="rimtxt"></span></div>
+  </div>
+  <aside>
+    <fieldset>
+      <legend>What if it blocks?</legend>
+      <div class="row" id="blk"><button data-b="0" aria-pressed="true">Normal flow</button><button data-b="1">Block the outlet</button></div>
+      <label class="small" for="tb" id="tbl" hidden>Time after the blockage</label>
+      <input type="range" id="tb" min="0" max="100" value="0" hidden>
+      <div id="story" role="status" aria-live="polite"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Inside diameter</legend>
+      <div class="row" id="ids"></div>
+      <p class="small" id="walltxt"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Add a barrel section</legend>
+      <div class="row" id="adds"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Base section</legend>
+      <div class="row" id="bases"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Top</legend>
+      <div class="row" id="tops"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Grade rings</legend>
+      <div class="row" id="rings"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Main size</legend>
+      <div class="row" id="pipes"></div>
+    </fieldset>
+    <fieldset>
+      <legend>The stack, top to bottom</legend>
+      <div id="stack"></div>
+      <div class="row"><button id="units">Show feet and inches</button><button id="reset">Start over</button></div>
+    </fieldset>
+  </aside>
+</main>
+<section class="legend" id="legend"></section>
+<p class="note">Model sizes are typical for precast sanitary manholes built to ASTM C478: barrel (riser) sections in 1, 2, 3 and 4 ft heights, a 36 in (914 mm) cone with a 24 in (610 mm) opening, rungs at 12 in (305 mm). Wall thickness, cone heights, base heights and frame sizes vary by maker and municipality. Always check the maker's sheet, the drawings and your local spec. Not for design. <b>For education only. Not engineering advice. Your drawings, spec and site rules govern.</b></p>
+
+<script src="../lib/three.min.js"></script>
+<script src="../lib/OrbitControls.js"></script>
+<script>
+(function(){
+const FT = 0.3048;
+const IDS = [1050, 1200, 1500, 1800];
+const WALL = {1050: 115, 1200: 125, 1500: 150, 1800: 175};
+const BARRELS = [1, 2, 3, 4];
+const TOPS = [['ecc', 'Eccentric cone'], ['con', 'Concentric cone'], ['flat', 'Flat top slab']];
+const PIPES = [200, 250, 300, 375];
+const RINGS = [0, 1, 2, 3];
+const COL = {conc: '#A8A398', cap: '#CFC6B2', seal: '#1E1D1A', ring: '#CFC8BA', iron: '#3A3F44', pvc: '#2FA36B', al: '#C9D0D4', bench: '#B3AEA3'};
+const DEF = {id: 1200, base: 3, barrels: [2, 1], top: 'ecc', rings: 2, pipe: 250};
+let locked = false;
+let S = JSON.parse(JSON.stringify(DEF)), cut = 'quarter', showLab = true, showRoad = true, showFlow = true, imperial = false;
+const BOOK = location.hash.startsWith('#book');
+let blocked = location.hash === '#book-block', tB = blocked ? 0.66 : 0, playing = false;
+if (BOOK) { document.body.classList.add('book'); if (location.hash === '#book-block') document.body.classList.add('bookblk'); showRoad = false; }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!BOOK) try { const s = JSON.parse(localStorage.getItem('hb-mh') || 'null'); if (s && s.id) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem('hb-mh', JSON.stringify(S)); } catch (e) {} };
+
+const LEG = [
+  ['Frame and cover', 'Cast iron, set flush with the finished road.'],
+  ['Grade rings', 'Thin concrete rings that set the final height. Bedded and sealed.'],
+  ['Cone or flat top', 'Eccentric cone: one straight side so the rungs run straight up under the opening.'],
+  ['Sealed joint', 'Gasket or sealant at every section joint keeps groundwater out.'],
+  ['Barrel sections', 'Precast risers stacked to reach the depth: 1, 2, 3 or 4 ft.'],
+  ['Rungs', 'Cast in, one line on the straight side, 12 in apart.'],
+  ['Pipe connector', 'Flexible boot where the pipe passes the wall, so the pipe can move without cracking it.'],
+  ['Benching and channel', 'Benching up to the spring line, sloping to a half-pipe channel. Solids keep moving.'],
+  ['Base section', 'Precast base with the floor cast in, set level on a compacted bed.']
+];
+const LEGX = [['Sewage', 'Runs in the channel, inlet to outlet, a little lower at the outlet. Shown about a third full.']];
+LEGX.push(['Blockage', 'Grease (FOG), wipes and rags. Turn on "Block the outlet" to watch the manhole back up.']);
+document.getElementById('legend').innerHTML = LEG.concat(LEGX).map((l, i) => `<div><span class="dot">${i + 1}</span><span><b>${l[0]}</b><p>${l[1]}</p></span></div>`).join('');
+
+const fmt = m => {
+  if (!imperial) return Math.round(m * 1000).toLocaleString('en-CA') + ' mm';
+  const inch = m / 0.0254, ft = Math.floor(inch / 12 + 1e-6), r = Math.round(inch - ft * 12);
+  return r === 12 ? `${ft + 1}′ 0″` : `${ft}′ ${r}″`;
+};
+const btns = (el, list, cur, fn) => { el.innerHTML = list.map(([v, t]) => `<button data-v="${v}" aria-pressed="${String(v) === String(cur)}">${t}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
+
+function ui() {
+  btns(document.getElementById('ids'), IDS.map(d => [d, d + ' mm']), S.id, v => { S.id = +v; go(); });
+  btns(document.getElementById('adds'), BARRELS.map(f => [f, '+ ' + f + ' ft']), null, v => { if (S.barrels.length < 8) S.barrels.unshift(+v); go(); });
+  btns(document.getElementById('bases'), [[2, '2 ft'], [3, '3 ft'], [4, '4 ft']], S.base, v => { S.base = +v; go(); });
+  btns(document.getElementById('tops'), TOPS, S.top, v => { S.top = v; go(); });
+  btns(document.getElementById('rings'), RINGS.map(n => [n, n === 0 ? 'None' : n + ' × 75 mm']), S.rings, v => { S.rings = +v; go(); });
+  btns(document.getElementById('pipes'), PIPES.map(p => [p, p + ' mm']), S.pipe, v => { S.pipe = +v; go(); });
+  document.getElementById('walltxt').textContent = `Wall about ${WALL[S.id]} mm (typical). ${S.id >= 1500 && S.top !== 'flat' ? 'Large manholes often step down to 1200 mm with a reducing slab before the cone: check the maker.' : ''}`;
+}
+
+// ---------------- 3D ----------------
+if (!window.THREE) { document.getElementById('loading').textContent = '3D library could not load. Refresh to try again.'; return; }
+const stage = document.getElementById('stage');
+const R = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: BOOK});
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.localClippingEnabled = true;
+stage.prepend(R.domElement);
+document.getElementById('loading').remove();
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
+const ctl = new THREE.OrbitControls(cam, R.domElement);
+ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 1.5; ctl.maxDistance = 25;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f6658, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(4, 8, 6); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-5, 2, -3); scene.add(fill);
+
+const PL = [];
+const MATS = [];
+const mat = (c, o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: 0.92, metalness: 0, clippingPlanes: PL}, o)); MATS.push(m); return m; };
+const capMat = new THREE.MeshBasicMaterial({color: COL.cap, side: THREE.BackSide, clippingPlanes: PL}); MATS.push(capMat);
+const M = {conc: mat(COL.conc), bench: mat(COL.bench), seal: mat(COL.seal, {roughness: 0.6}), ring: mat(COL.ring), iron: mat(COL.iron, {metalness: 0.4, roughness: 0.55}),
+  pvc: mat(COL.pvc, {side: THREE.DoubleSide, roughness: 0.5}), al: mat(COL.al, {metalness: 0.6, roughness: 0.35}), road: mat('#4A4D50', {side: THREE.DoubleSide, transparent: true, opacity: 0.35}),
+  gravel: mat('#B9AE98', {roughness: 1})};
+const wc = document.createElement('canvas'); wc.width = 64; wc.height = 256; { const c = wc.getContext('2d'); c.fillStyle = '#6E6248'; c.fillRect(0, 0, 64, 256); for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(${150 + Math.random() * 60},${140 + Math.random() * 50},${110 + Math.random() * 40},${0.25 + Math.random() * 0.35})`; c.fillRect(Math.random() * 64, Math.random() * 256, 2 + Math.random() * 10, 8 + Math.random() * 30); } }
+const wtex = new THREE.CanvasTexture(wc); wtex.wrapS = wtex.wrapT = THREE.RepeatWrapping;
+const M2 = {water: mat('#8A7B58', {map: wtex, transparent: true, opacity: 0.92, roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide}), solid: mat('#5B4A33', {roughness: 0.8})};
+let bits = null, flowInfo = null;
+function setCut(c) {
+  cut = c; PL.length = 0;
+  if (c === 'quarter') { PL.push(new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)); }
+  if (c === 'half') PL.push(new THREE.Plane(new THREE.Vector3(0, 0, -1), 0));
+  MATS.forEach(m => { m.clipIntersection = c === 'quarter'; m.needsUpdate = true; });
+  document.querySelectorAll('[data-cut]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cut === c));
+}
+
+let G = new THREE.Group(); scene.add(G);
+const add = (geo, m, solid = true) => { const me = new THREE.Mesh(geo, m); G.add(me); if (solid) G.add(new THREE.Mesh(geo, capMat)); return me; };
+
+// ring shell: bottom (rbi, rbo, centre cb) to top (rti, rto, centre ct); x offset centres; optional holes
+function shell(p) {
+  const N = 128, ny = p.holes ? Math.max(2, Math.ceil(p.h / 0.015)) : 1;
+  const pos = [], idx = [];
+  const at = (r0, r1, c0, c1, k, j) => { const f = j / ny, th = k / N * Math.PI * 2, r = r0 + (r1 - r0) * f, c = c0 + (c1 - c0) * f; return [c + r * Math.cos(th), p.y0 + p.h * f, r * Math.sin(th)]; };
+  const hole = (x, y, z) => (p.holes || []).some(h => Math.sign(z) === h.s && x * x + (y - h.y) ** 2 < h.r * h.r);
+  function surf(r0, r1, inward) {
+    const base = pos.length / 3;
+    for (let j = 0; j <= ny; j++) for (let k = 0; k <= N; k++) pos.push(...at(r0, r1, p.cb, p.ct, k, j));
+    for (let j = 0; j < ny; j++) for (let k = 0; k < N; k++) {
+      const a = base + j * (N + 1) + k, b = a + 1, c = a + N + 1, d = c + 1;
+      const q = at(r0, r1, p.cb, p.ct, k + 0.5, j + 0.5); if (hole(q[0], q[1], q[2])) continue;
+      if (inward) idx.push(a, b, c, b, d, c); else idx.push(a, c, b, b, c, d);
+    }
+  }
+  surf(p.rbi, p.rti, true); surf(p.rbo, p.rto, false);
+  function ann(ri, ro, c, y, up) {
+    const base = pos.length / 3;
+    for (let k = 0; k <= N; k++) { const th = k / N * Math.PI * 2; pos.push(c + ri * Math.cos(th), y, ri * Math.sin(th), c + ro * Math.cos(th), y, ro * Math.sin(th)); }
+    for (let k = 0; k < N; k++) { const a = base + 2 * k, o = a + 1, b = a + 2, ob = a + 3; if (up) idx.push(a, b, o, b, ob, o); else idx.push(a, o, b, b, o, ob); }
+  }
+  ann(p.rti, p.rto, p.ct, p.y0 + p.h, true); ann(p.rbi, p.rbo, p.cb, p.y0, false);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const tube = (a, b, r, m) => { const v = new THREE.Vector3().subVectors(b, a), g = new THREE.CylinderGeometry(r, r, v.length(), 12); const me = new THREE.Mesh(g, m); me.position.copy(a).addScaledVector(v, 0.5); me.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize()); G.add(me); return me; };
+
+let anchors = [], TAGS = [], H = 0;
+function build() {
+  scene.remove(G); G.traverse(o => o.geometry && o.geometry.dispose()); G = new THREE.Group(); scene.add(G);
+  const Ri = S.id / 2000, t = WALL[S.id] / 1000, Ro = Ri + t;
+  const floor = 0.2, inv = floor + 0.05, drop = 0.03;
+  const rp = S.pipe / 2000, rpo = rp * 1.09;
+  const outY = inv + rp, inY = inv + drop + rp;
+  const holes = [{s: 1, y: outY, r: rpo + 0.03}, {s: -1, y: inY, r: rpo + 0.03}];
+  const baseH = S.base * FT;
+  const parts = [];
+  // base: floor + wall
+  add(new THREE.CylinderGeometry(Ro, Ro, floor, 96).translate(0, floor / 2, 0), M.conc);
+  add(shell({rbi: Ri, rbo: Ro, rti: Ri, rto: Ro, cb: 0, ct: 0, y0: floor, h: baseH - floor, holes}), M.conc);
+  add(new THREE.CylinderGeometry(Ro + 0.15, Ro + 0.15, 0.15, 64).translate(0, -0.075, 0), M.gravel);
+  parts.push(['Base section', baseH, '#BEB9AF', 'base']);
+  let y = baseH; const joints = [];
+  const barrels = S.barrels.slice().reverse();          // bottom first
+  barrels.forEach((f, i) => { joints.push(y); const h = f * FT; add(shell({rbi: Ri, rbo: Ro, rti: Ri, rto: Ro, cb: 0, ct: 0, y0: y, h, holes}), M.conc); y += h; });
+  joints.push(y);
+  const ro = 0.305, topC = S.top === 'ecc' ? -(Ri - ro) : 0;
+  let topH;
+  if (S.top === 'flat') {
+    topH = 0.2;
+    const sh = new THREE.Shape(); sh.absarc(0, 0, Ro, 0, Math.PI * 2, false);
+    const hc = new THREE.Path(); hc.absarc(-(Ri - ro) * 0.55, 0, ro, 0, Math.PI * 2, true); sh.holes.push(hc);
+    const g = new THREE.ExtrudeGeometry(sh, {depth: topH, bevelEnabled: false, curveSegments: 48}); g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
+    add(g, M.conc);
+  } else {
+    topH = 36 * 0.0254;
+    add(shell({rbi: Ri, rbo: Ro, rti: ro, rto: ro + t, cb: 0, ct: topC, y0: y, h: topH}), M.conc);
+  }
+  const cx = S.top === 'flat' ? -(Ri - ro) * 0.55 : topC;
+  const topY = y; y += topH; joints.push(y);
+  // grade rings
+  const ringY0 = y;
+  for (let i = 0; i < S.rings; i++) { add(shell({rbi: ro, rbo: ro + 0.1, rti: ro, rto: ro + 0.1, cb: cx, ct: cx, y0: y, h: 0.075}), M.ring); y += 0.075; }
+  // frame and cover
+  const fH = 0.18;
+  add(shell({rbi: ro - 0.005, rbo: ro + 0.16, rti: ro - 0.005, rto: ro + 0.16, cb: cx, ct: cx, y0: y, h: 0.035}), M.iron);
+  add(shell({rbi: ro - 0.005, rbo: ro + 0.05, rti: ro - 0.005, rto: ro + 0.05, cb: cx, ct: cx, y0: y, h: fH}), M.iron);
+  add(new THREE.CylinderGeometry(ro - 0.012, ro - 0.012, 0.035, 64).translate(cx, y + fH - 0.0175, 0), M.iron);
+  const rim = y + fH; H = rim;
+  // seals at joints
+  joints.forEach((jy, i) => { const isTop = i === joints.length - 1; add(shell({rbi: isTop ? ro : Ri, rbo: (isTop ? ro + t : Ro) + 0.006, rti: isTop ? ro : Ri, rto: (isTop ? ro + t : Ro) + 0.006, cb: isTop ? cx : 0, ct: isTop ? cx : 0, y0: jy - 0.006, h: 0.012}), M.seal, false); });
+  // benching (two halves) and channel
+  const w = rp * 2, zz = Math.sqrt(Ri * Ri - (w / 2) ** 2), bh = outY - floor;
+  [1, -1].forEach(sg => {
+    const sh = new THREE.Shape(); const a0 = Math.atan2(zz, w / 2);
+    sh.moveTo(sg * w / 2, -zz); sh.lineTo(sg * w / 2, zz);
+    if (sg > 0) sh.absarc(0, 0, Ri, a0, -a0, true); else sh.absarc(0, 0, Ri, Math.PI - a0, Math.PI + a0, false);
+    const g = new THREE.ExtrudeGeometry(sh, {depth: bh, bevelEnabled: false, curveSegments: 48}); g.rotateX(-Math.PI / 2); g.translate(0, floor, 0); add(g, M.bench);
+  });
+  add(new THREE.BoxGeometry(w, inv - floor, 2 * Ri).translate(0, floor + (inv - floor) / 2, 0), M.bench);
+  const ch = new THREE.CylinderGeometry(rp, rp, 2 * Ri, 32, 1, true, -Math.PI / 2, Math.PI); ch.rotateX(Math.PI / 2); ch.translate(0, outY + drop / 2, 0);
+  const chm = new THREE.Mesh(ch, mat('#9E998E', {side: THREE.DoubleSide})); G.add(chm);
+  // pipes + connectors
+  [[1, outY, Ri - 0.02, Ro + 1.4], [-1, inY, Ri - 0.02, Ro + 1.4]].forEach(([s, py, z0, z1]) => {
+    const g = new THREE.CylinderGeometry(rpo, rpo, z1 - z0, 40, 1, true); g.rotateX(Math.PI / 2); g.translate(0, py, s * (z0 + z1) / 2); G.add(new THREE.Mesh(g, M.pvc));
+    const gi = new THREE.CylinderGeometry(rp, rp, z1 - z0, 40, 1, true); gi.rotateX(Math.PI / 2); gi.translate(0, py, s * (z0 + z1) / 2); G.add(new THREE.Mesh(gi, M.pvc));
+    const tor = new THREE.TorusGeometry(rpo + 0.02, 0.025, 12, 48); tor.translate(0, py, s * (Ro + 0.03)); G.add(new THREE.Mesh(tor, M.seal));
+  });
+  // rungs: straight side (x = -Ri), 12 in apart, from above benching to near the top of the cone / slab
+  const rTop = (S.top === 'flat' ? topY : topY + topH) - 0.25;
+  const rungX = S.top === 'con' ? null : -Ri;
+  let ry = outY + 0.4; const rungs = [];
+  if (rungX !== null) for (; ry < rTop && ry < topY + (S.top === 'flat' ? 0 : topH); ry += 12 * 0.0254) {
+    const x0 = rungX, x1 = rungX + 0.15, hw = 0.2;
+    tube(new THREE.Vector3(x0, ry, -hw), new THREE.Vector3(x1, ry, -hw), 0.0125, M.al);
+    tube(new THREE.Vector3(x0, ry, hw), new THREE.Vector3(x1, ry, hw), 0.0125, M.al);
+    tube(new THREE.Vector3(x1, ry, -hw), new THREE.Vector3(x1, ry, hw), 0.0125, M.al);
+    rungs.push(ry);
+  }
+  if (S.top === 'con') for (; ry < topY - 0.2; ry += 12 * 0.0254) {
+    const x0 = -Ri, x1 = -Ri + 0.15, hw = 0.2;
+    tube(new THREE.Vector3(x0, ry, -hw), new THREE.Vector3(x1, ry, -hw), 0.0125, M.al); tube(new THREE.Vector3(x0, ry, hw), new THREE.Vector3(x1, ry, hw), 0.0125, M.al); tube(new THREE.Vector3(x1, ry, -hw), new THREE.Vector3(x1, ry, hw), 0.0125, M.al);
+    rungs.push(ry);
+  }
+  // sewage: surface strip from inlet to outlet (depth follows the level), floating solids, and blockage pieces
+  bits = null; flowInfo = null;
+  if (showFlow || blocked) {
+    const d0 = 0.35 * 2 * rp, L = Ro + 1.4, plugZ = Ro + 0.5;
+    const base = z => z <= -Ri ? inv + drop + (z < -Ri ? 0 : 0) : z >= Ri ? inv : inv + drop * (Ri - z) / (2 * Ri);
+    const g = new THREE.PlaneGeometry(1, 2 * L, 1, 64); g.rotateX(-Math.PI / 2);
+    const strip = new THREE.Mesh(g, M2.water); G.add(strip);
+    const n = 40; bits = new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 8, 6), M2.solid, n); G.add(bits);
+    // chamber water (scaled in y), inlet pipe running full, outlet pipe full up to the plug
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(Ri - 0.004, Ri - 0.004, 1, 72).translate(0, 0.5, 0), M2.water); cyl.position.y = floor; G.add(cyl);
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(rp * 0.985, rp * 0.985, L - Ri, 32).rotateX(Math.PI / 2).translate(0, inY, -(L + Ri) / 2), M2.water); G.add(pin);
+    const pout = new THREE.Mesh(new THREE.CylinderGeometry(rp * 0.985, rp * 0.985, plugZ - Ri, 32).rotateX(Math.PI / 2).translate(0, outY, (plugZ + Ri) / 2), M2.water); G.add(pout);
+    const plug = new THREE.Group(); G.add(plug);
+    if (blocked) {
+      const fog = mat('#EFE3B5', {roughness: 0.7}), rag = mat('#9C9A92', {roughness: 1});
+      [[0, 0, 0, 0.62], [0.35, 0.3, 0.12, 0.42], [-0.4, -0.25, -0.1, 0.45], [0.1, -0.45, 0.18, 0.4], [-0.2, 0.45, -0.15, 0.38], [0.45, -0.3, -0.2, 0.35]].forEach(([x, y2, z, r], i) => {
+        const m = new THREE.Mesh(i % 2 ? new THREE.DodecahedronGeometry(rp * r, 0) : new THREE.SphereGeometry(rp * r, 14, 10), i % 2 ? rag : fog);
+        m.position.set(x * rp, outY + y2 * rp, plugZ + z * rp); plug.add(m);
+      });
+    }
+    flowInfo = {L, Ri, rp, d0, n, plugZ, inY, outY, inv, drop, floor, strip, cyl, pin, pout, base,
+      z: Array.from({length: n}, () => -L + Math.random() * 2 * L), x: Array.from({length: n}, () => (Math.random() - 0.5) * 0.8), v: Array.from({length: n}, () => 0.35 + Math.random() * 0.25),
+      lvMax: topY - 0.04};
+    wtex.repeat.set(1, 2 * L / 0.6);
+    setLevel();
+  }
+  // road
+  if (showRoad) { const sh = new THREE.Shape(); sh.absarc(0, 0, Ro + 0.9, 0, Math.PI * 2, false); const hc = new THREE.Path(); hc.absarc(cx, 0, ro + 0.16, 0, Math.PI * 2, true); sh.holes.push(hc);
+    const g = new THREE.ExtrudeGeometry(sh, {depth: 0.08, bevelEnabled: false, curveSegments: 48}); g.rotateX(-Math.PI / 2); g.translate(0, rim - 0.08, 0); G.add(new THREE.Mesh(g, M.road)); }
+  // anchors for numbered labels (placed on the kept side of the cut)
+  const midB = barrels.length ? baseH + barrels[0] * FT / 2 : baseH / 2;
+  anchors = [
+    [cx + 0.1, rim + 0.02, -0.25], [cx + ro + 0.05, ringY0 + Math.max(S.rings, 1) * 0.0375, 0.01],
+    [S.top === 'flat' ? Ro * 0.7 : (S.top === 'ecc' ? ro : (Ri + ro) / 2) + t / 2, topY + topH * 0.5, 0.01], [Ro * 0.72, joints[0], -Ro * 0.72],
+    [Ro * 0.72, midB, -Ro * 0.72], [-Ri + 0.15, rungs.length ? rungs[Math.min(2, rungs.length - 1)] : topY, -0.2],
+    [0, inY + rpo + 0.03, -(Ro + 0.03)], [Ri * 0.55, outY + 0.01, -Ri * 0.3], [Ro, floor * 0.6, -0.15]
+  ].map(a => new THREE.Vector3(...a));
+  const P_ = 'part', C_ = 'check';
+  TAGS = [['Frame and cover', P_, 'flush with road'], ['Grade rings', P_, S.rings ? S.rings + ' × 75 mm' : 'none'], [S.top === 'flat' ? 'Flat top slab' : S.top === 'ecc' ? 'Eccentric cone' : 'Concentric cone', P_, S.top === 'flat' ? '200 mm' : '36 in'],
+    ['Sealed joint', C_, 'check point'], ['Barrel sections', P_, '1 ft, 2 ft, 3 ft, 4 ft'], ['Rungs', P_, '12 in apart'], ['Pipe connector', C_, 'check point'], ['Benching', P_, 'to spring line'], ['Base section', P_, S.base + ' ft']];
+  if (flowInfo) { anchors.push(new THREE.Vector3(-0.02, inv + 0.35 * 2 * rp, Ri * 0.45)); flowInfo.ai = anchors.length - 1; TAGS.push(['Sewage', 'flow', blocked ? 'backed up' : 'flowing']); }
+  if (blocked) { anchors.push(new THREE.Vector3(-rp * 0.2, outY + rp * 0.5, Ro + 0.5)); TAGS.push(['Blockage', 'warn', 'grease and wipes']); }
+  if (BOOK && blocked) { TAGS = TAGS.map((t, i) => i >= 9 ? t : null);  }
+  mkTags();
+  if (flowInfo) setLevel();
+  // stack list
+  const list = [['Frame and cover', fH, '#3A3F44']];
+  if (S.rings) list.push([`Grade rings, ${S.rings} × 75 mm`, S.rings * 0.075, '#CFC8BA']);
+  list.push([S.top === 'flat' ? 'Flat top slab' : (S.top === 'ecc' ? 'Eccentric cone, 36 in' : 'Concentric cone, 36 in'), topH, '#BEB9AF']);
+  S.barrels.forEach((f, i) => list.push([`Barrel, ${f} ft`, f * FT, '#BEB9AF', i]));
+  list.push([`Base section, ${S.base} ft (floor inside)`, baseH, '#BEB9AF']);
+  document.getElementById('stack').innerHTML = list.map(p => `<div class="part"><i style="background:${p[2]}"></i><span>${p[0]}</span><em>${fmt(p[1])}</em>${p[3] !== undefined ? `<button data-rm="${p[3]}" aria-label="Remove ${p[0]}">Remove</button>` : '<span></span>'}</div>`).join('');
+  document.getElementById('depth').textContent = fmt(rim - inv);
+  document.getElementById('rimtxt').textContent = `Rim height above base ${fmt(rim)} · ${rungs.length} rungs`;
+  if (!locked) ctl.target.set(0, H * 0.45, 0);
+}
+document.getElementById('stack').onclick = e => { const b = e.target.closest('[data-rm]'); if (b) { S.barrels.splice(+b.dataset.rm, 1); go(); } };
+
+// water level above the outlet invert follows tB (0 = normal, 1 = up into the cone)
+const Ri0 = () => S.id / 2000;
+function level() { const f = flowInfo; const n = f.inv + f.d0; if (!blocked) return n; const k = Math.min(1, tB); return n + (f.lvMax - n) * (k < 0.15 ? k / 0.15 * 0.06 : 0.06 + (k - 0.15) / 0.85 * 0.94); }
+function setLevel() {
+  const f = flowInfo; if (!f) return; const lv = level(), pa = f.strip.geometry.attributes.position;
+  for (let i = 0; i < pa.count; i++) {
+    const z = pa.getZ(i), inPipe = Math.abs(z) > f.Ri, cy = z < 0 ? f.inY : f.outY, bot = f.base(z);
+    let top = (blocked && z < f.plugZ) ? Math.max(lv, bot + f.d0) : bot + (z > f.plugZ ? f.d0 * 0.3 : f.d0);
+    if (inPipe || !blocked) top = Math.min(top, cy + f.rp * 0.97);
+    const d = Math.min(2 * f.rp, top - bot), hw = Math.sqrt(Math.max(0, f.rp * f.rp - (f.rp - d) ** 2)) * 0.99;
+    pa.setX(i, pa.getX(i) < 0 ? -hw : hw); pa.setY(i, top + 0.002);
+  }
+  pa.needsUpdate = true; f.strip.geometry.computeVertexNormals();
+  f.cyl.visible = blocked && lv > f.outY; f.cyl.scale.y = Math.max(0.001, lv - f.floor);
+  f.pin.visible = blocked && lv > f.inY + f.rp; f.pout.visible = blocked && lv > f.outY + f.rp;
+  f.lv = lv; if (f.ai !== undefined && anchors[f.ai]) { const a = anchors[f.ai]; if (blocked && lv > f.outY) a.set(-Ri0() * 0.45, lv, -0.05); else a.set(-0.02, f.inv + f.d0, f.Ri * 0.45); } moveBits(0); story();
+}
+function moveBits(dt) {
+  if (!bits || !flowInfo) return; const f = flowInfo, m = new THREE.Matrix4(), slow = blocked ? Math.max(0, 1 - tB * 5) : 1;
+  for (let i = 0; i < f.n; i++) {
+    let z = f.z[i] + f.v[i] * dt * (slow || 0.03);
+    if (blocked && z > f.plugZ - 0.06) z = f.plugZ - 0.06 - Math.random() * 0.2;
+    if (z > f.L) z = -f.L; f.z[i] = z;
+    let y = f.base(z) + (z > f.plugZ ? f.d0 * 0.3 : f.d0);
+    if (blocked && z < f.plugZ) { y = Math.max(y, f.lv || y); if (Math.abs(z) > f.Ri) y = Math.min(y, (z < 0 ? f.inY : f.outY) + f.rp * 0.9); }
+    const wide = blocked && Math.abs(z) < f.Ri && f.lv > f.outY ? f.Ri * 0.8 : f.rp * 0.5;
+    m.makeTranslation(f.x[i] * wide, y + 0.004, z); bits.setMatrixAt(i, m);
+  }
+  bits.instanceMatrix.needsUpdate = true;
+}
+const STEPS = [
+  [0.15, 'A plug forms', 'Grease (FOG), wipes and rags catch in the outlet pipe.'],
+  [0.35, 'The channel floods', 'Flow slows. Solids drop out on the benching.'],
+  [0.6, 'Inlet runs full', 'Sewage backs up the line toward the services upstream.'],
+  [9, 'Manhole surcharges', 'The lowest opening overflows first: often a basement floor drain upstream, then this lid. That is a spill: report it.']
+];
+function story() {
+  const el = document.getElementById('story'); if (!el) return;
+  if (!blocked) { el.classList.remove('on'); return; }
+  const k = STEPS.findIndex(s => tB < s[0]);
+  el.classList.add('on');
+  el.innerHTML = `<h2>${STEPS[k][1]}</h2><p>${STEPS[k][2]}</p><ol>${STEPS.map((s, i) => `<li class="${i === k ? 'now' : ''}">${s[1]}</li>`).join('')}</ol><p class="safe">Harry says: a surcharged manhole is a confined space with bad air. Nobody goes in to "have a look". Test, plan, follow your entry procedure. Site rules first.</p>`;
+}
+const labels = document.getElementById('labels');
+const lines = document.getElementById('lines');
+const TC = {part: '#2EC4B6', check: '#F2A93B', flow: '#C9A26B', warn: '#E2574C'};
+const TL = [['part', 'Part'], ['check', 'Check point (leak path)'], ['flow', 'Sewage'], ['warn', 'Problem']];
+let OFF = {}; if (!BOOK) try { OFF = JSON.parse(localStorage.getItem('hb-mh-tags') || '{}'); } catch (e) {}
+let AOV = {}; if (!BOOK) try { AOV = JSON.parse(localStorage.getItem('hb-mh-pts') || '{}'); } catch (e) {}
+const saveOff = () => { try { localStorage.setItem('hb-mh-tags', JSON.stringify(OFF)); localStorage.setItem('hb-mh-pts', JSON.stringify(AOV)); } catch (e) {} };
+let PEL = [];
+const ray = new THREE.Raycaster();
+function pick(cx, cy) {
+  const r = stage.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), cam);
+  const hits = ray.intersectObjects(G.children, true);
+  for (const h of hits) { const q = h.point; if (cut === 'quarter' && q.x > 0.002 && q.z > 0.002) continue; if (cut === 'half' && q.z > 0.002) continue; return q.clone(); }
+  return null;
+}
+const anc = i => AOV[i] ? new THREE.Vector3(...AOV[i]) : anchors[i];
+let TEL = [], SCR = [];
+function mkTags() {
+  labels.innerHTML = '';
+  TEL = TAGS.map((t, i) => {
+    if (!t) return null;
+    const el = document.createElement('span'); el.className = 'tg'; el.tabIndex = 0; el.style.setProperty('--c', TC[t[1]] || TC.part);
+    el.setAttribute('aria-label', `Tag ${i + 1}, ${t[0]}, ${t[2]}. Drag to move.`);
+    el.innerHTML = `<i>${i + 1}</i><span>${t[0]}</span><em>· ${t[2]}</em>`;
+    el.onpointerdown = e => {
+      e.preventDefault(); el.setPointerCapture(e.pointerId); const r = stage.getBoundingClientRect();
+      const mv = ev => { const a = SCR[i]; if (!a) return; const h = stage.clientHeight; OFF[i] = [(ev.clientX - r.left - a.x) / h, (ev.clientY - r.top - a.y) / h]; el.classList.add('moved'); };
+      const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); saveOff(); };
+      el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
+    };
+    el.onkeydown = e => { const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (!k || !SCR[i]) return; e.preventDefault(); const h = stage.clientHeight, o = OFF[i] || [(SCR[i].tx - SCR[i].x) / h, (SCR[i].ty - SCR[i].y) / h]; OFF[i] = [o[0] + k[0] * 10 / h, o[1] + k[1] * 10 / h]; el.classList.add('moved'); saveOff(); };
+    if (OFF[i]) el.classList.add('moved');
+    labels.appendChild(el); return el;
+  });
+  PEL = TAGS.map((t, i) => {
+    if (!t) return null;
+    const d = document.createElement('span'); d.className = 'pt'; d.tabIndex = 0; d.style.setProperty('--c', TC[t[1]] || TC.part);
+    d.setAttribute('aria-label', `Pointer for tag ${i + 1}, ${t[0]}. Drag onto the part.`);
+    d.onpointerdown = e => {
+      e.preventDefault(); e.stopPropagation(); d.setPointerCapture(e.pointerId);
+      const mv = ev => { const q = pick(ev.clientX, ev.clientY), a = SCR[i]; if (!q || !a) return; const w = stage.clientWidth, h = stage.clientHeight, tx = a.tx, ty = a.ty;
+        AOV[i] = q.toArray(); const p = q.clone().project(cam), nx = (p.x + 1) / 2 * w, ny = (1 - p.y) / 2 * h;
+        OFF[i] = [(tx - nx) / h, (ty - ny) / h]; TEL[i].classList.add('moved'); };
+      const up = () => { d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); saveOff(); };
+      d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up);
+    };
+    labels.appendChild(d); return d;
+  });
+  const used = new Set(TAGS.filter(Boolean).map(t => t[1]));
+  document.getElementById('tlegend').innerHTML = '<b>LEGEND</b>' + TL.filter(l => used.has(l[0])).map(l => `<span><i style="background:${TC[l[0]]}"></i>${l[1]}</span>`).join('');
+}
+function place() {
+  const tl = document.getElementById('tlegend');
+  if (!showLab) { labels.style.display = 'none'; lines.innerHTML = ''; tl.style.display = 'none'; return; }
+  labels.style.display = ''; tl.style.display = '';
+  const w = stage.clientWidth, h = stage.clientHeight, gap = BOOK ? 74 : 34;
+  SCR = [];
+  const P = anchors.map((a0, i) => { const p = anc(i).clone().project(cam); return {i, x: (p.x + 1) / 2 * w, y: (1 - p.y) / 2 * h, ok: p.z < 1 && TAGS[i] && TEL[i]}; }).filter(p => p.ok);
+  if (!P.length) { lines.innerHTML = ''; return; }
+  const xs = P.map(p => p.x), cxm = (Math.min(...xs) + Math.max(...xs)) / 2, pad = BOOK ? 30 : 14;
+  const Lx = Math.max(pad, Math.min(...xs) - (BOOK ? 80 : 60)), Rx = Math.min(w - pad, Math.max(...xs) + (BOOK ? 80 : 60));
+  [P.filter(p => p.x < cxm), P.filter(p => p.x >= cxm)].forEach((col, side) => {
+    col.sort((a, b) => a.y - b.y);
+    let y = BOOK ? 40 : 70; col.forEach(p => { p.ty = Math.max(p.y, y); y = p.ty + gap; });
+    const over = y - gap - (h - (BOOK ? 40 : 90)); if (over > 0) col.forEach(p => p.ty -= over);
+    for (let j = col.length - 2; j >= 0; j--) col[j].ty = Math.min(col[j].ty, col[j + 1].ty - gap);
+    col.forEach(p => { const tw = TEL[p.i].offsetWidth; p.tx = side ? Math.min(Rx + tw / 2, w - pad - tw / 2) : Math.max(Lx - tw / 2, pad + tw / 2); });
+  });
+  let svg = '';
+  P.forEach(p => {
+    const o = OFF[p.i]; if (o) { p.tx = p.x + o[0] * h; p.ty = p.y + o[1] * h; }
+    const el = TEL[p.i], t = TAGS[p.i], c = TC[t[1]] || TC.part; el.style.left = p.tx + 'px'; el.style.top = p.ty + 'px'; el.style.display = '';
+    SCR[p.i] = p;
+    svg += `<line x1="${p.x}" y1="${p.y}" x2="${p.tx}" y2="${p.ty}" stroke="${c}" stroke-width="${BOOK ? 3.2 : 2}"/>`;
+    if (PEL[p.i]) { PEL[p.i].style.left = p.x + 'px'; PEL[p.i].style.top = p.y + 'px'; PEL[p.i].style.display = ''; }
+  });
+  TEL.forEach((el, i) => { if (el && !SCR[i]) { el.style.display = 'none'; if (PEL[i]) PEL[i].style.display = 'none'; } });
+  lines.innerHTML = svg;
+}
+// Save picture: model + leaders + tags + legend, 2x, for the PDF guide
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+async function shot() {
+  await document.fonts.ready;
+  const w = stage.clientWidth, h = stage.clientHeight, k = 2, cv = document.createElement('canvas'); cv.width = w * k; cv.height = h * k;
+  const g = cv.getContext('2d'); g.scale(k, k);
+  g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h);
+  R.render(scene, cam); g.drawImage(R.domElement, 0, 0, w, h);
+  if (showLab) {
+    SCR.forEach(p => { if (!p) return; const c = TC[TAGS[p.i][1]] || TC.part; g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.tx, p.ty); g.stroke(); g.beginPath(); g.arc(p.x, p.y, 6.5, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); });
+    SCR.forEach(p => {
+      if (!p) return; const t = TAGS[p.i], c = TC[t[1]] || TC.part, el = TEL[p.i], tw = el.offsetWidth, th = el.offsetHeight, x = p.tx - tw / 2, y = p.ty - th / 2;
+      g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 6; g.shadowOffsetY = 2; roundRect(g, x, y, tw, th, 4); g.fillStyle = 'rgba(24,34,37,.92)'; g.fill(); g.restore();
+      roundRect(g, x + 0.5, y + 0.5, tw - 1, th - 1, 4); g.strokeStyle = c; g.lineWidth = 1; g.stroke();
+      g.textBaseline = 'middle'; let cx = x + 10; const cy = p.ty + 0.5;
+      g.font = '700 14px Barlow, sans-serif'; g.fillStyle = '#fff'; g.fillText(String(p.i + 1), cx, cy); cx += g.measureText(String(p.i + 1)).width + 7;
+      g.font = '600 14px Barlow, sans-serif'; g.fillText(t[0], cx, cy); cx += g.measureText(t[0]).width + 7;
+      g.fillStyle = c; g.fillText('· ' + t[2], cx, cy);
+    });
+    const tl = document.getElementById('tlegend'), sr = stage.getBoundingClientRect(), lr = tl.getBoundingClientRect();
+    if (lr.width) { const x = lr.left - sr.left, y = lr.top - sr.top; roundRect(g, x, y, lr.width, lr.height, 4); g.fillStyle = 'rgba(24,34,37,.92)'; g.fill();
+      g.textBaseline = 'middle'; g.font = '700 12px Barlow, sans-serif'; g.fillStyle = '#2EC4B6'; g.fillText('LEGEND', x + 12, y + 18);
+      [...tl.querySelectorAll('span')].forEach((s2, j) => { const yy = y + 18 + (j + 1) * 20.8; const col = s2.querySelector('i').style.background; g.beginPath(); g.arc(x + 17, yy, 5, 0, 7); g.fillStyle = col; g.fill(); g.font = '13px Barlow, sans-serif'; g.fillStyle = '#fff'; g.fillText(s2.textContent, x + 29, yy); }); }
+  }
+  const name = `harry-manhole-${S.id}mm${blocked ? '-blocked' : ''}.png`, btn = document.getElementById('shot');
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  if (!DL) { const a = document.createElement('a'); a.download = name; a.href = URL.createObjectURL(blob); a.click(); return; }
+  try { await DL.save({filename: name, data: blob}); btn.textContent = 'Saved'; }
+  catch (e) { btn.textContent = e && e.code === 'declined' ? 'Save picture' : 'Could not save'; }
+  setTimeout(() => { btn.textContent = 'Save picture'; }, 2500);
+}
+function size() { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+function frame() { const d = Math.max(H, 2.6) * 1.55 + 1; cam.position.set(d * 0.62, H * 0.75 + d * 0.28, d * 0.8); ctl.update(); }
+let last = '';
+function go() { save(); ui(); build(); const k = S.id + '|' + H.toFixed(2); if (k !== last) { if (!locked) frame(); last = k; } }
+new ResizeObserver(size).observe(stage);
+document.getElementById('views').onclick = e => { const b = e.target.closest('[data-cut]'); if (b) setCut(b.dataset.cut); };
+function setLock(v, keep) {
+  locked = v; ctl.enabled = !v; stage.classList.toggle('locked', v); const b = document.getElementById('lock'); b.setAttribute('aria-pressed', String(v)); b.textContent = v ? 'Unlock view' : 'Lock view';
+  try { if (v && !keep) localStorage.setItem('hb-mh-cam', JSON.stringify({p: cam.position.toArray(), t: ctl.target.toArray()})); if (!v) localStorage.removeItem('hb-mh-cam'); } catch (e) {}
+}
+document.getElementById('lock').onclick = () => setLock(!locked);
+document.getElementById('tagreset').onclick = () => { OFF = {}; AOV = {}; saveOff(); TEL.forEach(el => el && el.classList.remove('moved')); };
+let DL = null;
+document.getElementById('shot').onclick = shot;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { DL = d; }).catch(() => {});
+document.getElementById('lab').onclick = e => { showLab = !showLab; e.currentTarget.setAttribute('aria-pressed', showLab); };
+document.getElementById('flow').onclick = e => { showFlow = !showFlow; e.currentTarget.setAttribute('aria-pressed', showFlow); build(); };
+const blkEl = document.getElementById('blk'), tb = document.getElementById('tb');
+function setBlocked(b) { blocked = b; tB = 0; tb.value = 0; tb.hidden = document.getElementById('tbl').hidden = !b; playing = b; blkEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.b === +b))); build(); }
+blkEl.onclick = e => { const x = e.target.closest('button'); if (x) setBlocked(x.dataset.b === '1'); };
+tb.oninput = () => { playing = false; tB = tb.value / 100; setLevel(); };
+document.getElementById('road').onclick = e => { showRoad = !showRoad; e.currentTarget.setAttribute('aria-pressed', showRoad); build(); };
+document.getElementById('units').onclick = e => { imperial = !imperial; e.currentTarget.textContent = imperial ? 'Show millimetres' : 'Show feet and inches'; build(); };
+document.getElementById('reset').onclick = () => { S = JSON.parse(JSON.stringify(DEF)); last = ''; go(); };
+setCut('quarter'); size(); go();
+if (BOOK) { ctl.target.set(0.15, H * 0.47, 0.2); cam.position.copy(ctl.target).addScaledVector(new THREE.Vector3(0.6, 0.38, 0.72).normalize(), H * 2.45); ctl.update(); }
+if (BOOK) setTimeout(() => { R.render(scene, cam); const im = new Image(); im.src = R.domElement.toDataURL('image/png'); im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; R.domElement.style.visibility = 'hidden'; stage.insertBefore(im, R.domElement); }, 1200);
+if (!BOOK) try { const c = JSON.parse(localStorage.getItem('hb-mh-cam') || 'null'); if (c) { cam.position.fromArray(c.p); ctl.target.fromArray(c.t); ctl.update(); setLock(true, true); } } catch (e) {}
+let t0 = performance.now();
+(function loop(now) { const dt = Math.min(0.05, ((now || t0) - t0) / 1000); t0 = now || t0; if (!still && !BOOK) { wtex.offset.y -= dt * 0.5 * (blocked ? Math.max(0.04, 1 - tB * 5) : 1); if (blocked && playing && flowInfo) { tB = Math.min(1, tB + dt / 14); tb.value = Math.round(tB * 100); if (tB >= 1) playing = false; setLevel(); } moveBits(dt); } else if (blocked && still && playing) { tB = 1; playing = false; tb.value = 100; setLevel(); } ctl.update(); R.render(scene, cam); place(); requestAnimationFrame(loop); })();
+})();
+</script>
+<p class="jsdisc"><b>For education only. Not engineering advice. Your drawings, spec and site rules govern.</b> These models are based on field experience and research and use typical values. They do not replace project drawings, specifications, regulations or site rules. Built by Juan Salcedo for the Harry the Beaver field guides (CivFlow Studio).</p>
+</body>
+</html>
