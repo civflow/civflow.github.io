@@ -49,8 +49,16 @@ function H(x, z) {
 // ---------- renderer ----------
 const cv = $('#gl');
 let R;
-try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !MOB, powerPreference: 'high-performance' }); }
-catch (e) { document.documentElement.classList.add('nogl'); throw e; }
+function noGL(lost) { // 3D can't run: keep the page usable and say why
+  document.documentElement.classList.add('nogl'); const n = $('#glnote'); if (n) { n.hidden = false; if (lost) n.querySelector('b').textContent = 'The 3D view stopped.'; }
+  for (const b of document.querySelectorAll('[data-go],#startbtn')) b.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); location.href = 'classic/' + (b.dataset.go ? '#' + b.dataset.go : ''); }, true);
+}
+for (const o of [{ antialias: !MOB, powerPreference: 'high-performance' }, { antialias: false }, { antialias: false, powerPreference: 'low-power', precision: 'mediump' }]) {
+  try { R = new THREE.WebGLRenderer({ canvas: cv, ...o }); break; } catch (e) { console.warn('WebGL attempt failed', e); }
+}
+if (!R) { noGL(false); throw new Error('WebGL unavailable'); }
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); noGL(true); });
+cv.addEventListener('webglcontextrestored', () => location.reload());
 R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.5 : 1.75));
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
 const S = new THREE.Scene();
